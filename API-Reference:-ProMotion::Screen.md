@@ -51,13 +51,6 @@
     </td>
   </tr>
   <tr>
-    <td>on_opened **Deprecated**</td>
-    <td>
-      Callback when screen is opened via a tab bar. Please don't use this, as it will be removed in the future<br />
-      Use will_appear
-    </td>
-  </tr>
-  <tr>
     <td>set_nav_bar_button(side, args = {})</td>
     <td>
       Set a nav bar button.<br />
