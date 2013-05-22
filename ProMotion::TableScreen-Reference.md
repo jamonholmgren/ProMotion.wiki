@@ -1,4 +1,3 @@
-
 ## TableScreen
 
 *Has all the methods of Screen*
