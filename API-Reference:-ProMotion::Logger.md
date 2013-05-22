@@ -1,4 +1,3 @@
-
 ## Logger
 
 *Accessible from ProMotion.logger or PM.logger ... you can also set a new logger by setting `PM.logger = MyLogger.new`*
