@@ -1,5 +1,6 @@
-## Screen
+## ProMotion::Screen
 
+PM::Screen is the main object in ProMotion and a subclass of UIViewController. It adds a lot of syntactic sugar and abstraction to make your life easier.
 
 #### is_modal?
 
@@ -37,11 +38,12 @@ Callback for before the screen rotates.
 #### set_nav_bar_button(side, args = {})
 
 Set a nav bar button.
-`side` can be :left or :right. `args` can include the following:
-title: "Button Title"
-image: (UIImage)
-system_icon: (UIBarButtonSystemItem)
-button: (UIBarButtonItem)
+`side` can be :left or :right.
+`args` can include the following:
+`title: "Button Title"`
+`image: (UIImage)`
+`system_icon: (UIBarButtonSystemItem)`
+`button: (UIBarButtonItem)`
 
 #### should_autorotate
 
@@ -136,7 +138,7 @@ Any accessors in `screen` can also be set in this hash.
 
 #### open_modal(screen, args = {})
 
-Opens a modal screen. Same as <code>open HomeScreen, modal: true</code>
+Opens a modal screen. Same as `open HomeScreen, modal: true`
 
 #### open_split_screen(master, detail)
 
