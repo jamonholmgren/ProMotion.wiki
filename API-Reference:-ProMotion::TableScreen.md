@@ -2,31 +2,47 @@
 
 *Has all the methods of Screen*
 
-<table>
-  <tr>
-    <th>Method</th>
-    <th>Description</th>
-  </tr>
-  <tr>
-    <td>searchable(placeholder: "placeholder text")</td>
-    <td>Class method to make the current table searchable.</td>
-  </tr>
-  <tr>
-    <td><pre><code>refreshable(
-  callback: :on_refresh,
-  pull_message: "Pull to refresh",
-  refreshing: "Refreshing data…",
-  updated_format: "Last updated at %s",
-  updated_time_format: "%l:%M %p"
-)</code></pre></td>
-    <td>Class method to make the current table refreshable.
-      <p>All parameters are optional. If you do not specify a a callback, it will assume you've implemented an <code>on_refresh</code> method in your tableview.</p>
-    <pre><code>def on_refresh
-  # Code to start the refresh
-end</code></pre>
-    <p>And after you're done with your asyncronous process, call <code>end_refreshing</code> to collapse the refresh  view and update the last refreshed time and then <code>update_table_data</code>.</p></td>
-    <img src="https://f.cloud.github.com/assets/139261/472574/af268e52-b735-11e2-8b9b-a9245b421715.gif" />
-  </tr>
+
+#### searchable(placeholder: "placeholder text")
+    
+Class method to make the current table searchable.
+
+```ruby
+class MyTableScreen < PM::TableScreen
+  searchable placeholder: "Search This Table"
+end
+```
+
+#### refreshable(options = {})
+
+Class method to make the current table have pull-to-refresh. All parameters are optional.
+If you do not specify a callback, it will assume you've implemented an <code>on_refresh</code>
+method in your tableview. 
+
+<img src="https://f.cloud.github.com/assets/139261/472574/af268e52-b735-11e2-8b9b-a9245b421715.gif" style="float:right" />
+
+```ruby
+class MyTableScreen < PM::TableScreen
+  
+  refreshable callback: :on_refresh,
+    pull_message: "Pull to refresh",
+    refreshing: "Refreshing data…",
+    updated_format: "Last updated at %s",
+    updated_time_format: "%l:%M %p"
+    
+  def on_refresh
+    MyItems.pull_from_server do |items|
+      @my_items = items
+      stop_refreshing
+      update_table_data
+    end
+  end
+  
+end
+```
+
+
+
   <tr>
     <td colspan="2">
       <h3>table_data</h3>
