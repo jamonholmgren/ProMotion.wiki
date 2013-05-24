@@ -19,7 +19,7 @@ Class method to make the current table have pull-to-refresh. All parameters are 
 If you do not specify a callback, it will assume you've implemented an <code>on_refresh</code>
 method in your tableview. 
 
-<img src="https://f.cloud.github.com/assets/139261/472574/af268e52-b735-11e2-8b9b-a9245b421715.gif" style="float:right" />
+<img src="https://f.cloud.github.com/assets/139261/472574/af268e52-b735-11e2-8b9b-a9245b421715.gif" />
 
 ```ruby
 class MyTableScreen < PM::TableScreen
@@ -41,21 +41,20 @@ class MyTableScreen < PM::TableScreen
 end
 ```
 
+#### table_data
+      
+Method that is called to get the table's cell data and build the table.
+Example format using nearly all available options.
+<strong>Note...</strong> if you're getting crazy deep into styling your table cells,
+you really should be subclassing them and specifying that new class in <code>:cell_class</code>
+and then providing <code>:cell_class_attributes</code> to customize it.
+<strong>Performance note...</strong> It's best to build this array in a different method
+and store it in something like <code>@table_data</code>. Then your <code>table_data</code>
+method just returns that.
 
+<img src="http://clearsightstudio.github.com/ProMotion/img/ProMotion/full-featured-table-screen.png" />
 
-  <tr>
-    <td colspan="2">
-      <h3>table_data</h3>
-      Method that is called to get the table's cell data and build the table.<br />
-      Example format using nearly all available options.<br />
-      <strong>Note...</strong> if you're getting crazy deep into styling your table cells,
-      you really should be subclassing them and specifying that new class in <code>:cell_class</code>
-      and then providing <code>:cell_class_attributes</code> to customize it.<br /><br />
-      <strong>Performance note...</strong> It's best to build this array in a different method
-      and store it in something like <code>@table_data</code>. Then your <code>table_data</code>
-      method just returns that.
-
-<pre><code>
+```ruby
 def table_data
   [{
     title: "Table cell group 1",
@@ -98,15 +97,40 @@ def table_data
     }]
   }]
 end
-</code></pre>
-      <img src="http://clearsightstudio.github.com/ProMotion/img/ProMotion/full-featured-table-screen.png" />
-    </td>
-  </tr>
-  <tr>
-    <td>update_table_data</td>
-    <td>
-      Causes the table data to be refreshed, such as when a remote data source has
-      been downloaded and processed.<br />
-    </td>
-  </tr>
-</table>
+```
+
+#### update_table_data
+
+Causes the table data to be refreshed, such as when a remote data source has
+been downloaded and processed.
+
+```ruby
+class MyTableScreen < PM::TableScreen
+
+  def on_load
+    MyItem.pull_from_server do |items|
+      @table_data = [{
+        cells: items.map do |item|
+          {
+            title: item.name,
+            action: :tapped_item,
+            arguments: item
+          }
+        end
+      }]
+      
+      update_table_data
+    end
+  end
+  
+  def table_data
+    @table_data ||= []
+  end
+  
+  def tapped_item(item)
+    open ItemDetailScreen.new(item: item)
+  end
+
+end
+```
+
