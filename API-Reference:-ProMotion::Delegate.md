@@ -10,7 +10,7 @@ def on_load(app, options)
 end
 ```
 
-## NOTE: the following are under development and not available in the current version.
+**NOTE: the following are under development and not available in the current version.**
 
 #### register_for_notifications(*types)
 
