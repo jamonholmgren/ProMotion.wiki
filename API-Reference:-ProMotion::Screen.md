@@ -42,10 +42,11 @@ Set a nav bar button.
 ```ruby
 side # can be :left or :right
 args # can include the following:
-  title: "Button Title",
-  image: img, # UIImage
-  system_icon: icon, # UIBarButtonSystemItem
-  button: my_button # UIBarButtonItem
+title: "Button Title"
+image: img # UIImage
+system_icon: icon # UIBarButtonSystemItem
+button: my_button # UIBarButtonItem
+```
 
 #### should_autorotate
 
