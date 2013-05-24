@@ -134,3 +134,57 @@ class MyTableScreen < PM::TableScreen
 end
 ```
 
+## Gotchas
+
+#### Cell Reuse
+
+Since ProMotion uses the Objective-C UITableViewCell creation paradigm where cell identifiers are initialized and the cells are re-used, you may have trouble in large tableviews with unwanted cell reuse. For instance, you may set the `image` property on one cell and as you scroll, that image cell gets reused on a cell that doesn't have the `image` property set. Setting `image: nil` on the cells that aren't supposed to have images may not always work.
+
+To get around this, as you're generating different types of cells, make sure to specify a `cell_identifier` for your cell types like this:
+
+```ruby
+  def table_data
+    s = []
+
+    s << introduction_section
+    s << judging_tools_section
+    s << bibliography_section
+  end
+
+  def judging_tools_section
+    {
+      title: "Judging Tools",
+      cells:
+      [{
+        title: "Flavor Wheel",
+        cell_identifier: "ImageCell",
+        image: { image: UIImage.imageNamed("flavor_wheel_thumb.png") },
+      }]
+    }
+  end
+
+  def introduction_section
+    {
+      title: nil,
+      cells:
+      [{
+        title: "Introduction",
+        cell_identifier: "ImageCell",
+        image: { image: UIImage.imageNamed("ba_logo_thumb.png") },
+      }]
+    }
+  end
+
+  def bibliography_section
+    {
+      title: "Extras",
+      cells:
+      [{
+        title: "Bibliography",
+        cell_identifier: "NonImageCell",
+      }]
+    }
+  end
+```
+
+Specifying the `cell_identifier` will make sure that a cell only reuses the memory of that same kind of cell when scrolling.
