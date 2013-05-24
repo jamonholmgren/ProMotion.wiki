@@ -38,12 +38,14 @@ Callback for before the screen rotates.
 #### set_nav_bar_button(side, args = {})
 
 Set a nav bar button.
-`side` can be :left or :right.
-`args` can include the following:
-`title: "Button Title"`
-`image: (UIImage)`
-`system_icon: (UIBarButtonSystemItem)`
-`button: (UIBarButtonItem)`
+
+```ruby
+side # can be :left or :right
+args # can include the following:
+  title: "Button Title",
+  image: img, # UIImage
+  system_icon: icon, # UIBarButtonSystemItem
+  button: my_button # UIBarButtonItem
 
 #### should_autorotate
 
@@ -127,12 +129,15 @@ Closes all other open screens and opens `screen` as the root view controller.
 Pushes the screen onto the navigation stack or opens in a modal
 
 Argument options:
-`nav_bar: true|false`
-`hide_tab_bar: true|false`
-`modal: true|false`
-`close_all: true|false` (closes all open screens and opens as root...same as open_root_screen)
-`animated: true:false` (currently only affects modals)
-`in_tab: "Tab name"` (if you're in a tab bar)
+
+```ruby
+nav_bar: true
+hide_tab_bar: true
+modal: true
+close_all: true # (closes all open screens and opens as root...same as open_root_screen)
+animated: true # (currently only affects modals)
+in_tab: "Tab name" # (if you're in a tab bar)
+```
 
 Any accessors in `screen` can also be set in this hash.
 
