@@ -12,6 +12,16 @@ end
 
 **NOTE: the following are under development and not available in the current version.**
 
+#### #status_bar
+
+Class method that allows hiding or showing the status bar.
+
+```ruby
+class AppDelegate < PM::Delegate
+  status_bar false, animation: :none # :slide, :fade
+end
+```
+
 #### register_for_notifications(*types)
 
 Method you can call to register your app for push notifications. You'll also want to implement
