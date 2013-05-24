@@ -2,13 +2,13 @@
 
 PM::Screen is the main object in ProMotion and a subclass of UIViewController. It adds a lot of syntactic sugar and abstraction to make your life easier.
 
-#### is_modal?
+#### modal?
 
-Returns if the screen was opened in a modal window.
+Returns if the screen was opened in a modal window. (was `is_modal?`)
 
-#### has_nav_bar?
+#### nav_bar?
 
-Returns if the screen is contained in a navigation controller.
+Returns if the screen is contained in a navigation controller. (was `has_nav_bar?`)
 
 #### set_tab_bar_item(args)
 
