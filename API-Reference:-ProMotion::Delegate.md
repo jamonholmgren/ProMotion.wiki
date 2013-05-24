@@ -1,6 +1,6 @@
 ## ProMotion::Delegate
 
-### `on_load(app, options)`
+#### `on_load(app, options)`
 
 First method called when starting your app. Open your first screen, tab bar, or split view here.
 
