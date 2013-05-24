@@ -135,9 +135,11 @@ Argument options:
 nav_bar: true
 hide_tab_bar: true
 modal: true
-close_all: true # (closes all open screens and opens as root...same as open_root_screen)
-animated: true # (currently only affects modals)
-in_tab: "Tab name" # (if you're in a tab bar)
+close_all: true # closes all open screens and opens as root...same as open_root_screen
+animated: true # currently only affects modals
+in_tab: "Tab name" # if you're in a tab bar
+in_master: true # if you're in a split view (ignored if not)
+in_detail: true # if you're in a split view (ignored if not)
 ```
 
 Any accessors in `screen` can also be set in this hash.
