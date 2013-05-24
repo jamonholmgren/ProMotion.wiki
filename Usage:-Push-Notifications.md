@@ -36,6 +36,16 @@ def on_notification(notification)
   notification.sound    # => "default"
   notification.to_json  # => '{"aps":{"alert":"My test notification","sound":"default"}}'
 end
-
 ```
+
+## Testing Push Notifications
+
+The best way to test push notifications is on a device, but it's often useful to test 
+them in the simulator. We provide a way to do that from the REPL or in code.
+
+```ruby
+PM::PushNotification.simulate alert: "This is my test", badge: 4, sound: "default"
+```
+
+This will exercise your `on_notification` method.
 
