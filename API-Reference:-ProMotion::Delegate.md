@@ -1,6 +1,6 @@
 ## ProMotion::Delegate
 
-#### `on_load(app, options)`
+#### on_load(app, options)
 
 First method called when starting your app. Open your first screen, tab bar, or split view here.
 
@@ -12,7 +12,7 @@ end
 
 ## NOTE: the following are under development and not available in the current version.
 
-#### `register_for_notifications(*types)`
+#### register_for_notifications(*types)
 
 Method you can call to register your app for push notifications. You'll also want to implement
 `on_notification` and `on_registration`.
@@ -24,7 +24,7 @@ def on_load(app, options)
 end
 ```
 
-#### `on_registration(token, error)`
+#### on_registration(token, error)
 
 Method that is called after you attempt to register for notifications. Either `token` or `error`
 will be provided.
@@ -39,7 +39,7 @@ def on_registration(token, error)
 end
 ```
 
-#### `on_notification(notification)`
+#### on_notification(notification)
 
 Method called when the app is launched via a notification or a notification is received
 in-app. `notification` is a PM::PushNotification object which is a thin wrapper around
