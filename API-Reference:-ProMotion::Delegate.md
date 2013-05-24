@@ -34,6 +34,14 @@ def logging_out
 end
 ```
 
+From a screen you'll have to reference the app_delegate:
+
+```ruby
+def log_out
+  app_delegate.unregister_for_notifications
+end
+```
+
 #### on_registration(token, error)
 
 Method that is called after you attempt to register for notifications. Either `token` or `error`
