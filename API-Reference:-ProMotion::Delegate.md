@@ -24,6 +24,16 @@ def on_load(app, options)
 end
 ```
 
+#### unregister_for_notifications
+
+Unregisters from all notifications.
+
+```ruby
+def logging_out
+  unregister_for_notifications
+end
+```
+
 #### on_registration(token, error)
 
 Method that is called after you attempt to register for notifications. Either `token` or `error`
@@ -53,5 +63,11 @@ def on_notification(notification)
   notification.to_json  # => '{"aps":{"alert":"My test notification","sound":"default"}}'
 end
 ```
+
+### registered_notifications
+
+Returns the currently registered notifications as an array of symbols.
+
+
 
 
