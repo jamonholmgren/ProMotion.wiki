@@ -1,3 +1,55 @@
-# ProMotion::Delegate
+## ProMotion::Delegate
+
+### on_load(app, options)
+
+First method called when starting your app. Open your first screen, tab bar, or split view here.
+
+```ruby
+def on_load(app, options)
+  open HomeScreen
+end
+```
+
+### register_for_notifications(*types)
+
+Method you can call to register your app for push notifications. You'll also want to implement
+`on_notification` and `on_registration`.
+
+```ruby
+def on_load(app, options)
+    register_for_notifications :badge, :sound, :alert, :newsstand # or :all
+    # ...
+end
+```
+
+### on_registration(token, error)
+
+Method that is called after you attempt to register for notifications. Either `token` or `error`
+will be provided.
+
+```ruby
+def on_registration(token, error)
+  if token
+    # Push token to your server
+  else
+    # Display the error
+  end
+end
+```
+
+### on_notification(notification)
+
+Method called when the app is launched via a notification or a notification is received
+in-app. `notification` is a PM::PushNotification object which is a thin wrapper around
+the notification hash provided by iOS.
+
+```ruby
+def on_notification(notification)
+  notification.alert    # => "My test notification"
+  notification.badge    # => 3
+  notification.sound    # => "default"
+  notification.to_json  # => '{"aps":{"alert":"My test notification","sound":"default"}}'
+end
+```
 
 
