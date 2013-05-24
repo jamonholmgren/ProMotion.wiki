@@ -1,6 +1,6 @@
 ## Registering for and handling push notifications
 
-**NOTE: This is currently under development and planned for release in Version 0.7**
+**NOTE: This is currently under development and planned for release in Version 1.0 or perhaps sooner**
 
 We provide some nice abstractions for handling push notifications in ProMotion.
 
