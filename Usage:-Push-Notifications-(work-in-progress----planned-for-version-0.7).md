@@ -1,6 +1,6 @@
 ## Registering for and handling push notifications
 
-** NOTE: This is currently under development and planned for release in Version 0.7 **
+**NOTE: This is currently under development and planned for release in Version 0.7**
 
 We provide some nice abstractions for handling push notifications in ProMotion.
 
@@ -24,7 +24,7 @@ end
 
 ## ProMotion::Notification
 
-** This is a work in progress. **
+**This is a work in progress.**
 
 This notification object will have convenient accessors to the relevant notification information.
 Preliminary plan is:
