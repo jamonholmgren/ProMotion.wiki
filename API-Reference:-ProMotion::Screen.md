@@ -55,7 +55,12 @@ Defaults to true.
 
 #### should_rotate(orientation)
 
-(iOS 5) Return true/false for rotation to orientation.
+(iOS 5) Return true/false for rotation to orientation. Tries to resolve this automatically
+from your `UISupportedInterfaceOrientations` setting.
+
+#### on_rotate
+
+Fires when the device is rotated.
 
 #### title
 
