@@ -48,19 +48,9 @@ system_icon: icon # UIBarButtonSystemItem
 button: my_button # UIBarButtonItem
 ```
 
-#### should_autorotate
+#### supported_device_families
 
-(iOS 6) return true/false if screen should rotate.
-Defaults to true.
-
-#### should_rotate(orientation)
-
-(iOS 5) Return true/false for rotation to orientation. Tries to resolve this automatically
-from your `UISupportedInterfaceOrientations` setting.
-
-#### on_rotate
-
-Fires when the device is rotated.
+Returns either `:iphone` or `:ipad`.
 
 #### title
 
@@ -165,3 +155,29 @@ Opens a UITabBarController with the specified screens as the root view controlle
 #### open_tab(tab)
 
 Opens the tab where the "string" title matches the passed in tab
+
+#### should_autorotate
+
+(iOS 6) return true/false if screen should rotate.
+Defaults to true.
+
+#### should_rotate(orientation)
+
+(iOS 5) Return true/false for rotation to orientation. Tries to resolve this automatically
+from your `UISupportedInterfaceOrientations` setting.
+
+#### supported_orientation?(orientation)
+
+Returns whether `UISupportedInterfaceOrientations` includes the given orientation.
+
+#### supported_orientations
+
+Returns the value for `UISupportedInterfaceOrientations`.
+
+#### will_rotate(orientation, duration)
+
+Fires before the device is rotated.
+
+#### on_rotate
+
+Fires after the device is rotated.
