@@ -48,10 +48,6 @@ system_icon: icon # UIBarButtonSystemItem
 button: my_button # UIBarButtonItem
 ```
 
-#### supported_device_families
-
-Returns either `:iphone` or `:ipad`.
-
 #### title
 
 Returns title of current screen.
@@ -181,3 +177,7 @@ Fires before the device is rotated.
 #### on_rotate
 
 Fires after the device is rotated.
+
+#### supported_device_families
+
+Returns either `:iphone` or `:ipad`.
