@@ -6,15 +6,31 @@ PM::Screen is the main object in ProMotion and a subclass of UIViewController. I
 
 Returns if the screen was opened in a modal window. (was `is_modal?`)
 
+```ruby
+m = ModalScreen.new
+open_modal m
+m.modal? # => true
+```
+
 #### nav_bar?
 
 Returns if the screen is contained in a navigation controller. (was `has_nav_bar?`)
 
+```ruby
+open s = HomeScreen.new(nav_bar: true)
+s.nav_bar? # => true
+```
+
 #### set_tab_bar_item(args)
 
 Creates the tab that is shown in a tab bar item.
-Arguments: <code>{ icon: "imagename", systemIcon: UISystemIconContacts, title: "tabtitle" }</code>
+Arguments: <code>{ icon: "imagename", system_icon: UISystemIconContacts, title: "tabtitle" }</code>
 
+```ruby
+def on_load
+  set_tab_bar_item icon: "custom_icon_5", title: "Custom"
+end
+```
 
 #### on_appear
 
@@ -23,9 +39,18 @@ Callback for when the screen appears.
 #### will_appear
 
 Callback for before the screen appears.
-This is a good place to put your view constructors, but be careful that
-you don't add things more than on subsequent screen loads.    
+This is a good place to put your subviews, but be careful that
+you don't add things more than once on subsequent screen loads.
 
+```ruby
+def will_appear
+  @view_set_up ||= begin
+    add SomeView.new, background_color: UIColor.whiteColor
+    add SomeView.new, background_color: UIColor.redColor
+    true # sets @view_set_up to true, ensuring it's not run again
+  end
+end
+```
 
 #### will_disappear
 
@@ -37,31 +62,39 @@ Callback for before the screen rotates.
 
 #### set_nav_bar_button(side, args = {})
 
-Set a nav bar button.
+Set a nav bar button. `args` can be `image:`, `title:`, `system_icon:`, `button:`.
 
 ```ruby
-side # can be :left or :right
-args # can include the following:
-title: "Button Title"
-image: img # UIImage
-system_icon: icon # UIBarButtonSystemItem
-button: my_button # UIBarButtonItem
+set_nav_bar_button :left, 
+  title: "Button Title",
+  image: UIImage.imageNamed("left-nav"),
+  system_icon: UIBarButtonSystemItemReply
+  # button: UIBarButtonItem.initWithTitle:style:target:action: # for custom button
 ```
 
 #### title
 
 Returns title of current screen.
+
+```ruby
+class MyScreen < PM::Screen
+  title "Mine"
+  def on_load
+    self.title # => "Mine"
+  end
+```
     
 #### title=(title)
 
-Sets title of current screen. You can also set the title like this:
+Sets title of current screen. You can also set the default title like this:
 
 ```ruby
 class SomeScreen
+  # This sets the default title
   title "Some screen"
 
   def on_load
-    # or this
+    # This sets this instance's title
     title = "Something else"
   end
 end
@@ -79,8 +112,6 @@ to camel case if necessary.
     background_color: UIColor.grayColor,
     accessibility_label: "My input view"
 ```
-    
-
 
 #### remove(view)
 
@@ -102,38 +133,83 @@ The main view for this screen.
 
 #### ios_version
 
-Returns the iOS version that is running on the device
+Returns the iOS version that is running on the device.
+
+*Don't rely on this as it may be removed in a future version of ProMotion.*
 
 #### app_delegate
 
-Returns the AppDelegate
+Returns the AppDelegate. Same as `UIApplication.sharedApplication.delegate`.
 
 #### close(args = {})
 
-Closes the current screen, passes args back to the previous screen's `on_return` method
+Closes the current screen, passes `args` back to the previous screen's `on_return` method.
+
+```ruby
+class ChildScreen < PM::Screen
+  def save_and_close
+    save
+    close saved: true
+  end
+end
+
+class ParentScreen < PM::Screen
+  def on_return(args={})
+    if args[:saved]
+      reload_data
+    end
+  end
+end
+```
 
 #### open_root_screen(screen)
 
 Closes all other open screens and opens `screen` as the root view controller.
 
+```ruby
+def reset_this_app
+  open_root_screen HomeScreen
+end
+```
+
 #### open(screen, args = {})
 
-Pushes the screen onto the navigation stack or opens in a modal
+Opens a screen in a variety of ways.
 
-Argument options:
+**Examples:**
 
 ```ruby
-nav_bar: true
-hide_tab_bar: true
-modal: true
-close_all: true # closes all open screens and opens as root...same as open_root_screen
-animated: true # currently only affects modals
-in_tab: "Tab name" # if you're in a tab bar
-in_master: true # if you're in a split view (ignored if not)
-in_detail: true # if you're in a split view (ignored if not)
+# In app delegate
+open HomeScreen.new(nav_bar: true)
+
+# In tab bar
+open HomeScreen.new(nav_bar: true), hide_tab_bar: true
+
+# From any other screen (animated only applies to modals currently)
+open ModalScreen, modal: true, animated: true
+
+# From any screen (same as `open_root_screen`)
+open HomeScreen.new(nav_bar: true), close_all: true 
+
+# Opening a screen in a different tab or split view
+open DetailScreen.new, in_tab: "Tab name" # if you're in a tab bar
+open MasterScreen, in_master: true # if you're in a split view (ignored if not)
+open DetailScreen, in_detail: true # if you're in a split view (ignored if not)
 ```
 
 Any accessors in `screen` can also be set in this hash.
+
+```ruby
+class ProfileScreen < PM::Screen
+  attr_accessor :user
+end
+
+class HomeScreen < PM::Screen
+  def profile_button_tapped
+    open ProfileScreen.new(nav_bar: true, user: @current_user)
+  end
+end
+```
 
 #### open_modal(screen, args = {})
 
@@ -143,6 +219,13 @@ Opens a modal screen. Same as `open HomeScreen, modal: true`
 
 *iPad apps only*
 Opens a UISplitScreenViewController with the specified screens as the root view controller of the current app
+
+```ruby
+def on_load(app, options)
+  open_split_screen MasterScreen, DetailScreen, 
+    icon: "split-icon", title: "Split Screen Title" # optional
+end
+```
 
 #### open_tab_bar(*screens)
 
