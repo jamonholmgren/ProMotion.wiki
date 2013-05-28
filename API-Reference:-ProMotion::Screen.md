@@ -229,11 +229,22 @@ end
 
 #### open_tab_bar(*screens)
 
-Opens a UITabBarController with the specified screens as the root view controller of the current app
+Opens a UITabBarController with the specified screens as the root view controller of the current app.
+iOS doesn't allow opening a UITabBar as a sub-view.
+
+```ruby
+def on_load(app, options)
+  open_tab_bar HomeScreen, AboutScreen, ThirdScreen, HelpScreen
+end
+```
 
 #### open_tab(tab)
 
 Opens the tab where the "string" title matches the passed in tab
+
+```ruby
+open_tab "About"
+```
 
 #### should_autorotate
 
