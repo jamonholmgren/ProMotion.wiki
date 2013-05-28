@@ -63,30 +63,39 @@ def table_data
       action: :this_cell_tapped,
       arguments: { id: 4 }
     }, {
-      title: "Crazy Full Featured Cell",
-      subtitle: "This is way too huge..see note",
-      arguments: { data: [ "lots", "of", "data" ] },
+      # Title
+      title: "Full featured cell",
+      subtitle: "This is my subtitle",
+
+      # Tap action, passed arguments
       action: :tapped_cell_1,
-      height: 50, # manually changes the cell's height
+      arguments: { data: [ "lots", "of", "data" ] },
+
+      # The UITableViewCell
       cell_style: UITableViewCellStyleSubtitle,
       cell_identifier: "Cell",
       cell_class: PM::TableViewCell,
+
+      # View attributes. You can pass any attributes you want in here and they'll
+      # be applied with `set_attributes`.
+      height: 50, # manually changes the cell's height
       masks_to_bounds: true,
-      background_color: UIColor.whiteColor,
+      background_color: UIColor.whiteColor, # Creates a UIView for the backgroundView
       selection_style: UITableViewCellSelectionStyleGray,
-      cell_class_attributes: {
-        # any Obj-C attributes to set on the cell
-        backgroundColor: UIColor.whiteColor
-      },
+
+      # Accessory views
       accessory: :switch, # currently only :switch is supported
       accessory_view: @some_accessory_view,
-      accessory_type: UITableViewCellAccessoryCheckmark,
       accessory_checked: true, # whether it's "checked" or not
+
+      # Images
       image: { image: UIImage.imageNamed("something"), radius: 15 },
       remote_image: {  # remote image, requires SDWebImage CocoaPod
         url: "http://placekitten.com/200/300", placeholder: "some-local-image",
         size: 50, radius: 15
       },
+ 
+      # Additional subviews
       subviews: [ @some_view, @some_other_view ] # arbitrary views added to the cell
     }]
   }, {
