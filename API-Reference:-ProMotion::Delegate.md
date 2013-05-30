@@ -57,7 +57,7 @@ From a screen you'll have to reference the app_delegate:
 
 ```ruby
 def log_out
-  app_delegate.unregister_for_notifications
+  app_delegate.unregister_for_push_notifications
 end
 ```
 
