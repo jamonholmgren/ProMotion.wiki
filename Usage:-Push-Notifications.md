@@ -1,6 +1,6 @@
 ## Registering for and handling push notifications
 
-**NOTE: This is currently under development and planned for release in Version 1.0 or perhaps sooner**
+**NOTE: This needs more testing before it's production-ready. Please report issues.**
 
 We provide some nice abstractions for handling push notifications in ProMotion.
 
@@ -23,8 +23,6 @@ end
 ```
 
 ## ProMotion::Notification
-
-**This is a work in progress.**
 
 This notification object will have convenient accessors to the relevant notification information.
 Preliminary plan is:
@@ -49,5 +47,6 @@ PM::PushNotification.simulate alert: "This is my test", badge: 4, sound: "defaul
 
 This will exercise your `on_notification` method.
 
-You can also create a small app, deploy it to your device, and use the [grocer](https://github.com/grocer/grocer) ruby gem locally to push via irb.
+You can also create a small app, deploy it to your device, and use the [grocer](https://github.com/grocer/grocer) ruby gem locally to push via irb. You will need
+to get the device token from `on_registration` to push to this device.
 
