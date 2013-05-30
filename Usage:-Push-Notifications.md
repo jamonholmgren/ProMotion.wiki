@@ -49,3 +49,5 @@ PM::PushNotification.simulate alert: "This is my test", badge: 4, sound: "defaul
 
 This will exercise your `on_notification` method.
 
+You can also create a small app, deploy it to your device, and use the [grocer](https://github.com/grocer/grocer) ruby gem locally to push via irb.
+
