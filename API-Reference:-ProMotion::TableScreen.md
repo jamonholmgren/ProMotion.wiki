@@ -89,7 +89,10 @@ def table_data
       accessory_checked: true, # whether it's "checked" or not
 
       # Images
-      image: { image: UIImage.imageNamed("something"), radius: 15 },
+      image: { image: UIImage.imageNamed("something"), radius: 15 }, # radius is optional
+      # You can also specify an image with just a UIImage or a String
+      # image: UIImage.imageNamed("something"),
+      # image: "something",
       remote_image: {  # remote image, requires SDWebImage CocoaPod
         url: "http://placekitten.com/200/300", placeholder: "some-local-image",
         size: 50, radius: 15
