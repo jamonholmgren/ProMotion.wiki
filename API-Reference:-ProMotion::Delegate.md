@@ -33,25 +33,25 @@ class AppDelegate < PM::Delegate
 end
 ```
 
-#### register_for_notifications(*types)
+#### register_for_push_notifications(*types)
 
 Method you can call to register your app for push notifications. You'll also want to implement
-`on_notification` and `on_registration`.
+`on_push_notification` and `on_push_registration`.
 
 ```ruby
 def on_load(app, options)
-    register_for_notifications :badge, :sound, :alert, :newsstand # or :all
+    register_for_push_notifications :badge, :sound, :alert, :newsstand # or :all
     # ...
 end
 ```
 
-#### unregister_for_notifications
+#### unregister_for_push_notifications
 
-Unregisters from all notifications.
+Unregisters from all push notifications.
 
 ```ruby
 def logging_out
-  unregister_for_notifications
+  unregister_for_push_notifications
 end
 ```
 
@@ -63,13 +63,13 @@ def log_out
 end
 ```
 
-#### on_registration(token, error)
+#### on_push_registration(token, error)
 
 Method that is called after you attempt to register for notifications. Either `token` or `error`
 will be provided.
 
 ```ruby
-def on_registration(token, error)
+def on_push_registration(token, error)
   if token
     # Push token to your server
   else
@@ -78,14 +78,14 @@ def on_registration(token, error)
 end
 ```
 
-#### on_notification(notification)
+#### on_push_notification(notification)
 
 Method called when the app is launched via a notification or a notification is received
 in-app. `notification` is a PM::PushNotification object which is a thin wrapper around
 the notification hash provided by iOS.
 
 ```ruby
-def on_notification(notification)
+def on_push_notification(notification)
   notification.alert    # => "My test notification"
   notification.badge    # => 3
   notification.sound    # => "default"
@@ -93,7 +93,7 @@ def on_notification(notification)
 end
 ```
 
-### registered_notifications
+### registered_push_notifications
 
 Returns the currently registered notifications as an array of symbols.
 
