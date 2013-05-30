@@ -2,7 +2,6 @@
 
 *Has all the methods of Screen*
 
-
 #### searchable(placeholder: "placeholder text")
     
 Class method to make the current table searchable.
@@ -11,6 +10,28 @@ Class method to make the current table searchable.
 class MyTableScreen < PM::TableScreen
   searchable placeholder: "Search This Table"
 end
+```
+
+You can prevent any table cell from being included in search results by setting the cell attribute `searchable` to `false` like this:
+
+```ruby
+[{
+  title: "This cell will appear in the search",
+},{
+  title: "This cell will not",
+  searchable: false
+}]
+```
+
+You can supply additional textual data that you want to be searchable but not display anywhere on the cell by setting the cell attribute `search_text` to a `String`. Cells with `search_text` will display in search results if the search term matches either the `title` *or* the `search_text` attributes.
+
+```ruby
+[{
+  title: "Searchable via Title"
+},{
+  title: "Searchable via Title",
+  search_text: "and will match these words too!"
+}]
 ```
 
 #### refreshable(options = {})
