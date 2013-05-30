@@ -1,3 +1,5 @@
+You receive this object in your AppDelegate's `on_push_notification` method.
+
 #### alert
 
 Returns the alert string for the push notification object.
