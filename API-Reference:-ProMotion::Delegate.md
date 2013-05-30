@@ -10,8 +10,6 @@ def on_load(app, options)
 end
 ```
 
-**NOTE: the following are under development and not available in the current version.**
-
 #### on_unload
 
 Fires when the app is about to terminate. Don't do anything crazy here, but it's a last chance
