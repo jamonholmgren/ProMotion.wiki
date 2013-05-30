@@ -143,6 +143,19 @@ class MyTableScreen < PM::TableScreen
 end
 ```
 
+#### table_data_index
+
+This method allows you to create a "jumplist", the index on the right side of the table
+
+```ruby
+def table_data_index
+  # Ruby magic to make an alphabetical array of letters.
+  # Try this in Objective-C and tell me you want to go back.
+  return ("A".."Z").to_a
+end
+```
+
+
 ## Gotchas
 
 #### Cell Reuse
