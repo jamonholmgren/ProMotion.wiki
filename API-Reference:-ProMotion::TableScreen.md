@@ -66,12 +66,16 @@ end
       
 Method that is called to get the table's cell data and build the table.
 Example format using nearly all available options.
-<strong>Note...</strong> if you're getting crazy deep into styling your table cells,
-you really should be subclassing them and specifying that new class in <code>:cell_class</code>
-and then providing <code>:cell_class_attributes</code> to customize it.
-<strong>Performance note...</strong> It's best to build this array in a different method
+
+<strong>Customizing:</strong> if you're getting crazy deep into styling your table cells,
+you really should be subclassing them and specifying that new class in <code>:cell_class</code>.
+
+<strong>Performance note:</strong> It's best to build this array in a different method
 and store it in something like <code>@table_data</code>. Then your <code>table_data</code>
 method just returns that.
+
+<strong>Cell identifiers:</strong> If you have different "types" of cells, provide a common `cell_identifier:`
+in a type so they retain their properties as the user scrolls.
 
 <img src="http://clearsightstudio.github.com/ProMotion/img/ProMotion/full-featured-table-screen.png" />
 
