@@ -183,6 +183,41 @@ def table_data_index
 end
 ```
 
+## Deleting table cells
+
+### Just get it gone:
+
+You can immediately delete a cell by doing this:
+
+```ruby
+def delete_cell_at(section, row)
+  @data[section][:cells].delete_at row
+  update_table_data
+end
+```
+
+### Deleting a cell with a pretty animation
+
+Call `delete_row(indexpath, animation=nil)`. The cell will be deleted in an animated way and the internal table_data object is updated for the next time you call `update_table_data`
+
+```ruby
+def delete_cell_at(section, row)
+  # the 2nd argument is optional. Defaults to UITableViewRowAnimationAutomatic
+  # Animation options take a UITableViewRowAnimation:
+  # typedef enum {
+  #    UITableViewRowAnimationFade,
+  #    UITableViewRowAnimationRight,
+  #    UITableViewRowAnimationLeft,
+  #    UITableViewRowAnimationTop,
+  #    UITableViewRowAnimationBottom,
+  #    UITableViewRowAnimationNone,
+  #    UITableViewRowAnimationMiddle,
+  #    UITableViewRowAnimationAutomatic = 100
+  # } UITableViewRowAnimation;
+
+  delete_row(NSIndexPath.indexPathForRow(row, inSection:section), UITableViewRowAnimationFade)
+end
+```
 
 ## Gotchas
 
