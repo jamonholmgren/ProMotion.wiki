@@ -1,5 +1,3 @@
-[[link]]
-
 ## ProMotion::Delegate
 
 #### on_load(app, options)
