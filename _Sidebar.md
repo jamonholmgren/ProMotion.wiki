@@ -11,5 +11,5 @@
 * [Push Notifications](https://github.com/clearsightstudio/ProMotion/wiki/Usage:-Push-Notifications)
 
 ## Apps
-* Apps built on ProMotion
+* [Apps built on ProMotion](https://github.com/clearsightstudio/ProMotion/wiki/Apps-built-on-ProMotion)
 
