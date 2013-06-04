@@ -9,4 +9,5 @@ Usage: Formotion or other custom UIViewControllers
 Usage: Push Notifications
 Apps built on ProMotion
 
-[[TOC]]
+* auto-gen TOC:
+{:toc}
