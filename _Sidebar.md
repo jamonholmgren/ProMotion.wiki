@@ -1,13 +1,17 @@
 ### Pages
 
-API Reference: ProMotion::Delegate
-API Reference: ProMotion::Logger
-API Reference: ProMotion::PushNotification
-API Reference: ProMotion::Screen
-API Reference: ProMotion::TableScreen
-Usage: Formotion or other custom UIViewControllers
-Usage: Push Notifications
-Apps built on ProMotion
+#### API Reference
 
-* auto-gen TOC:
-{:toc}
+* [ProMotion::Delegate](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Delegate)
+* [ProMotion::Logger](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Logger)
+* [ProMotion::PushNotification](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::PushNotification)
+* [ProMotion::Screen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Screen)
+* [ProMotion::TableScreen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::TableScreen)
+
+#### Usage Examples/Hints
+* [Formotion or other custom UIViewControllers](https://github.com/clearsightstudio/ProMotion/wiki/Usage:-Formotion-or-other-custom-UIViewControllers)
+* [Push Notifications](https://github.com/clearsightstudio/ProMotion/wiki/Usage:-Push-Notifications)
+
+#### Apps
+* Apps built on ProMotion
+
