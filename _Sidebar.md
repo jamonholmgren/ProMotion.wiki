@@ -1,6 +1,4 @@
-### Pages
-
-#### API Reference
+## API Reference
 
 * [ProMotion::Delegate](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Delegate)
 * [ProMotion::Logger](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Logger)
@@ -8,10 +6,10 @@
 * [ProMotion::Screen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Screen)
 * [ProMotion::TableScreen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::TableScreen)
 
-#### Usage Examples/Hints
+## Usage Examples/Hints
 * [Formotion or other custom UIViewControllers](https://github.com/clearsightstudio/ProMotion/wiki/Usage:-Formotion-or-other-custom-UIViewControllers)
 * [Push Notifications](https://github.com/clearsightstudio/ProMotion/wiki/Usage:-Push-Notifications)
 
-#### Apps
+## Apps
 * Apps built on ProMotion
 
