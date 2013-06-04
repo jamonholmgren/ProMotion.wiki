@@ -1,3 +1,5 @@
+[[link]]
+
 ## ProMotion::Delegate
 
 #### on_load(app, options)
@@ -94,7 +96,6 @@ end
 ### registered_push_notifications
 
 Returns the currently registered notifications as an array of symbols.
-
 
 
 
