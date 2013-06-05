@@ -54,7 +54,7 @@ class MyTableScreen < PM::TableScreen
   def on_refresh
     MyItems.pull_from_server do |items|
       @my_items = items
-      stop_refreshing
+      end_refreshing
       update_table_data
     end
   end
