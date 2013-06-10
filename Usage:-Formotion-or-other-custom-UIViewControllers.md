@@ -30,7 +30,7 @@ class MyFormScreen < PM::FormotionScreen
           placeholder: "required",
           type: :string,
           secure: true
-        }
+        }]
       }]
     }
   end
