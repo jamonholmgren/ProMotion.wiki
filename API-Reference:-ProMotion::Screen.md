@@ -186,7 +186,12 @@ open HomeScreen.new(nav_bar: true)
 open HomeScreen.new(nav_bar: true), hide_tab_bar: true
 
 # From any other screen (animated only applies to modals currently)
-open ModalScreen, modal: true, animated: true
+open ModalScreen.new, modal: true, animated: true
+
+# Opening a modal screen with transition or presentation styles
+open ModalScreen.new(nav_bar: true), 
+    transition_style: UIModalTransitionStyleFlipHorizontal,
+    presentation_style: UIModalPresentationFormSheet
 
 # From any screen (same as `open_root_screen`)
 open HomeScreen.new(nav_bar: true), close_all: true 
