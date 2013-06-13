@@ -136,6 +136,65 @@ def table_data
 end
 ```
 
+##### Accessory Views
+
+`TableScreen` supports the `:switch` accessory and custom accessory views.
+
+Using Switches:
+
+```ruby
+{
+  title: "Switch With Action",
+  accessory: {
+    view: :switch,
+    action: :foo
+  }
+}, {
+  title: "Switch With Action And Parameters",
+  accessory: {
+   view: :switch,
+   action: :foo,
+   arguments: { bar: 12 }
+ }
+}, {
+  title: "Switch With Cell Tap, Switch Action And Parameters",
+  accessory: {
+    view: :switch,
+    action: :foo,
+    arguments: { bar: 3 },
+  },
+  action: :fizz,
+  arguments: { buzz: 10 }
+}
+```
+
+Using a custom `accessory`:
+
+```ruby
+button = UIButton.buttonWithType(UIButtonTypeRoundedRect).tap{|b| b.titleLabel.text = "ACC" }
+# …
+[{
+  title: "", 
+  cells: [
+	{ 
+	  title: "My Cell with custom button"", 
+	  accessory: button
+	}
+  ]
+}]
+# OR
+[{
+  title: "", 
+  cells: [
+	{ 
+	  title: "My Cell with custom button"", 
+	  accessory: {
+	    view: button
+	  }
+	}
+  ]
+}]
+
 #### update_table_data
 
 Causes the table data to be refreshed, such as when a remote data source has
