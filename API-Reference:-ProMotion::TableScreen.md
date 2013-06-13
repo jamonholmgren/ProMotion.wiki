@@ -194,6 +194,7 @@ button = UIButton.buttonWithType(UIButtonTypeRoundedRect).tap{|b| b.titleLabel.t
 	}
   ]
 }]
+```
 
 #### update_table_data
 
