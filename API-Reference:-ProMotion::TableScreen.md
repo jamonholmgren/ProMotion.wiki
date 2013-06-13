@@ -177,7 +177,7 @@ button = UIButton.buttonWithType(UIButtonTypeRoundedRect).tap{|b| b.titleLabel.t
   title: "", 
   cells: [
 	{ 
-	  title: "My Cell with custom button"", 
+	  title: "My Cell with custom button", 
 	  accessory: button
 	}
   ]
