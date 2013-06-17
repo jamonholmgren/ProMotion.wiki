@@ -117,7 +117,7 @@ my_region = region({
 
 ## Tips / Tricks
 
-Here's a neat way to zoom into a specific marker in an animated fashiopn and then select the marker:
+Here's a neat way to zoom into a specific marker in an animated fashion and then select the marker:
 
 ```ruby
 def zoom_to_marker(marker)
