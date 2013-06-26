@@ -4,7 +4,7 @@ ProMotion::TableScreen allows you to easily create lists or "tables" as iOS call
 
 ![screen shot 2013-06-25 at 10 14 58 pm](https://f.cloud.github.com/assets/1479215/707518/5ea9291a-de1f-11e2-8186-4c4a02dc04a0.png)
 
-You can use the normal PM::TableScreen or PM::GroupedTableScreen for the grouped look:
+You can use the normal `PM::TableScreen` or `PM::GroupedTableScreen` for the grouped look:
 
 ![grouped table screen](https://f.cloud.github.com/assets/1479215/707499/63916eb6-de1e-11e2-90e4-e632202c5da7.png)
 
