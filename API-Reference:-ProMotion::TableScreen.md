@@ -1,6 +1,105 @@
 ## TableScreen
 
-*Has all the methods of Screen*
+ProMotion::TableScreen allows you to easily create lists or "tables" as iOS calls them. It's a subclass of [UITableViewController](http://developer.apple.com/library/ios/#documentation/uikit/reference/UITableViewController_Class/Reference/Reference.html) and has all the goodness of [PM::Screen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Screen) with some additional magic to make the tables work.
+
+<img src="http://clearsightstudio.github.com/ProMotion/img/ProMotion/full-featured-table-screen.png" />
+
+
+#### table_data
+      
+Method that is called to get the table's cell data and build the table.
+
+It consists of an array of cell groups, each of which contain an array of cells.
+
+```ruby
+def table_data
+  [{
+    title: "Northwest States",
+    cells: [
+      { title: "Oregon", action: :visit_state, arguments: { state: @oregon },
+      { title: "Washington", action: :visit_state, arguments: { state: @washington }
+    ]
+  }]
+end
+```
+
+You'll often be iterating through a group of objects. You can use `map` to easily build your table:
+
+```ruby
+def table_data
+  [{
+    title: "States",
+    cells: [
+      State.all.map do |state|
+        {
+          title: state.name,
+          action: :visit_state,
+          arguments: { state: state }
+        }
+      end
+    ]
+  }]
+end
+
+def visit_state(args={})
+  PM.logger.info args[:state] # => instance of State
+end
+```
+
+Example format using nearly all available options.
+
+<strong>Customizing:</strong> if you're getting crazy deep into styling your table cells,
+you really should be subclassing them and specifying that new class in <code>:cell_class</code>. But, if you *really* want to know what ProMotion can do:
+
+```ruby
+def table_data
+  [{
+    title: "Group Title",
+    cells: [{
+      # Title
+      title: "Full featured cell",
+      subtitle: "This is my subtitle",
+
+      # Tap action, passed arguments
+      action: :tapped_cell_1,
+      arguments: { data: [ "lots", "of", "data" ] },
+
+      # The UITableViewCell
+      cell_style: UITableViewCellStyleSubtitle,
+      cell_identifier: "Cell",
+      cell_class: PM::TableViewCell,
+
+      # View attributes. You can pass any attributes you want in here and they'll
+      # be applied with `set_attributes`.
+      height: 50, # manually changes the cell's height
+      masks_to_bounds: true,
+      background_color: UIColor.whiteColor, # Creates a UIView for the backgroundView
+      selection_style: UITableViewCellSelectionStyleGray,
+
+      # Accessory views (new in 1.0)
+      accessory: {
+        view: :switch, # UIView or :switch
+        value: true, # whether it's "checked" or not
+        action: :accessory_switched,
+        arguments: { some_arg: true } # :value is passed in if a hash
+      },
+
+      # Images
+      image: { image: UIImage.imageNamed("something"), radius: 15 }, # radius is optional
+      # You can also specify an image with just a UIImage or a String
+      # image: UIImage.imageNamed("something"),
+      # image: "something",
+      remote_image: {  # remote image, requires SDWebImage CocoaPod
+        url: "http://placekitten.com/200/300", placeholder: "some-local-image",
+        size: 50, radius: 15
+      },
+ 
+      # Additional subviews
+      subviews: [ @some_view, @some_other_view ] # arbitrary views added to the cell
+    }]
+  }]
+end
+```
 
 #### searchable(placeholder: "placeholder text")
     
@@ -11,6 +110,8 @@ class MyTableScreen < PM::TableScreen
   searchable placeholder: "Search This Table"
 end
 ```
+
+![Searchable Image](https://f.cloud.github.com/assets/1479215/707490/ba750216-de1d-11e2-9594-0880b12f8ffe.png)
 
 You can prevent any table cell from being included in search results by setting the cell attribute `searchable` to `false` like this:
 
@@ -62,83 +163,11 @@ class MyTableScreen < PM::TableScreen
 end
 ```
 
-#### table_data
-      
-Method that is called to get the table's cell data and build the table.
-Example format using nearly all available options.
-
-<strong>Customizing:</strong> if you're getting crazy deep into styling your table cells,
-you really should be subclassing them and specifying that new class in <code>:cell_class</code>.
-
-<strong>Performance note:</strong> It's best to build this array in a different method
-and store it in something like <code>@table_data</code>. Then your <code>table_data</code>
-method just returns that.
-
-<strong>Cell identifiers:</strong> If you have different "types" of cells, provide a common `cell_identifier:`
-in a type so they retain their properties as the user scrolls.
-
-<img src="http://clearsightstudio.github.com/ProMotion/img/ProMotion/full-featured-table-screen.png" />
-
-```ruby
-def table_data
-  [{
-    title: "Table cell group 1",
-    cells: [{
-      title: "Simple cell",
-      action: :this_cell_tapped,
-      arguments: { id: 4 }
-    }, {
-      # Title
-      title: "Full featured cell",
-      subtitle: "This is my subtitle",
-
-      # Tap action, passed arguments
-      action: :tapped_cell_1,
-      arguments: { data: [ "lots", "of", "data" ] },
-
-      # The UITableViewCell
-      cell_style: UITableViewCellStyleSubtitle,
-      cell_identifier: "Cell",
-      cell_class: PM::TableViewCell,
-
-      # View attributes. You can pass any attributes you want in here and they'll
-      # be applied with `set_attributes`.
-      height: 50, # manually changes the cell's height
-      masks_to_bounds: true,
-      background_color: UIColor.whiteColor, # Creates a UIView for the backgroundView
-      selection_style: UITableViewCellSelectionStyleGray,
-
-      # Accessory views
-      accessory: :switch, # currently only :switch is supported
-      accessory_view: @some_accessory_view,
-      accessory_checked: true, # whether it's "checked" or not
-
-      # Images
-      image: { image: UIImage.imageNamed("something"), radius: 15 }, # radius is optional
-      # You can also specify an image with just a UIImage or a String
-      # image: UIImage.imageNamed("something"),
-      # image: "something",
-      remote_image: {  # remote image, requires SDWebImage CocoaPod
-        url: "http://placekitten.com/200/300", placeholder: "some-local-image",
-        size: 50, radius: 15
-      },
- 
-      # Additional subviews
-      subviews: [ @some_view, @some_other_view ] # arbitrary views added to the cell
-    }]
-  }, {
-    title: "Table cell group 2",
-    cells: [{
-      title: "Log out",
-      action: :log_out
-    }]
-  }]
-end
-```
-
-##### Accessory Views
+#### Accessory Views
 
 `TableScreen` supports the `:switch` accessory and custom accessory views.
+
+![Switch](https://f.cloud.github.com/assets/1479215/707499/63916eb6-de1e-11e2-90e4-e632202c5da7.png)
 
 Using Switches:
 
@@ -150,14 +179,14 @@ Using Switches:
     action: :foo
   }
 }, {
-  title: "Switch With Action And Parameters",
+  title: "Switch with Action and Parameters",
   accessory: {
    view: :switch,
    action: :foo,
    arguments: { bar: 12 }
  }
 }, {
-  title: "Switch With Cell Tap, Switch Action And Parameters",
+  title: "Switch with Cell Tap, Switch Action and Parameters",
   accessory: {
     view: :switch,
     action: :foo,
@@ -176,7 +205,7 @@ button = UIButton.buttonWithType(UIButtonTypeRoundedRect).tap{|b| b.titleLabel.t
 [{
   title: "", 
   cells: [
-	{ 
+    { 
 	  title: "My Cell with custom button", 
 	  accessory: button
 	}
@@ -211,7 +240,7 @@ class MyTableScreen < PM::TableScreen
           {
             title: item.name,
             action: :tapped_item,
-            arguments: item
+            arguments: { item: item }
           }
         end
       }]
@@ -242,7 +271,9 @@ def table_data_index
  return ("A".."Z").to_a
 end
 ```
-But you'll more likely want to do something like this:
+
+Or just grab the first letter of the title of each section:
+
 ```ruby
 def table_data_index
   # Returns an array of the first letter of the title of each section.
@@ -251,8 +282,6 @@ end
 ```
 
 ## Deleting table cells
-
-### Just get it gone:
 
 You can immediately delete a cell by doing this:
 
@@ -286,9 +315,11 @@ def delete_cell_at(section, row)
 end
 ```
 
-## Gotchas
+## Gotchas, Hints, Tips
 
 #### Cell Reuse
+
+**NOTE: In version 1.0, cells automatically get a customized cell identifier based on their attributes, eliminating most of the cell reuse issues. This section applies to PM < 1.0**
 
 Since ProMotion uses the Objective-C UITableViewCell creation paradigm where cell identifiers are initialized and the cells are re-used, you may have trouble in large tableviews with unwanted cell reuse. For instance, you may set the `image` property on one cell and as you scroll, that image cell gets reused on a cell that doesn't have the `image` property set. Setting `image: nil` on the cells that aren't supposed to have images may not always work.
 
