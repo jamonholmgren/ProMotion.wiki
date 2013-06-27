@@ -162,6 +162,16 @@ class ParentScreen < PM::Screen
 end
 ```
 
+If you want to close back to the root screen or any other screen in the navigation stack, use `to_screen:`:
+
+```ruby
+class ChildScreen < PM::Screen
+  def close_to_root
+    close to_screen: self.navigation_controller.rootViewController
+  end
+end
+```
+
 #### open_root_screen(screen)
 
 Closes all other open screens and opens `screen` as the root view controller.
