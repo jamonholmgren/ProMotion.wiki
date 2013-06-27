@@ -167,7 +167,7 @@ If you want to close back to the root screen or any other screen in the navigati
 ```ruby
 class ChildScreen < PM::Screen
   def close_to_root
-    close to_screen: self.navigation_controller.rootViewController
+    close to_screen: self.navigation_controller.viewControllers.first
   end
 end
 ```
