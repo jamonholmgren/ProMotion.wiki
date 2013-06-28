@@ -35,7 +35,13 @@ end
 #### on_appear
 
 Callback for when the screen appears.
+#### will_present
 
+Callback for before the screen is pushed onto the navigation controller.
+
+#### on_presented
+
+Callback for when the screen is pushed onto the navigation controller. 
 #### will_appear
 
 Callback for before the screen appears.
@@ -51,10 +57,17 @@ def will_appear
   end
 end
 ```
-
 #### will_disappear
 
 Callback for before the screen disappears.
+
+#### will_dismiss
+
+Callback for before the screen is popped off the Navigation Controller. Remove Notification Center Observers and other such things here.
+
+#### on_dismiss
+
+Callback for after the screen is popped off the Navigation Controller.
 
 #### will_rotate(orientation, duration)
 
