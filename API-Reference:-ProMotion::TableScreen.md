@@ -49,13 +49,10 @@ def visit_state(args={})
 end
 ```
 
-Example format using nearly all available options.
-
-
 <img src="http://clearsightstudio.github.com/ProMotion/img/ProMotion/full-featured-table-screen.png" />
 
 <strong>Customizing:</strong> if you're getting crazy deep into styling your table cells,
-you really should be subclassing them and specifying that new class in <code>:cell_class</code>. But, if you *really* want to know what ProMotion can do:
+you really should be subclassing them and specifying that new class in <code>:cell_class</code>. But, if you *really* want to know what ProMotion can do, here's an example format using nearly all available options:
 
 ```ruby
 def table_data
@@ -89,6 +86,9 @@ def table_data
         action: :accessory_switched,
         arguments: { some_arg: true } # :value is passed in if a hash
       },
+
+      # Swipe-to-delete
+      editing_style: :delete, # (can be :delete, :insert, or :none)
 
       # Images
       image: { image: UIImage.imageNamed("something"), radius: 15 }, # radius is optional
