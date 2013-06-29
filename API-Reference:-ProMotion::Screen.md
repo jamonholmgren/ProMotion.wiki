@@ -39,17 +39,13 @@ Callback for when the screen appears.
 
 Callback for before the screen is pushed onto the navigation controller.
 
-#### on_presented
-
-Callback for when the screen is pushed onto the navigation controller. 
-#### will_appear
-
-Callback for before the screen appears.
-This is a good place to put your subviews, but be careful that
-you don't add things more than once on subsequent screen loads.
+This is a good place to set up your screen as it's (usually) only called once.
+*It could be called more than once if you keep the instance after it's
+closed and then open using that instance. To be safe, keep track of whether
+it's been set up already or not.*
 
 ```ruby
-def will_appear
+def will_present
   @view_set_up ||= begin
     add SomeView.new, background_color: UIColor.whiteColor
     add SomeView.new, background_color: UIColor.redColor
@@ -57,6 +53,15 @@ def will_appear
   end
 end
 ```
+
+#### on_presented
+
+Callback for when the screen is pushed onto the navigation controller. 
+
+#### will_appear
+
+Callback for before the screen appears.
+
 #### will_disappear
 
 Callback for before the screen disappears.
@@ -81,8 +86,8 @@ Set a nav bar button. `args` can be `image:`, `title:`, `system_icon:`, `button:
 set_nav_bar_button :left, 
   title: "Button Title",
   image: UIImage.imageNamed("left-nav"),
-  system_icon: UIBarButtonSystemItemReply
-  # button: UIBarButtonItem.initWithTitle:style:target:action: # for custom button
+  system_icon: UIBarButtonSystemItemReply,
+  button: UIBarButtonItem.initWithTitle("My button", style: UIBarButtonItemStyleBordered, target: self, action: :tapped_button) # for custom button
 ```
 
 #### title
