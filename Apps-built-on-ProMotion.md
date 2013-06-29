@@ -21,3 +21,7 @@ This was the genesis of ProMotion. [ClearSight Studio](http://www.clearsightstud
 [![WSCrime](http://a2.mzstatic.com/us/r1000/086/Purple/v4/f4/8d/82/f48d82c7-68bb-933d-5db3-7f93357ddf7b/mzl.dndttxht.175x175-75.jpg)](http://www.mohawkapps.com/winston-salem-crime-map/download/)
 
 Have an interest in crime statistics and locations? Live in Winston-Salem, NC? This hyper-local and [open source](https://github.com/MohawkApps/WSCrime) RubyMotion app uses a mixture of custom UIViewControllers and ProMotion for ease of setting attributes and adding views. Check it out [on the App Store](http://www.mohawkapps.com/winston-salem-crime-map/download/) or [fork it and contribute](https://github.com/MohawkApps/WSCrime)!
+
+### Your app here
+
+Tweet [@jamonholmgren](https://twitter.com/jamonholmgren) if you built an app in ProMotion and want it included here!
