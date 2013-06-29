@@ -11,7 +11,13 @@ Coowl (by [@puelocesar](https://twitter.com/puelocesar)) is a photo editing/effe
 This was the genesis of ProMotion. [ClearSight Studio](http://www.clearsightstudio.com/) ([Jamon Holmgren](http://twitter.com/jamonholmgren)'s company) built the app for Kijome Software, a small app investment company. We extracted ProMotion from that code.
 
 ### TipCounter App
+
+[![TipCounter](http://a2.mzstatic.com/us/r1000/084/Purple/v4/fc/7b/25/fc7b2564-a93d-d40c-7a38-3078766ea077/mzl.dyokqjsd.175x175-75.jpg)](https://itunes.apple.com/us/app/tip-counter/id418749608?mt=8&ls=1)
+
 [TipCounter](http://www.tipcounterapp.com) was built by [Matt Brewer](https://github.com/macfanatic/) for bartenders and servers to easily track their tips.  Used ProMotion and the development was a lot of fun!
 
 ### Winston-Salem Crime Map
+
+[![WSCrime](http://a2.mzstatic.com/us/r1000/086/Purple/v4/f4/8d/82/f48d82c7-68bb-933d-5db3-7f93357ddf7b/mzl.dndttxht.175x175-75.jpg)](http://www.mohawkapps.com/winston-salem-crime-map/download/)
+
 Have an interest in crime statistics and locations? Live in Winston-Salem, NC? This hyper-local and [open source](https://github.com/MohawkApps/WSCrime) RubyMotion app uses a mixture of custom UIViewControllers and ProMotion for ease of setting attributes and adding views. Check it out [on the App Store](http://www.mohawkapps.com/winston-salem-crime-map/download/) or [fork it and contribute](https://github.com/MohawkApps/WSCrime)!
