@@ -21,6 +21,29 @@ def on_unload
 end
 ```
 
+#### open_tab_bar(*screens)
+
+Opens a UITabBarController with the specified screens as the root view controller of the current app.
+iOS doesn't allow opening a UITabBar as a sub-view.
+
+```ruby
+def on_load(app, options)
+  open_tab_bar HomeScreen, AboutScreen, ThirdScreen, HelpScreen
+end
+```
+
+#### open_split_screen(master, detail)
+
+*iPad apps only*
+Opens a UISplitScreenViewController with the specified screens as the root view controller of the current app
+
+```ruby
+def on_load(app, options)
+  open_split_screen MasterScreen, DetailScreen, 
+    icon: "split-icon", title: "Split Screen Title" # optional
+end
+```
+
 #### #status_bar
 
 Class method that allows hiding or showing the status bar.
@@ -94,6 +117,5 @@ end
 ### registered_push_notifications
 
 Returns the currently registered notifications as an array of symbols.
-
 
 
