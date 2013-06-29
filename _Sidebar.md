@@ -15,6 +15,7 @@
 ---
 
 * [Getting Started Guide](https://github.com/clearsightstudio/ProMotion/wiki/Getting-Started-Guide)
+* [Basic Usage Examples](https://github.com/clearsightstudio/ProMotion/wiki/Basic-Usage-Examples)
 * [Formotion or other custom UIViewControllers](https://github.com/clearsightstudio/ProMotion/wiki/Usage:-Formotion-or-other-custom-UIViewControllers)
 * [Push Notifications](https://github.com/clearsightstudio/ProMotion/wiki/Usage:-Push-Notifications)
 
