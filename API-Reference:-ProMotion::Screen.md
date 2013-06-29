@@ -149,12 +149,6 @@ Accessor for self.view.frame
 
 The main view for this screen.
 
-#### ios_version
-
-Returns the iOS version that is running on the device.
-
-*Don't rely on this as it may be removed in a future version of ProMotion.*
-
 #### app_delegate
 
 Returns the AppDelegate. Same as `UIApplication.sharedApplication.delegate`.
