@@ -226,7 +226,7 @@ open MasterScreen, in_master: true # if you're in a split view (ignored if not)
 open DetailScreen, in_detail: true # if you're in a split view (ignored if not)
 ```
 
-Any accessors in `screen` can also be set in this hash.
+Any accessors in `screen` can also be set in the `new` hash argument.
 
 ```ruby
 class ProfileScreen < PM::Screen
