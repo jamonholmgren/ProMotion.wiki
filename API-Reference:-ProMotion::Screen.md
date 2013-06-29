@@ -269,10 +269,13 @@ end
 
 #### open_tab(tab)
 
-Opens the tab where the "string" title matches the passed in tab
+Opens the tab where the "string" title matches the passed in `tab` string. You can also
+provide a number (starting at 0) and the tab with that index will be opened.
 
 ```ruby
 open_tab "About"
+
+open_tab 3 # fourth tab is opened
 ```
 
 #### should_autorotate
