@@ -140,6 +140,8 @@ You can supply additional textual data that you want to be searchable but not di
 }]
 ```
 
+If you need to know if the current table screen is being searched, `searching?` will return `true` if the user has entered into the search bar (even if there is no search results yet)
+
 #### refreshable(options = {})
 
 Class method to make the current table have pull-to-refresh. All parameters are optional.
