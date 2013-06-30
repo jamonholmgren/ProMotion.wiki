@@ -32,7 +32,7 @@ You'll often be iterating through a group of objects. You can use `map` to easil
 def table_data
   [{
     title: "States",
-    cells: [
+    cells:
       State.all.map do |state|
         {
           title: state.name,
@@ -40,7 +40,6 @@ def table_data
           arguments: { state: state }
         }
       end
-    ]
   }]
 end
 
