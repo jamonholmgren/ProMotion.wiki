@@ -290,6 +290,15 @@ end
 
 ## Deleting table cells
 
+If you specify `editing_style :delete` in your cell, you can swipe to reveal a delete button on that cell. When you tap the button, the cell will be removed in an animated fashion and the cell will be removed from its respective `table_data` section. If you need a callback for every cell that's deleted, you can implement the `deleted_cell(cell)` method, where `cell` is the attributes form the original cell object.
+
+Example:
+```ruby
+def deleted_cell(cell)
+  # do something with cell here.
+end
+```
+
 You can immediately delete a cell by doing this:
 
 ```ruby
