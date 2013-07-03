@@ -32,4 +32,6 @@ Returns a json string representation of the push notification object.
 notification.to_json  # => '{"aps":{"alert":"My test notification","sound":"default"}}'
 ```
 
+A `method_missing` implementation will respond to all methods that are keys in the notification hash.
+
 See [Usage: Push Notifications](https://github.com/clearsightstudio/ProMotion/wiki/Usage:-Push-Notifications) for more info.
