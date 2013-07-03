@@ -288,34 +288,38 @@ def table_data_index
 end
 ```
 
-## Deleting table cells
+## on_cell_deleted(cell)
 
-If you specify `editing_style :delete` in your cell, you can swipe to reveal a delete button on that cell. When you tap the button, the cell will be removed in an animated fashion and the cell will be removed from its respective `table_data` section. If you need a callback for every cell that's deleted, you can implement the `deleted_cell(cell)` method, where `cell` is the attributes form the original cell object.
+If you specify `editing_style :delete` in your cell, you can swipe to reveal a delete button on that cell. When you tap the button, the cell will be removed in an animated fashion and the cell will be removed from its respective `table_data` section. If you need a callback for every cell that's deleted, you can implement the `on_cell_deleted(cell)` method, where `cell` is the attributes form the original cell data object.
 
 Example:
+
 ```ruby
-def deleted_cell(cell)
-  # do something with cell here.
+def on_cell_deleted(cell)
+  if cell[:arguments][:some_value] == "something"
+    App.alert "Sorry, can't delete that row." # assuming BubbleWrap here
+    false
+  else
+    RemoteObject.find(cell[:arguments][:id]).delete_remotely
+    true # return anything *but* false to allow deletion in the UI
+  end
 end
 ```
 
-You can immediately delete a cell by doing this:
+### delete_row(indexpath, animation=nil)
+
+You can call `delete_row(indexpath, animation)` to delete. Both the UI and the internal
+data hash are updated when you do this.
 
 ```ruby
-def delete_cell_at(section, row)
-  @data[section][:cells].delete_at row
-  update_table_data
-end
-```
-
-### Deleting a cell with a pretty animation
-
-Call `delete_row(indexpath, animation=nil)`. The cell will be deleted in an animated way and the internal table_data object is updated for the next time you call `update_table_data`
-
-```ruby
-def delete_cell_at(section, row)
+def my_delete_method(section, row)
   # the 2nd argument is optional. Defaults to UITableViewRowAnimationAutomatic
-  # Animation options take a UITableViewRowAnimation:
+  delete_row(NSIndexPath.indexPathForRow(row, inSection:section), UITableViewRowAnimationFade)
+end
+```
+
+```ruby
+  # UITableViewRowAnimation options:
   # typedef enum {
   #    UITableViewRowAnimationFade,
   #    UITableViewRowAnimationRight,
@@ -326,9 +330,6 @@ def delete_cell_at(section, row)
   #    UITableViewRowAnimationMiddle,
   #    UITableViewRowAnimationAutomatic = 100
   # } UITableViewRowAnimation;
-
-  delete_row(NSIndexPath.indexPathForRow(row, inSection:section), UITableViewRowAnimationFade)
-end
 ```
 
 ## Gotchas, Hints, Tips
