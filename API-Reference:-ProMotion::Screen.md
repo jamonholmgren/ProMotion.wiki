@@ -24,12 +24,30 @@ s.nav_bar? # => true
 #### set_tab_bar_item(args)
 
 Creates the tab that is shown in a tab bar item.
-Arguments: <code>{ icon: "imagename", system_icon: UISystemIconContacts, title: "tabtitle" }</code>
+Arguments: <code>{ icon: "imagename", system_icon: UITabBarSystemItemContacts, title: "tabtitle" }</code>
 
 ```ruby
 def on_load
   set_tab_bar_item icon: "custom_icon_5", title: "Custom"
 end
+```
+
+System icons available:
+```
+typedef enum {
+   UITabBarSystemItemMore,
+   UITabBarSystemItemFavorites,
+   UITabBarSystemItemFeatured,
+   UITabBarSystemItemTopRated,
+   UITabBarSystemItemRecents,
+   UITabBarSystemItemContacts,
+   UITabBarSystemItemHistory,
+   UITabBarSystemItemBookmarks,
+   UITabBarSystemItemSearch,
+   UITabBarSystemItemDownloads,
+   UITabBarSystemItemMostRecent,
+   UITabBarSystemItemMostViewed,
+} UITabBarSystemItem;
 ```
 
 #### on_appear
