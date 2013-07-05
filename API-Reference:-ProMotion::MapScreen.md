@@ -72,6 +72,10 @@ Returns an array of all the annotations.
 
 Selects a single annotation.
 
+#### select_annotation_at(annotation_index, animated=true)
+
+Selects a single annotation using the annotation at the index of your `annotation_data` array.
+
 #### selected_annotations
 
 Returns an array of annotations that are selected. If no annotations are selected, returns `nil`.
