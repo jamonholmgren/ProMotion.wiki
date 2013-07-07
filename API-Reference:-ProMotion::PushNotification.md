@@ -10,7 +10,7 @@
 You receive this object in your AppDelegate's `on_push_notification` method.
 
 ```ruby
-def on_push_notification(notification)
+def on_push_notification(notification, launched)
   notification.to_json  # => '{"aps":{"alert":"My test notification","badge":3,"sound":"default"}, "custom": "Jamon Holmgren"}'
   notification.alert    # => "My test notification"
   notification.badge    # => 3
@@ -27,7 +27,7 @@ them in the simulator. We provide a way to do that from the REPL or in code.
 PM::PushNotification.simulate alert: "This is my test", badge: 4, sound: "default", custom: "custom"
 ```
 ```ruby
-def on_push_notification(notification, just_launched)
+def on_push_notification(notification, launched)
   notification.aps # => { alert: "This is my test", badge: sound: "default"}
   notification.alert # => "This is my test"
   notification.custom # => 'custom'
