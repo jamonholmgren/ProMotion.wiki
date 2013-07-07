@@ -1,5 +1,3 @@
-## ProMotion::Delegate
-
 ### Contents
 
 * [Methods](?#methods)
