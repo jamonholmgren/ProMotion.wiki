@@ -65,3 +65,17 @@ will raise a NoMethodError if there isn't a corresponding key.
 notification.my_custom_key # => "My custom data"
 notification.no_key_here # => NoMethodError
 ```
+
+### Class Methods
+
+**None.**
+
+### Accessors
+
+#### notification
+
+Returns the raw notification object provided by iOS.
+
+```ruby
+notification.notification # => Hash
+```
