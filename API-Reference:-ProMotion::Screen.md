@@ -1,10 +1,19 @@
-## ProMotion::Screen
+### Contents
 
-PM::Screen is the main object in ProMotion and a subclass of UIViewController. It adds a lot of syntactic sugar and abstraction to make your life easier.
+* [Usage](?#usage)
+* [Methods](?#methods)
+* [Class Methods](?#class-methods)
+* [Accessors](?#accessors)
+
+### Usage
+
+PM::Screen is the primary object in ProMotion and a subclass of UIViewController. It adds a lot of syntactic sugar and abstraction to make your life easier.
+
+### Methods
 
 #### modal?
 
-Returns if the screen was opened in a modal window. (was `is_modal?`)
+Returns if the screen was opened in a modal window.
 
 ```ruby
 m = ModalScreen.new
@@ -14,7 +23,7 @@ m.modal? # => true
 
 #### nav_bar?
 
-Returns if the screen is contained in a navigation controller. (was `has_nav_bar?`)
+Returns if the screen is currently contained in a navigation controller. (was `has_nav_bar?`)
 
 ```ruby
 open s = HomeScreen.new(nav_bar: true)
@@ -27,27 +36,12 @@ Creates the tab that is shown in a tab bar item.
 Arguments: <code>{ icon: "imagename", system_icon: UITabBarSystemItemContacts, title: "tabtitle" }</code>
 
 ```ruby
-def on_load
+def will_appear
   set_tab_bar_item icon: "custom_icon_5", title: "Custom"
+  set_tab_bar_item system_icon: :more 
+  # :more, :favorites, :featured, :top_rated, :recents, :contacts,
+  # :history, :bookmarks, :search, :downloads, :most_recent, :most_viewed
 end
-```
-
-System icons available:
-```
-typedef enum {
-   UITabBarSystemItemMore,
-   UITabBarSystemItemFavorites,
-   UITabBarSystemItemFeatured,
-   UITabBarSystemItemTopRated,
-   UITabBarSystemItemRecents,
-   UITabBarSystemItemContacts,
-   UITabBarSystemItemHistory,
-   UITabBarSystemItemBookmarks,
-   UITabBarSystemItemSearch,
-   UITabBarSystemItemDownloads,
-   UITabBarSystemItemMostRecent,
-   UITabBarSystemItemMostViewed,
-} UITabBarSystemItem;
 ```
 
 #### on_appear
@@ -329,3 +323,13 @@ Fires after the device is rotated.
 #### supported_device_families
 
 Returns either `:iphone` or `:ipad`.
+
+---
+
+### Class Methods
+
+
+
+---
+
+### Accessors
