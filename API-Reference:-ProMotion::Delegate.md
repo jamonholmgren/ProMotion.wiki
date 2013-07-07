@@ -42,7 +42,8 @@ end
 
 #### open_split_screen(master, detail)
 
-*iPad apps only*
+**iPad apps only**
+
 Opens a UISplitScreenViewController with the specified screens as the root view controller of the current app
 
 ```ruby
@@ -74,7 +75,7 @@ def logging_out
 end
 ```
 
-From a screen you'll have to reference the app_delegate:
+**NOTE:** From a screen you'll have to reference the app_delegate:
 
 ```ruby
 def log_out
@@ -100,21 +101,29 @@ end
 #### on_push_notification(notification)
 
 Method called when the app is launched via a notification or a notification is received
-in-app. `notification` is a PM::PushNotification object which is a thin wrapper around
-the notification hash provided by iOS.
+in-app. `notification` is a
+[PM::PushNotification](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::PushNotification)
+object which is a thin wrapper around the notification hash provided by iOS.
 
 ```ruby
 def on_push_notification(notification)
+  notification.to_json  # => '{"aps":{"alert":"My test notification","badge":3,"sound":"default"}, "custom": "Jamon Holmgren"}'
   notification.alert    # => "My test notification"
   notification.badge    # => 3
   notification.sound    # => "default"
-  notification.to_json  # => '{"aps":{"alert":"My test notification","sound":"default"}}'
+  notification.custom   # => "Jamon Holmgren"
 end
 ```
 
 #### registered_push_notifications
 
 Returns the currently registered notifications as an array of symbols.
+
+```ruby
+def some_method
+  registered_push_notifications # => [ :badge, :sound, :alert, :newsstand ]
+end
+```
 
 ---
 
@@ -163,4 +172,3 @@ def some_method
   self.home_screen #=> PM::Screen instance
 end
 ```
-
