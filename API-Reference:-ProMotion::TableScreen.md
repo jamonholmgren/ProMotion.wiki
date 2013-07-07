@@ -151,20 +151,12 @@ end
 
 This method allows you to create a "jumplist", the index on the right side of the table
 
-```ruby
-def table_data_index
-  # Ruby magic to make an alphabetical array of letters.
-  # Try this in Objective-C and tell me you want to go back.
- return ("A".."Z").to_a
-end
-```
-
-Or just grab the first letter of the title of each section:
+A good way to do this is to grab the first letter of the title of each section:
 
 ```ruby
 def table_data_index
   # Returns an array of the first letter of the title of each section.
-  table_data.collect{|section| section[:title][0] }
+  table_data.collect{ |section| section[:title][0] }
 end
 ```
 
