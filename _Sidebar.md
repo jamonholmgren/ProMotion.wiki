@@ -15,8 +15,8 @@
 ---
 
 * [Guide: Getting Started](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Getting-Started)
-* [Guide: Formotion or other custom UIViewControllers](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Formotion-or-other-custom-UIViewControllers)
-* [Reference: All available table_data options](https://github.com/clearsightstudio/ProMotion/wiki/Reference%3A-All-available-table_data-options)
+* [Guide: Formotion/custom UIViewController](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Formotion-or-other-custom-UIViewControllers)
+* [Reference: table_data options](https://github.com/clearsightstudio/ProMotion/wiki/Reference%3A-All-available-table_data-options)
 
 ## Apps
 
