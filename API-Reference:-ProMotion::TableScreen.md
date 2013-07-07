@@ -59,7 +59,7 @@ def visit_state(args={})
 end
 ```
 
-#### View the [Reference: All available table_data options](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-All-available-table_data-options) for a complete reference.
+View the [Reference: All available table_data options](https://github.com/clearsightstudio/ProMotion/wiki/Reference:-All-available-table_data-options) for a complete reference.
 
 #### searchable(placeholder: "placeholder text")
     
