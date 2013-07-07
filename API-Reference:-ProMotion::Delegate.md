@@ -1,5 +1,13 @@
 ## ProMotion::Delegate
 
+### Contents
+
+* [Methods](#methods)
+* [Class Methods](#class-methods)
+* [Accessors](#accessors)
+
+### Methods
+
 #### on_load(app, options)
 
 First method called when starting your app. Open your first screen, tab bar, or split view here.
@@ -114,8 +122,41 @@ def on_push_notification(notification)
 end
 ```
 
-### registered_push_notifications
+#### registered_push_notifications
 
 Returns the currently registered notifications as an array of symbols.
 
+---
+
+### Accessors
+
+#### window
+
+References the UIWindow that is auto-created with the first `open`, `open_tab_bar`, or `open_split_screen` call.
+
+```ruby
+def some_method
+  self.window #=> UIWindow instance
+end
+```
+
+#### aps_notification
+
+References the latest Apple Push Services notification. A [PM::PushNotification](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::PushNotification) object.
+
+```ruby
+def some_method
+  self.aps_notification #=> PM::PushNotification instance
+end
+```
+
+#### home_screen
+
+References the root screen for the app. **Only set if you open using `open`, not `open_tab_bar` or `open_split_screen`.**
+
+```ruby
+def some_method
+  self.home_screen #=> PM::Screen instance
+end
+```
 
