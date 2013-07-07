@@ -96,20 +96,11 @@ Using Switches:
 }
 ```
 
-Using a custom `accessory`:
+Using a custom `accessory` view:
 
 ```ruby
 button = UIButton.buttonWithType(UIButtonTypeRoundedRect).tap{|b| b.titleLabel.text = "ACC" }
 # …
-[{
-  title: "", 
-  cells: [
-    { title: "My Cell with custom button", accessory: button }
-  ]
-}]
-
-**...or...**
-
 [{
   title: "", 
   cells: [
