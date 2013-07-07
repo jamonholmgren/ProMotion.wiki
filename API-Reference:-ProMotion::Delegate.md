@@ -52,16 +52,6 @@ def on_load(app, options)
 end
 ```
 
-#### #status_bar
-
-Class method that allows hiding or showing the status bar.
-
-```ruby
-class AppDelegate < PM::Delegate
-  status_bar false, animation: :none # :slide, :fade
-end
-```
-
 #### register_for_push_notifications(*types)
 
 Method you can call to register your app for push notifications. You'll also want to implement
@@ -125,6 +115,20 @@ end
 #### registered_push_notifications
 
 Returns the currently registered notifications as an array of symbols.
+
+---
+
+### Class Methods
+
+#### status_bar
+
+Class method that allows hiding or showing the status bar.
+
+```ruby
+class AppDelegate < PM::Delegate
+  status_bar false, animation: :none # :slide, :fade
+end
+```
 
 ---
 
