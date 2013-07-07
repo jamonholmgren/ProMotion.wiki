@@ -1,8 +1,38 @@
 ### Contents
 
+* [Usage](?#usage)
 * [Methods](?#methods)
 * [Class Methods](?#class-methods)
 * [Accessors](?#accessors)
+
+### Usage
+
+The PM::Delegate gives you ProMotion syntactic sugar for your AppDelegate class.
+
+```ruby
+# app/app_delegate.rb
+class AppDelegate < PM::Delegate
+  status_bar false, animation: :none
+
+  def on_load(app, options)
+    register_for_push_notifications :badge, :sound, :alert, :newsstand
+    PM.logger.info registered_push_notifications
+    open HomeScreen
+  end
+
+  def on_unload
+    unregister_for_push_notifications
+  end
+
+  def on_push_registration(token, error)
+    PM.logger.info token
+  end
+
+  def on_push_notification(notification)
+    PM.logger.info notification.to_json
+  end
+end
+```
 
 ### Methods
 
