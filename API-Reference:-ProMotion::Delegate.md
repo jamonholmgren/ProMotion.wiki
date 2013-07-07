@@ -126,15 +126,17 @@ def on_push_registration(token, error)
 end
 ```
 
-#### on_push_notification(notification)
+#### on_push_notification(notification, launched)
 
 Method called when the app is launched via a notification or a notification is received
 in-app. `notification` is a
 [PM::PushNotification](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::PushNotification)
-object which is a thin wrapper around the notification hash provided by iOS.
+object which is a thin wrapper around the notification hash provided by iOS. `launched`
+is a boolean letting you know whether the notification initiated your app's launch (true) or
+if your app was already running (false).
 
 ```ruby
-def on_push_notification(notification)
+def on_push_notification(notification, launched)
   notification.to_json  # => '{"aps":{"alert":"My test notification","badge":3,"sound":"default"}, "custom": "Jamon Holmgren"}'
   notification.alert    # => "My test notification"
   notification.badge    # => 3
