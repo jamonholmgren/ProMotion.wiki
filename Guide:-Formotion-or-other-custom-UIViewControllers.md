@@ -1,5 +1,3 @@
-# Using your own UIViewControllers with ProMotion
-
 Sometimes you want to inherit from a different UIViewController other than that provided by ProMotion.
 **RubyMotion doesn't currently allow us to override built-in methods when including them as a module.**
 And we really need to override `viewDidLoad` and others.
