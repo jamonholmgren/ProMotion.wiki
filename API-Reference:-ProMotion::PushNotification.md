@@ -19,7 +19,20 @@ def on_push_notification(notification)
 end
 ```
 
-See [Usage: Push Notifications](https://github.com/clearsightstudio/ProMotion/wiki/Usage:-Push-Notifications) for more info.
+The best way to test push notifications is on a device, but it's often useful to test 
+them in the simulator. We provide a way to do that from the REPL or in code.
+
+```ruby
+# In REPL
+PM::PushNotification.simulate alert: "This is my test", badge: 4, sound: "default", custom: "custom"
+```
+```ruby
+def on_push_notification(notification, just_launched)
+  notification.aps # => { alert: "This is my test", badge: sound: "default"}
+  notification.alert # => "This is my test"
+  notification.custom # => 'custom'
+end
+```
 
 ### Methods
 
