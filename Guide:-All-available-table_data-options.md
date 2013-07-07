@@ -1,5 +1,3 @@
-### All available table_data options
-
 <img src="http://clearsightstudio.github.com/ProMotion/img/ProMotion/full-featured-table-screen.png" />
 
 <strong>Customizing:</strong> if you're getting crazy deep into styling your table cells,
