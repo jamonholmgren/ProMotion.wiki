@@ -17,7 +17,6 @@
 * [Getting Started Guide](https://github.com/clearsightstudio/ProMotion/wiki/Getting-Started-Guide)
 * [Formotion or other custom UIViewControllers](https://github.com/clearsightstudio/ProMotion/wiki/Usage:-Formotion-or-other-custom-UIViewControllers)
 * [Push Notifications](https://github.com/clearsightstudio/ProMotion/wiki/Usage:-Push-Notifications)
-* [Guide: All available table_data options](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-All-available-table_data-options)
 
 ## Apps
 
