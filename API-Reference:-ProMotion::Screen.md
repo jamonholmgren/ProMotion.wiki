@@ -9,6 +9,55 @@
 
 PM::Screen is the primary object in ProMotion and a subclass of UIViewController. It adds a lot of syntactic sugar and abstraction to make your life easier.
 
+```ruby
+class HomeScreen < PM::Screen
+  title "Home"
+
+  def on_load
+    set_tab_bar_item icon: "home-screen-tab", title: "Home"
+    set_nav_bar_button :right, title: "Next", action: :go_to_next
+  end
+
+  def will_present
+    @loaded_views ||= begin
+      add UIView.alloc.initWithFrame(self.frame), {
+        background_color: UIColor.grayColor,
+        text_color: UIColor.whiteColor
+      }
+      true
+    end
+  end
+
+  def on_presented
+  end
+
+  def will_appear
+  end
+
+  def on_appear
+  end
+
+  def will_disappear
+  end
+
+  def on_disappear
+  end
+
+  def will_dismiss
+  end
+
+  def on_dismiss
+  end
+
+  # custom method, triggered by tapping right nav bar button
+  def go_to_next
+    open NextScreen
+  end
+end
+```
+
+---
+
 ### Methods
 
 #### modal?
@@ -46,7 +95,14 @@ end
 
 #### on_appear
 
-Callback for when the screen appears.
+Callback for when the screen has appeared.
+
+```ruby
+def on_appear
+  # Load something?
+end
+```
+
 #### will_present
 
 Callback for before the screen is pushed onto the navigation controller.
@@ -116,13 +172,10 @@ class MyScreen < PM::Screen
     
 #### title=(title)
 
-Sets title of current screen. You can also set the default title like this:
+Sets title of current screen instance.
 
 ```ruby
 class SomeScreen
-  # This sets the default title
-  title "Some screen"
-
   def on_load
     # This sets this instance's title
     title = "Something else"
@@ -260,22 +313,25 @@ end
 
 Opens a modal screen. Same as `open HomeScreen, modal: true`
 
-#### open_split_screen(master, detail)
+#### open_split_screen(master, detail, args = {})
 
 *iPad apps only*
 Opens a UISplitScreenViewController with the specified screens as the root view controller of the current app
 
 ```ruby
 def on_load(app, options)
-  open_split_screen MasterScreen, DetailScreen, 
-    icon: "split-icon", title: "Split Screen Title" # optional
+  open_split_screen MasterScreen, DetailScreen, {
+    icon: "split-icon",
+    title: "Split Screen Title"
+  }
 end
 ```
 
 #### open_tab_bar(*screens)
 
-Opens a UITabBarController with the specified screens as the root view controller of the current app.
-iOS doesn't allow opening a UITabBar as a sub-view.
+Opens a UITabBarController with the specified screens as the **root view controller** of the current app.
+iOS doesn't allow opening a UITabBar as a sub-view. The current screen will be deallocated unless included
+as one of the screens in the tab bar.
 
 ```ruby
 def on_load(app, options)
@@ -328,7 +384,16 @@ Returns either `:iphone` or `:ipad`.
 
 ### Class Methods
 
+#### title(new_title)
 
+Sets the default title for all of this screen's instances
+
+```ruby
+class MyScreen < PM::Screen
+  title "Some screen"
+  # ...
+end
+```
 
 ---
 
