@@ -10,7 +10,7 @@
 * [ProMotion::WebScreen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::WebScreen)
 * [ProMotion::MapScreen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::MapScreen)
 
-## Usage Examples/Hints
+## Guides/Reference
 
 ---
 
