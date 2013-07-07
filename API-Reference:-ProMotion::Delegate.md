@@ -2,9 +2,9 @@
 
 ### Contents
 
-* [Methods](#methods)
-* [Class Methods](#class-methods)
-* [Accessors](#accessors)
+* [Methods](?#methods)
+* [Class Methods](?#class-methods)
+* [Accessors](?#accessors)
 
 ### Methods
 
