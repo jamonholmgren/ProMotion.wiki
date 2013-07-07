@@ -202,18 +202,6 @@ Removes the view from the superview.
 
 (alias: `remove_element`, `remove_view`)
 
-#### bounds
-
-Accessor for self.view.bounds
-
-#### frame
-
-Accessor for self.view.frame
-
-#### view
-
-The main view for this screen.
-
 #### app_delegate
 
 Returns the AppDelegate. Same as `UIApplication.sharedApplication.delegate`.
@@ -448,3 +436,15 @@ class LeftScreen < PM::Screen
   end
 end
 ```
+
+#### view
+
+The main view for this screen.
+
+#### bounds
+
+Alias for self.view.bounds
+
+#### frame
+
+Alias for self.view.frame
