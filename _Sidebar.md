@@ -9,14 +9,14 @@
 * [ProMotion::TableScreen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::TableScreen)
 * [ProMotion::WebScreen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::WebScreen)
 * [ProMotion::MapScreen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::MapScreen)
+* [Reference: table_data options](https://github.com/clearsightstudio/ProMotion/wiki/Reference%3A-All-available-table_data-options)
 
-## Guides/Reference
+## Usage Guides
 
 ---
 
 * [Guide: Getting Started](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Getting-Started)
 * [Guide: Formotion/custom controller](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Formotion-or-other-custom-UIViewControllers)
-* [Reference: table_data options](https://github.com/clearsightstudio/ProMotion/wiki/Reference%3A-All-available-table_data-options)
 
 ## Apps
 
