@@ -398,3 +398,53 @@ end
 ---
 
 ### Accessors
+
+#### parent_screen
+
+References the screen immediately before this one in a navigation controller *or* the presenting
+screen for modals.
+
+```ruby
+def on_appear
+  self.parent_screen # => PM::Screen instance
+end
+```
+
+#### first_screen
+
+Boolean representing if this is the first screen in a navigation controller stack.
+
+```ruby
+def on_appear
+  self.first_screen # => true | false
+end
+```
+
+#### modal
+
+Boolean representing if the current screen was presented as a modal. Recommend that you
+use `modal?` method instead.
+
+```ruby
+def on_appear
+  self.modal # => true | false
+end
+```
+
+#### split_screen
+
+References the containing split screen, if any.
+
+```ruby
+open_split_screen LeftScreen, RightScreen
+
+# ...
+
+class LeftScreen < PM::Screen
+  def on_appear
+    self.split_screen # => PM::SplitViewController instance
+    self.split_screen.master_screen # => LeftScreen
+    self.split_screen.detail_screen # => RightScreen
+  end
+end
+```
