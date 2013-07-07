@@ -61,69 +61,6 @@ end
 
 View the [Reference: All available table_data options](https://github.com/clearsightstudio/ProMotion/wiki/Reference:-All-available-table_data-options) for a complete reference.
 
-#### searchable(placeholder: "placeholder text")
-    
-Class method to make the current table searchable.
-
-```ruby
-class MyTableScreen < PM::TableScreen
-  searchable placeholder: "Search This Table"
-end
-```
-
-![Searchable Image](https://f.cloud.github.com/assets/1479215/707490/ba750216-de1d-11e2-9594-0880b12f8ffe.png)
-
-You can prevent any table cell from being included in search results by setting the cell attribute `searchable` to `false` like this:
-
-```ruby
-[{
-  title: "This cell will appear in the search",
-},{
-  title: "This cell will not",
-  searchable: false
-}]
-```
-
-You can supply additional textual data that you want to be searchable but not display anywhere on the cell by setting the cell attribute `search_text` to a `String`. Cells with `search_text` will display in search results if the search term matches either the `title` *or* the `search_text` attributes.
-
-```ruby
-[{
-  title: "Searchable via Title"
-},{
-  title: "Searchable via Title",
-  search_text: "and will match these words too!"
-}]
-```
-
-If you need to know if the current table screen is being searched, `searching?` will return `true` if the user has entered into the search bar (even if there is no search results yet)
-
-#### refreshable(options = {})
-
-Class method to make the current table have pull-to-refresh. All parameters are optional.
-If you do not specify a callback, it will assume you've implemented an <code>on_refresh</code>
-method in your tableview. 
-
-<img src="https://f.cloud.github.com/assets/139261/472574/af268e52-b735-11e2-8b9b-a9245b421715.gif" />
-
-```ruby
-class MyTableScreen < PM::TableScreen
-  
-  refreshable callback: :on_refresh,
-    pull_message: "Pull to refresh",
-    refreshing: "Refreshing data…",
-    updated_format: "Last updated at %s",
-    updated_time_format: "%l:%M %p"
-    
-  def on_refresh
-    MyItems.pull_from_server do |items|
-      @my_items = items
-      end_refreshing
-      update_table_data
-    end
-  end
-  
-end
-```
 
 #### Accessory Views
 
@@ -271,78 +208,81 @@ data hash are updated when you do this.
 
 ```ruby
 def my_delete_method(section, row)
-  # the 2nd argument is optional. Defaults to UITableViewRowAnimationAutomatic
-  delete_row(NSIndexPath.indexPathForRow(row, inSection:section), UITableViewRowAnimationFade)
+  # the 2nd argument is optional. Defaults to :automatic
+  delete_row(NSIndexPath.indexPathForRow(row, inSection:section), :fade)
 end
 ```
 
-```ruby
-  # UITableViewRowAnimation options:
-  # typedef enum {
-  #    UITableViewRowAnimationFade,
-  #    UITableViewRowAnimationRight,
-  #    UITableViewRowAnimationLeft,
-  #    UITableViewRowAnimationTop,
-  #    UITableViewRowAnimationBottom,
-  #    UITableViewRowAnimationNone,
-  #    UITableViewRowAnimationMiddle,
-  #    UITableViewRowAnimationAutomatic = 100
-  # } UITableViewRowAnimation;
-```
+---
 
-## Gotchas, Hints, Tips
+### Class Methods
 
-#### Cell Reuse
-
-**NOTE: In version 1.0, cells automatically get a customized cell identifier based on their attributes, eliminating most of the cell reuse issues. This section applies to PM < 1.0**
-
-Since ProMotion uses the Objective-C UITableViewCell creation paradigm where cell identifiers are initialized and the cells are re-used, you may have trouble in large tableviews with unwanted cell reuse. For instance, you may set the `image` property on one cell and as you scroll, that image cell gets reused on a cell that doesn't have the `image` property set. Setting `image: nil` on the cells that aren't supposed to have images may not always work.
-
-To get around this, as you're generating different types of cells, make sure to specify a `cell_identifier` for your cell types like this:
+#### searchable(placeholder: "placeholder text")
+    
+Class method to make the current table searchable.
 
 ```ruby
-  def table_data
-    s = []
-
-    s << introduction_section
-    s << judging_tools_section
-    s << bibliography_section
-  end
-
-  def judging_tools_section
-    {
-      title: "Judging Tools",
-      cells:
-      [{
-        title: "Flavor Wheel",
-        cell_identifier: "ImageCell",
-        image: { image: UIImage.imageNamed("flavor_wheel_thumb.png") },
-      }]
-    }
-  end
-
-  def introduction_section
-    {
-      title: nil,
-      cells:
-      [{
-        title: "Introduction",
-        cell_identifier: "ImageCell",
-        image: { image: UIImage.imageNamed("ba_logo_thumb.png") },
-      }]
-    }
-  end
-
-  def bibliography_section
-    {
-      title: "Extras",
-      cells:
-      [{
-        title: "Bibliography",
-        cell_identifier: "NonImageCell",
-      }]
-    }
-  end
+class MyTableScreen < PM::TableScreen
+  searchable placeholder: "Search This Table"
+end
 ```
 
-Specifying the `cell_identifier` will make sure that a cell only reuses the memory of that same kind of cell when scrolling.
+![Searchable Image](https://f.cloud.github.com/assets/1479215/707490/ba750216-de1d-11e2-9594-0880b12f8ffe.png)
+
+You can prevent any table cell from being included in search results by setting the cell attribute `searchable` to `false` like this:
+
+```ruby
+[{
+  title: "This cell will appear in the search",
+},{
+  title: "This cell will not",
+  searchable: false
+}]
+```
+
+You can supply additional textual data that you want to be searchable but not display anywhere on the cell by setting the cell attribute `search_text` to a `String`. Cells with `search_text` will display in search results if the search term matches either the `title` *or* the `search_text` attributes.
+
+```ruby
+[{
+  title: "Searchable via Title"
+},{
+  title: "Searchable via Title",
+  search_text: "and will match these words too!"
+}]
+```
+
+If you need to know if the current table screen is being searched, `searching?` will return `true` if the user has entered into the search bar (even if there is no search results yet)
+
+#### refreshable(options = {})
+
+Class method to make the current table have pull-to-refresh. All parameters are optional.
+If you do not specify a callback, it will assume you've implemented an <code>on_refresh</code>
+method in your tableview. 
+
+<img src="https://f.cloud.github.com/assets/139261/472574/af268e52-b735-11e2-8b9b-a9245b421715.gif" />
+
+```ruby
+class MyTableScreen < PM::TableScreen
+  
+  refreshable callback: :on_refresh,
+    pull_message: "Pull to refresh",
+    refreshing: "Refreshing data…",
+    updated_format: "Last updated at %s",
+    updated_time_format: "%l:%M %p"
+    
+  def on_refresh
+    MyItems.pull_from_server do |items|
+      @my_items = items
+      end_refreshing
+      update_table_data
+    end
+  end
+  
+end
+```
+
+---
+
+### Accessors
+
+TODO
