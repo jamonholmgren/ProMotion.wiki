@@ -104,22 +104,19 @@ button = UIButton.buttonWithType(UIButtonTypeRoundedRect).tap{|b| b.titleLabel.t
 [{
   title: "", 
   cells: [
-    { 
-	  title: "My Cell with custom button", 
-	  accessory: button
-	}
+    { title: "My Cell with custom button", accessory: button }
   ]
 }]
-# OR
+
+**...or...**
+
 [{
   title: "", 
   cells: [
-	{ 
-	  title: "My Cell with custom button", 
-	  accessory: {
-	    view: button
-	  }
-	}
+    { 
+      title: "My Cell with custom button", 
+      accessory: { view: button }
+    }
   ]
 }]
 ```
