@@ -14,7 +14,7 @@
 
 ---
 
-* [Getting Started Guide](https://github.com/clearsightstudio/ProMotion/wiki/Getting-Started-Guide)
+* [Guide: Getting Started](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Getting-Started)
 * [Guide: Formotion or other custom UIViewControllers](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Formotion-or-other-custom-UIViewControllers)
 * [Reference: All available table_data options](https://github.com/clearsightstudio/ProMotion/wiki/Reference%3A-All-available-table_data-options)
 
