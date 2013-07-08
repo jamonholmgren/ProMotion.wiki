@@ -1,15 +1,19 @@
-## WebScreen
+### Contents
 
-*Has all the methods of Screen*
+* [Usage](?#usage)
+* [Methods](?#methods)
+* [Class Methods](?#class-methods)
+* [Accessors](?#accessors)
 
-### Example
+### Usage
 
-#### Initializing
+*Has all the methods of PM::Screen*
+
+Easily create a web-based view from an external URL, internal HTML file, or HTML string.
 
 ```ruby
 open MyWebScreen.new nav_bar: true, external_links: false
 ```
-#### Subclass
 
 ```ruby
 class MyWebScreen < PM::WebScreen
@@ -41,7 +45,7 @@ class MyWebScreen < PM::WebScreen
 end
 ```
 
-### Initialization Options
+#### Initialization Options
 
 ```ruby
 external_links: false
@@ -68,18 +72,52 @@ This will change the default behavior of your app to check and see if Chroms is 
 
 ### Methods
 
-`set_content(content)` - forces the `WebScreen` to load new content (where `content` is a string reference to a local file in the `resources` directory or an `NSURL`)
+#### set_content(content)
 
-`html` - returns a string of the current HTML continated in the `WebScreen`
+Forces the `WebScreen` to load new content (where `content` is a string reference to a local file in the `resources` directory or an `NSURL`)
 
-`can_go_back` - returns a `boolean` if the user can navigate backwards.
+#### html
 
-`can_go_forward` - returns a `boolean` if the user can navigate forwards.
+Returns a string of the current HTML continated in the `WebScreen`
 
-`back` - navigates back one page.
+#### can_go_back
 
-`forward` - navigates forward one page.
+Returns a `boolean` if the user can navigate backwards.
 
-`refresh` - refreshes the current URL. Alias: `reload`
+#### can_go_forward
 
-`stop` - cancels the current URL request and stops loading the page.
+Returns a `boolean` if the user can navigate forwards.
+
+#### back
+
+Navigates back one page.
+
+#### forward
+
+Navigates forward one page.
+
+#### refresh
+
+Refreshes the current URL. Alias: `reload`
+
+#### stop
+
+Cancels the current URL request and stops loading the page.
+
+### Class Methods
+
+None.
+
+### Accessors
+
+#### webview
+
+Reference to the UIWebView that is automatically created.
+
+#### external_links
+
+TODO
+
+#### detector_types
+
+TODO
