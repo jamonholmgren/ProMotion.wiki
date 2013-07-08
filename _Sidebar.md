@@ -25,6 +25,7 @@
 ---
 
 * [Guide: Getting Started](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Getting-Started)
+* [Guide: Styling Your Views](https://github.com/clearsightstudio/ProMotion/wiki/Guide%3A-Styling-Your-Views)
 * [Guide: Formotion/custom controller](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Formotion-or-other-custom-UIViewControllers)
 
 ## Apps
