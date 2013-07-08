@@ -5,6 +5,8 @@
 * [Class Methods](?#class-methods)
 * [Accessors](?#accessors)
 
+---
+
 ### Usage
 
 *Has all the methods of PM::Screen*
@@ -104,9 +106,13 @@ Refreshes the current URL. Alias: `reload`
 
 Cancels the current URL request and stops loading the page.
 
+---
+
 ### Class Methods
 
 None.
+
+---
 
 ### Accessors
 
