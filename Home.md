@@ -6,31 +6,25 @@
 
 Everything you need to know to install ProMotion and create your first iPhone app.
 
-### PM::Delegate
+### AppDelegate
 
 #### [PM::Delegate Reference](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Delegate)
 
 The PM::Delegate is what gets your app off on the right foot.
 
-### PM::Screen
+### Screens
 
 #### [PM::Screen Reference](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Screen)
 
 This is where a lot of the magic happens.
 
-### PM::TableScreen
-
 #### [PM::TableScreen Reference](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::TableScreen)
 
 Easily create tables and grouped tables.
 
-### PM::WebScreen
-
 #### [PM::WebScreen Reference](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::WebScreen)
 
 Easily create web screens in your app.
-
-### PM::MapScreen
 
 #### [PM::MapScreen Reference](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::MapScreen)
 
