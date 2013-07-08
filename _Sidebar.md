@@ -2,14 +2,23 @@
 
 ---
 
+### AppDelegate
 * [ProMotion::Delegate](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Delegate)
-* [ProMotion::Logger](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Logger)
-* [ProMotion::PushNotification](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::PushNotification)
+
+### Screens
 * [ProMotion::Screen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Screen)
 * [ProMotion::TableScreen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::TableScreen)
 * [ProMotion::WebScreen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::WebScreen)
 * [ProMotion::MapScreen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::MapScreen)
 * [Reference: table_data options](https://github.com/clearsightstudio/ProMotion/wiki/Reference%3A-All-available-table_data-options)
+
+### Push Notifications
+
+* [ProMotion::PushNotification](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::PushNotification)
+
+### Testing, Debugging
+
+* [ProMotion::Logger](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Logger)
 
 ## Usage Guides
 
