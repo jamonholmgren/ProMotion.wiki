@@ -1,18 +1,72 @@
-## MapScreen
+### Contents
 
-*Has all the methods of Screen*
+* [Usage](?#usage)
+* [Methods](?#methods)
+* [Class Methods](?#class-methods)
+* [Accessors](?#accessors)
 
-#### start_position(latitude: Float, longitude: Float, radius: Float)
-    
-Class method to set the initial starting position of the `MapScreen`.
+---
+
+### Usage
+
+Easily create a map screen, complete with annotations.
+
+*Has all the methods of PM::Screen*
 
 ```ruby
 class MyMapScreen < PM::MapScreen
-  start_position latitude: 36.10, longitude: -80.26, radius: 4
+  title "My Map"
+  start_position latitude: 35.090648651123, longitude: -82.965972900391, radius: 4
+  
+  def on_appear
+    update_annotation_data
+  end
+  
+  def annotation_data
+    [{
+      longitude: -82.965972900391,
+      latitude: 35.090648651123,
+      title: "Rainbow Falls",
+      subtitle: "Nantahala National Forest"
+    },{
+      longitude: -82.966093558105,
+      latitude: 35.092520895652,
+      title: "Turtleback Falls",
+      subtitle: "Nantahala National Forest"
+    },{
+      longitude: -82.95916,
+      latitude: 35.07496,
+      title: "Windy Falls"
+    },{
+      longitude: -82.943031505056,
+      latitude: 35.102516828489,
+      title: "Upper Bearwallow Falls",
+      subtitle: "Gorges State Park"
+    },{
+      longitude: -82.956244328014,
+      latitude: 35.085548421623,
+      title: "Stairway Falls",
+      subtitle: "Gorges State Park",
+      your_param: "CustomWhatever"
+    }]
+  end
+
+  
 end
 ```
 
-`radius` is the zoom level of the map in miles (default: 10).
+Here's a neat way to zoom into a specific marker in an animated fashion and then select the marker:
+
+```ruby
+def zoom_to_marker(marker)
+  set_region region(coordinate: marker.coordinate, span: [0.05, 0.05])
+  select_annotation marker
+end
+```
+
+---
+
+### Methods
 
 #### annotation_data
       
@@ -113,19 +167,34 @@ my_region = region({
   coordinate:{
     latitude: 35.0906, 
     longitude: -82.965
-  }, 
+  },
   # span is the latitude and longitude delta
   span: [0.5, 0.5]
 })
 ```
 
-## Tips / Tricks
+---
 
-Here's a neat way to zoom into a specific marker in an animated fashion and then select the marker:
+### Class Methods
+
+#### start_position(latitude: Float, longitude: Float, radius: Float)
+    
+Class method to set the initial starting position of the `MapScreen`.
 
 ```ruby
-def zoom_to_marker(marker)
-  set_region region(coordinate: marker.coordinate, span: [0.05, 0.05])
-  select_annotation marker
+class MyMapScreen < PM::MapScreen
+  start_position latitude: 36.10, longitude: -80.26, radius: 4
 end
 ```
+
+`radius` is the zoom level of the map in miles (default: 10).
+
+---
+
+### Accessors
+
+#### mapview
+
+Reference to the created UIMapView.
+
+
