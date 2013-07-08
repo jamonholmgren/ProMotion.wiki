@@ -1,3 +1,171 @@
+By Jamon Holmgren
+
 **This page is a work-in-progress.**
+
+## UIKit Styling
+
+Styling UIKit elements is a huge topic. It would be virtually impossible for me to teach you everything you need to know. Instead, I'll walk you through styling an app, utilizing best practices, and point you in the right direction from there.
+
+## PM::Styling
+
+This module provides the main styling helpers for your screens and custom views. Just include it in any class to take advantage. It's already included in `PM::Screen` and its subclasses (table, map, and web screens), so you don't have to include it again there.
+
+For the purposes of this guide, we will be creating a view that looks a little like the Evernote app:
+
+![mzl lwevecka 320x480-75](https://f.cloud.github.com/assets/1479215/759888/b402ccfe-e79d-11e2-887f-1da425d9df71.jpg)
+
+### Setup
+
+This assumes you've [set up a basic ProMotion app](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Getting-Started). Create a new PM::Screen and follow along. For the purposes of this app I'll assume your screen is called `HomeScreen`.
+
+### Styling the background
+
+Available in every `PM::Screen` is a UIView located at `self.view`. You can apply a background image, color, or any other UIView property to it fairly easily.
+
+In previous versions of ProMotion I didn't recommend setting up your view in `on_load`. In PM 1.0 it is now safe (and recommended) to do so. This method has changed in ProMotion 1.0 to be called right after your view has been initialized and sized properly.
+
+```ruby
+  def on_load
+    set_attributes self.view, {
+      background_color: hex_color("DBDBDB")
+    }
+  end
+```
+
+Here, `hex_color(str)` is a helper method that converts your hex code into a UIColor. You can also use `rgb_color(r, g, b)` or `rgba_color(r, g, b, a)`.
+
+This gives us a nice background. Note that we're using `background_color` rather than `backgroundColor`. `set_attributes` will automatically convert snake_case to camelCase where necessary.
+
+### Styling the navigation bar
+
+Let's put a navigation bar across the top and style it. Navigation bars can be styled globally, so go to your AppDelegate and make it look something like this:
+
+```ruby
+class AppDelegate < PM::Delegate
+  include PM::Styling
+  status_bar true, animation: :none
+
+  def on_load(app, options)
+    set_appearance_defaults
+    open HomeScreen.new(nav_bar: true)
+  end
+  
+  def set_appearance_defaults
+    UINavigationBar.appearance.tintColor = hex_color("61B637")
+  end
+
+end
+```
+
+First, we include the ProMotion::Styling module which gives us the hex_color method. Next, we make sure we call the `set_appearance_defaults` method (you can name it anything you want). We ensure our screen is being opened with a navigation bar and style the `UINavigationBar` appearance default with a green tint color.
+
+Re-running our app gives us this:
+
+![screen shot 2013-07-08 at 12 13 22 am](https://f.cloud.github.com/assets/1479215/759901/eb1afc70-e79d-11e2-9758-f86744a08da4.png)
+
+### Adding a subview
+
+Let's put the name of the month at the top. Since we're focusing on styling, I'm just going to fake all the data in.
+
+Back in your screen, modify your `on_load` to look like this:
+
+```ruby
+  def on_load
+    set_attributes self.view, {
+      background_color: hex_color("DBDBDB")
+    }
+    
+    add UILabel.new, {
+      text: "August",
+      text_color: hex_color("8F8F8D"),
+      background_color: UIColor.clearColor,
+      shadow_color: UIColor.blackColor,
+      text_alignment: UITextAlignmentCenter,
+      font: UIFont.systemFontOfSize(15.0),
+      resize: [ :left, :right, :bottom ], # ProMotion sugar here
+      frame: CGRectMake(10, 0, 300, 35)
+    }
+  end
+```
+
+The `add` method adds a subview to the current view and applies a hash of attributes to it. It uses `set_attributes` behind the scenes, so the same rules apply to it.
+
+"This looks like CSS!" Yeah, that's kind of what we're shooting for. It's not CSS, though, so keep that in mind. What's happening? ProMotion loops through the hash and tries to assign the value to a method with the same name as the key.
+
+For example, `shadow_color` results in this call:
+
+```ruby
+label.shadowColor = UIColor.blackColor
+```
+
+### Moving styles into a module
+
+The `add` and `set_attributes` methods are convenient, but it feels a little like inline CSS styling. These styles should probably go into a stylesheet.
+
+While a full-blown stylesheet system like Teacup is what we recommend for more complex apps, you can happily recreate a stylesheet feel by using a module.
+
+Create a file in `app/styles` called `home_styles.rb`.
+
+```ruby
+module HomeStyles
+  def main_view_style
+    {
+      background_color: hex_color("DBDBDB")
+    }
+  end
+  
+  def label_style
+    {
+      text: "August",
+      text_color: hex_color("8F8F8D"),
+      background_color: UIColor.clearColor,
+      shadow_color: UIColor.blackColor,
+      text_alignment: UITextAlignmentCenter,
+      font: UIFont.systemFontOfSize(15.0),
+      resize: [ :left, :right, :bottom ], # ProMotion sugar here
+      frame: CGRectMake(10, 0, 300, 35)
+    }
+  end
+end
+```
+
+Go back to your screen and include the new module. Then go replace the  styling hashes with your new methods.
+
+```ruby
+class HomeScreen < PM::Screen
+  include HomeStyles
+
+  title "Home"
+
+  def on_load
+    set_attributes self.view, main_view_style
+    add UILabel.new, label_style
+  end
+end
+```
+
+Awesome...that's a **lot** cleaner. You can even combine several styles by merging their hashes like this:
+
+```ruby
+add UILabel.new, label_style.merge(top_label_style)
+```
+
+### Subclassing views
+
+The next thing we want to add are those tiles. Since we'll be repeating the same tile over and over, it probably makes sense to make a custom view for that.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
