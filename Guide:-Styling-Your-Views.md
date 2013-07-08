@@ -227,7 +227,7 @@ Let's make that scrollable. We need a UIScrollView for that, so let's adjust our
 
 First we add a UIScrollView and set its frame to the view's bounds. Easy enough. Next, we change our `add` methods to `add_to` and reference the `scroll` instance we created. This adds the tiles as a subview of `scroll`.
 
-Lastly, we recalculate the bounds (not the frame) of `scroll` with the helper `content_height`. This helper method finds the maximum height that will contain all the included elements. We do this in the `will_appear` method since the view may change between the `on_load` and `will_appear` (get shorter, for example, if there's a nav_bar or tab_bar`).
+Lastly, we recalculate the contentSize (not the frame or bounds) of `scroll` with the helper `content_height`. This helper method finds the maximum height that will contain all the included elements. We do this in the `will_appear` method since the view may change between the `on_load` and `will_appear` (get shorter, for example, if there's a nav_bar or tab_bar`).
 
 Re-running the app, you'll see that the content now scrolls properly.
 
