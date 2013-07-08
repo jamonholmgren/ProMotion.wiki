@@ -154,20 +154,81 @@ add UILabel.new, style1.merge(style2)
 
 The next thing we want to add are those tiles. Since we'll be repeating the same tile over and over, it probably makes sense to make a custom view for that.
 
+Create a file in `app/views/` called `tile.rb`.
+
+```ruby
+class Tile < UIView
+  include PM::Styling
+  
+  def self.new
+    tile = alloc.initWithFrame(CGRectZero)
+    tile
+  end
+  
+  def initWithFrame(frame)
+    super
+    set_attributes self, {
+      background_color: hex_color("F6F6F6"),
+      layer: {
+        shadow_radius: 4.0,
+        shadow_opacity: 0.4,
+        shadow_color: UIColor.blackColor.CGColor
+      }
+    }
+  end
+end
+```
+
+By overridding `self.new` we're able to allocate and initialize the tile instance with our own defaults. We call `super` in the `initWithFrame` and then apply our styles.
+
+Note that we're nesting a `layer:` hash. This effectively calls `self.layer.shadowRadius = 4.0` and so on. You can nest as many hashes as you need to.
+
+In this case, we need to provide a `CGColor` (rather than a `UIColor`) to the layer's `shadowColor` property. Forgetting to do this will probably bite you in the butt at some point. Don't say I didn't warn you.
+
+Now go back to your screen and add these lines to your `on_load`:
+
+```ruby
+add Tile.new, { frame: CGRectMake( 20,  40, 130, 130) }
+add Tile.new, { frame: CGRectMake(170,  40, 130, 130) }
+add Tile.new, { frame: CGRectMake( 20, 190, 130, 130) }
+add Tile.new, { frame: CGRectMake(170, 190, 130, 130) }
+add Tile.new, { frame: CGRectMake( 20, 340, 130, 130) }
+add Tile.new, { frame: CGRectMake(170, 340, 130, 130) }
+```
+
+Running your app gives you this:
+
+![screen shot 2013-07-08 at 12 56 36 am](https://f.cloud.github.com/assets/1479215/760062/f415351a-e7a3-11e2-869f-7d7a8870cd44.png)
+
+The Evernote team isn't feeling particularly threatened right now. Oh well.
+
+Let's make that scrollable. We need a UIScrollView for that, so let's adjust our `on_load` to something like the following:
+
+```ruby
+  def on_load
+    set_attributes self.view, main_view_style
+    
+    @scroll = add UIScrollView.alloc.initWithFrame(self.view.bounds)
+    
+    add_to @scroll, UILabel.new, label_style
+    add_to @scroll, Tile.new, { frame: CGRectMake( 20,  40, 130, 130) }
+    add_to @scroll, Tile.new, { frame: CGRectMake(170,  40, 130, 130) }
+    add_to @scroll, Tile.new, { frame: CGRectMake( 20, 190, 130, 130) }
+    add_to @scroll, Tile.new, { frame: CGRectMake(170, 190, 130, 130) }
+    add_to @scroll, Tile.new, { frame: CGRectMake( 20, 340, 130, 130) }
+    add_to @scroll, Tile.new, { frame: CGRectMake(170, 340, 130, 130) }
+  end
+  
+  def will_appear
+    @scroll.frame = self.view.bounds
+    @scroll.contentSize = CGSizeMake(@scroll.frame.size.width, content_height(@scroll) + 20)    
+  end
+```
+
+First we add a UIScrollView and set its frame to the view's bounds. Easy enough. Next, we change our `add` methods to `add_to` and reference the `scroll` instance we created. This adds the tiles as a subview of `scroll`.
+
+Lastly, we recalculate the bounds (not the frame) of `scroll` with the helper `content_height`. This helper method finds the maximum height that will contain all the included elements. We do this in the `will_appear` method since the view may change between the `on_load` and `will_appear` (get shorter, for example, if there's a nav_bar or tab_bar`).
+
+Re-running the app, you'll see that the content now scrolls properly.
+
 **In progress...**
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
