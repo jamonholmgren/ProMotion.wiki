@@ -60,12 +60,13 @@ Create a Gemfile and add the following lines:
 
 ```ruby
 source 'https://rubygems.org'
-gem "ProMotion", "~> 0.7.5"
+gem "ProMotion", :github => "clearsightstudio/ProMotion", :branch => "version-1.0"
+# gem "ProMotion", "~> 1.0.0" # Enable this once PM 1.0 is released
 ```
 
 Run `bundle install` in Terminal to install ProMotion.
 
-Go into your app/app_delegate.rb file and replace everything with the following:
+Go into your app/app_delegate.rb file and replace *everything* with the following:
 
 ```ruby
 class AppDelegate < PM::Delegate
@@ -75,17 +76,9 @@ class AppDelegate < PM::Delegate
 end
 ```
 
-Note: You can use other keys in `on_load` when you open a new screen:
-
-* `modal:  ` [`true` | `false`]
-* `toolbar:` [`true` | `false`]
-
-Make sure you remove the `didFinishLoadingWithOptions` method or call `super` in it. Otherwise
-ProMotion won't get set up and `on_load` won't be called.
-
 Create a folder in `/app` named `screens`. Create a file in that folder named `home_screen.rb`.
 
-Now drop in this code:
+Now drop in this code in that file:
 
 ```ruby
 class HomeScreen < PM::Screen
