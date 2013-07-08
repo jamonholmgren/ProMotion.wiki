@@ -19,6 +19,9 @@ class HomeScreen < PM::Screen
   end
 
   def will_present
+  end
+
+  def on_presented
     @loaded_views ||= begin
       add UIView.alloc.initWithFrame(self.frame), {
         background_color: UIColor.grayColor,
@@ -26,9 +29,6 @@ class HomeScreen < PM::Screen
       }
       true
     end
-  end
-
-  def on_presented
   end
 
   def will_appear
