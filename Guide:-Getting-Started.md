@@ -1,22 +1,45 @@
 ProMotion is designed to be as intuitive and Ruby-like as possible. For example, here is a
 typical app folder structure:
 
-    app/
-      screens/
-        events/
-          list_events_screen.rb
-          show_event_screen.rb
-          edit_event_screen.rb
-        home_screen.rb
-        settings_screen.rb
-      models/
-        event.rb
-      views/
-        buttons/
-          save_event_button.rb
-      app_delegate.rb
+```shell
+app/
+  models/
+    event.rb
+  screens/
+    events/
+      events_screen.rb
+      show_event_screen.rb
+      edit_event_screen.rb
+    home_screen.rb
+    settings_screen.rb
+  styles/
+    some_stylesheet.rb
+  views/
+    buttons/
+      save_event_button.rb
+  app_delegate.rb
+```
 
-## Setup
+## Quick Setup (recommended)
+
+Requirements:
+
+* Functioning RubyMotion 2.3+
+* Xcode with command line tools installed
+* Bundler
+
+```terminal
+motion create --template=git@github.com:jamonholmgren/promotion-template.git myapp
+cd myapp
+bundle
+rake
+```
+
+You should have a functioning ProMotion app!
+
+**Note:** The template creates an RVM-compatible `.ruby-version` and `.ruby-gemset` with ruby 2.0.0 and the name of the app, respectively. If you don't want to use those, just remove those files.
+
+## Manual Setup
 
 Create a new RubyMotion project.
 
