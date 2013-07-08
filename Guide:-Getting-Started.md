@@ -28,12 +28,10 @@ Requirements:
 * Xcode with command line tools installed
 * Bundler
 
-```terminal
-motion create --template=git@github.com:jamonholmgren/promotion-template.git myapp
-cd myapp
-bundle
-rake
-```
+1. `motion create --template=git@github.com:jamonholmgren/promotion-template.git myapp`
+1. `cd myapp`
+1. `bundle`
+1. `rake`
 
 You should have a functioning ProMotion app!
 
