@@ -147,12 +147,14 @@ end
 Awesome...that's a **lot** cleaner. You can even combine several styles by merging their hashes like this:
 
 ```ruby
-add UILabel.new, label_style.merge(top_label_style)
+add UILabel.new, style1.merge(style2)
 ```
 
 ### Subclassing views
 
 The next thing we want to add are those tiles. Since we'll be repeating the same tile over and over, it probably makes sense to make a custom view for that.
+
+**In progress...**
 
 
 
