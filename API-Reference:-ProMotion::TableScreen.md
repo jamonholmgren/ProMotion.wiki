@@ -261,6 +261,20 @@ class MyTableScreen < PM::TableScreen
 end
 ```
 
+#### indexable
+
+This simply takes the first letter of each of your section titles and uses those for the "jumplist" on the right side of your table screen.
+
+![screen shot 2013-06-25 at 10 14 58 pm](https://f.cloud.github.com/assets/1479215/707518/5ea9291a-de1f-11e2-8186-4c4a02dc04a0.png)
+
+```ruby
+class MyTable < PM::TableScreen
+  indexable
+
+  # ...
+end
+```
+
 ---
 
 ### Accessors
