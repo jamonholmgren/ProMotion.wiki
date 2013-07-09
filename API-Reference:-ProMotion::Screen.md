@@ -202,6 +202,22 @@ Removes the view from the superview.
 
 (alias: `remove_element`, `remove_view`)
 
+#### hex_color(str)
+
+Creates a UIColor from a hex string. The # is optional.
+
+```ruby
+hex_color("#75D155") # => UIColor instance
+```
+
+#### rgb_color(r, g, b)
+
+Creates a UIColor from red, green, and blue levels.
+
+#### rgba_color(r, g, b, a)
+
+Creates a UIColor with alpha setting from red, green, blue, and alpha levels.
+
 #### app_delegate
 
 Returns the AppDelegate. Same as `UIApplication.sharedApplication.delegate`.
