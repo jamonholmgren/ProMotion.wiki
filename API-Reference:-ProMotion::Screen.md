@@ -160,9 +160,9 @@ set_nav_bar_button :left,
 
 `system_item` can be a `UIBarButtonSystemItem` or one of the following symbols:
 ```ruby
-:done,:cancel,:edit,:save,:add,:flexible_space,:fixed_space,:compose,:reply,:action,
-:organize,:bookmarks,:search,:refresh,:stop,:camera,:trash,:play,:pause,:rewind,
-:fast_forward,:undo,:redo,:page_curl
+:done,:cancel,:edit,:save,:add,:flexible_space,:fixed_space,:compose,
+:reply,:action,:organize,:bookmarks,:search,:refresh,:stop,:camera,
+:trash,:play,:pause,:rewind,:fast_forward,:undo,:redo,:page_curl
 ```
 
 #### title
