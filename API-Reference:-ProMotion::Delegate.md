@@ -57,6 +57,26 @@ def on_unload
 end
 ```
 
+#### will_load(app, options)
+
+Fired just before the app loads. Not usually necessary.
+
+#### on_activate
+
+Fires when the app becomes active.
+
+#### will_deactivate
+
+Fires when the app is about to become inactive.
+
+#### on_enter_background
+
+Fires when the app enters the background.
+
+#### will_enter_foreground
+
+Fires just before the app enters the foreground.
+
 #### open_tab_bar(*screens)
 
 Opens a UITabBarController with the specified screens as the root view controller of the current app.
