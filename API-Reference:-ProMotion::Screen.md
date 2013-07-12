@@ -148,14 +148,21 @@ Callback for before the screen rotates.
 
 #### set_nav_bar_button(side, args = {})
 
-Set a nav bar button. `args` can be `image:`, `title:`, `system_icon:`, `button:`.
+Set a nav bar button. `args` can be `image:`, `title:`, `system_item:`, `button:`. (note: `system_icon` has been deprecated in favor of `system_item`)
 
 ```ruby
 set_nav_bar_button :left, 
   title: "Button Title",
   image: UIImage.imageNamed("left-nav"),
-  system_icon: UIBarButtonSystemItemReply,
+  system_item: :reply,
   button: UIBarButtonItem.initWithTitle("My button", style: UIBarButtonItemStyleBordered, target: self, action: :tapped_button) # for custom button
+```
+
+`system_item` can be a `UIBarButtonSystemItem` or one of the following symbols:
+```ruby
+:done,:cancel,:edit,:save,:add,:flexible_space,:fixed_space,:compose,:reply,:action,
+:organize,:bookmarks,:search,:refresh,:stop,:camera,:trash,:play,:pause,:rewind,
+:fast_forward,:undo,:redo,:page_curl
 ```
 
 #### title
