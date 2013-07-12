@@ -1,5 +1,7 @@
 By Jamon Holmgren
 
+**NOTE: This guide is for version 1.0+**
+
 ## UIKit Styling
 
 Styling UIKit elements is a huge topic. It would be virtually impossible for me to teach you everything you need to know. Instead, I'll walk you through styling an app, utilizing best practices, and point you in the right direction from there.
