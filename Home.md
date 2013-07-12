@@ -1,4 +1,4 @@
-**Welcome to the ProMotion wiki!**
+**Welcome to the ProMotion wiki!** Please note that the current docs are targeting ProMotion version 1.0 which will be released shortly.
 
 ### Getting Started
 
