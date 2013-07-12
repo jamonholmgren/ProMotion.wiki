@@ -1,6 +1,8 @@
-By Jamon Holmgren
+By [Jamon Holmgren](http://twitter.com/jamonholmgren), ProMotion creator and owner of [ClearSight Studio](http://www.clearsightstudio.com/)
 
 **NOTE: This guide is for version 1.0+**
+
+Source: [https://github.com/jamonholmgren/promotion-styling](https://github.com/jamonholmgren/promotion-styling)
 
 ## UIKit Styling
 
@@ -294,5 +296,4 @@ Don't let ProMotion's easy DSL and quick setup fool you. **Styling is time-consu
 I highly recommend you take a look at [Teacup](https://github.com/rubymotion/teacup). It's an official RubyMotion gem and *very* actively developed. It also works very well with ProMotion. I plan to create a **ProMotion & Teacup** guide soon.
 
 #### Can't wait to see what you create!
-
 
