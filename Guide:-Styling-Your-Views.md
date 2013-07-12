@@ -1,7 +1,5 @@
 By Jamon Holmgren
 
-**This page is a work-in-progress.**
-
 ## UIKit Styling
 
 Styling UIKit elements is a huge topic. It would be virtually impossible for me to teach you everything you need to know. Instead, I'll walk you through styling an app, utilizing best practices, and point you in the right direction from there.
@@ -175,11 +173,12 @@ class Tile < UIView
         shadow_color: UIColor.blackColor.CGColor
       }
     }
+    self
   end
 end
 ```
 
-By overridding `self.new` we're able to allocate and initialize the tile instance with our own defaults. We call `super` in the `initWithFrame` and then apply our styles.
+By overridding `self.new` we're able to allocate and initialize the tile instance with our own defaults. We call `super` in the `initWithFrame` and then apply our styles. Lastly, we return `self`.
 
 Note that we're nesting a `layer:` hash. This effectively calls `self.layer.shadowRadius = 4.0` and so on. You can nest as many hashes as you need to.
 
@@ -201,6 +200,8 @@ Running your app gives you this:
 ![screen shot 2013-07-08 at 12 56 36 am](https://f.cloud.github.com/assets/1479215/760062/f415351a-e7a3-11e2-869f-7d7a8870cd44.png)
 
 The Evernote team isn't feeling particularly threatened right now. Oh well.
+
+### Adding a scrollable area
 
 Let's make that scrollable. We need a UIScrollView for that, so let's adjust our `on_load` to something like the following:
 
@@ -227,8 +228,69 @@ Let's make that scrollable. We need a UIScrollView for that, so let's adjust our
 
 First we add a UIScrollView and set its frame to the view's bounds. Easy enough. Next, we change our `add` methods to `add_to` and reference the `scroll` instance we created. This adds the tiles as a subview of `scroll`.
 
-Lastly, we recalculate the contentSize (not the frame or bounds) of `scroll` with the helper `content_height`. This helper method finds the maximum height that will contain all the included elements. We do this in the `will_appear` method since the view may change between the `on_load` and `will_appear` (get shorter, for example, if there's a nav_bar or tab_bar`).
+Lastly, we recalculate the contentSize (not the frame or bounds) of `scroll` with the ProMotion view helper `content_height`. This helper method finds the maximum height that will contain all the included elements. We do this in the `will_appear` method since the view may change between the `on_load` and `will_appear` (get shorter, for example, if there's a nav_bar or tab_bar`). And we add 20 points to give it a bit of a margin.
 
 Re-running the app, you'll see that the content now scrolls properly.
 
-**In progress...**
+### Nav bar buttons
+
+This one's easy. We need to add that + icon to the right of the nav bar with a custom logo to the left. I'm not going to use Evernote's logo here -- just a custom image.
+
+Nav bar buttons are added with the `set_nav_bar_button` method in your screen.
+
+```ruby
+def on_load
+  # ...
+  
+  set_nav_bar_button :right, system_icon: :add, action: :add_note
+end
+
+def add_note
+  open AddNoteScreen
+end
+```
+
+We need to create a simple (non-functional) `AddNoteScreen`, so put this in `app/screens/add_note_screen.rb`:
+
+```ruby
+class AddNoteScreen < PM::Screen
+  include HomeStyles
+  
+  title "Add Note"
+  
+  def on_load
+    set_attributes self.view, main_view_style
+  end
+end
+```
+
+We're re-using the HomeStyles we built earlier and styling the main view the same as the home screen.
+
+For the logo, I'll use this little white ClearSight icon. Just drop it in your `/resources` folder.
+
+[Download logo.png](https://f.cloud.github.com/assets/1479215/790870/ebd46f2e-eb31-11e2-92ae-8aadfdbd6311.png)
+
+Using a custom view for the left bar button item is a little more involved. Here's the code that you put in your `on_load` -- you can figure out what it does yourself.
+
+```ruby
+image = UIImage.imageNamed "logo"
+custom_view = UIView.alloc.initWithFrame CGRectMake(0, 0, image.size.width, image.size.height)
+custom_view.backgroundColor = UIColor.colorWithPatternImage(image)
+button = UIBarButtonItem.alloc.initWithCustomView(custom_view)
+    
+set_nav_bar_button :left, button: button
+```
+
+Run the app -- you'll get this:
+
+![screen shot 2013-07-12 at 2 30 36 pm](https://f.cloud.github.com/assets/1479215/791144/50cfbb38-eb3a-11e2-9c8e-3e7d2d322904.png)
+
+### What's Next?
+
+Don't let ProMotion's easy DSL and quick setup fool you. **Styling is time-consuming.** However, there are a lot of tools and best practices available to make it as painless as possible.
+
+I highly recommend you take a look at [Teacup](https://github.com/rubymotion/teacup). It's an official RubyMotion gem and *very* actively developed. It also works very well with ProMotion. I plan to create a **ProMotion & Teacup** guide soon.
+
+#### Can't wait to see what you create!
+
+
