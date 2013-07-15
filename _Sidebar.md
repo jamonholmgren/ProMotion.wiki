@@ -8,8 +8,7 @@
 ### Screens
 * [ProMotion::Screen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Screen)
 * [ProMotion::TableScreen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::TableScreen)
-  
-  [table_data options](https://github.com/clearsightstudio/ProMotion/wiki/Reference%3A-All-available-table_data-options)
+  - [table_data options](https://github.com/clearsightstudio/ProMotion/wiki/Reference%3A-All-available-table_data-options)
 * [ProMotion::WebScreen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::WebScreen)
 * [ProMotion::MapScreen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::MapScreen)
 
