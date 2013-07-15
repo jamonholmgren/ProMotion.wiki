@@ -12,9 +12,9 @@ PM::Screen is the primary object in ProMotion and a subclass of UIViewController
 ```ruby
 class HomeScreen < PM::Screen
   title "Home"
+  tab_bar_item icon: "home-screen-tab", title: "Home"
 
   def on_load
-    set_tab_bar_item icon: "home-screen-tab", title: "Home"
     set_nav_bar_button :right, title: "Next", action: :go_to_next
   end
 
