@@ -7,7 +7,7 @@
 
 ### Usage
 
-*Coming soon*
+Check out the [Styling Your Views](https://github.com/clearsightstudio/ProMotion/wiki/Guide%3A-Styling-Your-Views) guide.
 
 ### Methods
 
