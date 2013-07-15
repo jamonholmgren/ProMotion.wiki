@@ -7,6 +7,8 @@ you really should be subclassing them and specifying that new class in <code>:ce
 def table_data
   [{
     title: "Group Title",
+    title_view: MyCustomSection,
+    title_height: 50,
     cells: [{
       # Title
       title: "Full featured cell",
