@@ -49,3 +49,7 @@ Creates a UIColor with alpha setting from red, green, blue, and alpha levels.
 ### Class Methods
 
 *None for this module*
+
+### Accessors
+
+*None for this module*
