@@ -20,41 +20,7 @@ I don't want ProMotion to become bloated with little-used features. The features
 
 The current roadmap is to continue evolving the code's quality, performance, and maintainability. No major new features are currently planned, although that can change quickly if the need arises.
 
-### AppDelegate
-
-#### [PM::Delegate Reference](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Delegate)
-
-The PM::Delegate is what gets your app off on the right foot.
-
-### Screens
-
-#### [PM::Screen Reference](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Screen)
-
-This is where a lot of the magic happens.
-
-#### [PM::TableScreen Reference](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::TableScreen)
-
-Easily create tables and grouped tables.
-
-#### [PM::WebScreen Reference](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::WebScreen)
-
-Easily create web screens in your app.
-
-#### [PM::MapScreen Reference](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::MapScreen)
-
-Easily create map screens in your app.
-
-### Push Notifications
-
-#### [PM::PushNotification Reference](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::PushNotification)
-
-Register for and handle push notifications easily with this and the PM::Delegate helper methods.
-
-### PM::Logger
-
-#### [PM::Logger Reference](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Logger)
-
-Nice, clean logging output in your REPL.
+*Visit the links in the sidebar to learn more about ProMotion's API.*
 
 ## Primary Contributors
 
