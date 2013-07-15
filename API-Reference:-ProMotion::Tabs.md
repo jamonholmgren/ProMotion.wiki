@@ -4,7 +4,6 @@
 * [Class Methods](?#class-methods)
 * [Accessors](?#accessors)
 
-
 ### Methods
 
 #### set_tab_bar_item(args)
@@ -22,6 +21,29 @@ def will_appear
   # :more, :favorites, :featured, :top_rated, :recents, :contacts,
   # :history, :bookmarks, :search, :downloads, :most_recent, :most_viewed
 end
+```
+
+#### open_tab_bar(*screens)
+
+Opens a UITabBarController with the specified screens as the **root view controller** of the current app.
+iOS doesn't allow opening a UITabBar as a sub-view. The current screen will be deallocated unless included
+as one of the screens in the tab bar.
+
+```ruby
+def on_load(app, options)
+  open_tab_bar HomeScreen, AboutScreen, ThirdScreen, HelpScreen
+end
+```
+
+#### open_tab(tab)
+
+Opens the tab where the "string" title matches the passed in `tab` string. You can also
+provide a number (starting at 0) and the tab with that index will be opened.
+
+```ruby
+open_tab "About"
+
+open_tab 3 # fourth tab is opened
 ```
 
 ### Class Methods
