@@ -14,8 +14,8 @@
 
 ### Screen Helpers
 * [ProMotion::Tabs](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Tabs)
-* ProMotion::SplitScreen (coming soon)
-* ProMotion::Styling (coming soon)
+* [ProMotion::SplitScreen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::SplitScreen)
+* [ProMotion::Styling](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Styling)
 
 ### Push Notifications
 
