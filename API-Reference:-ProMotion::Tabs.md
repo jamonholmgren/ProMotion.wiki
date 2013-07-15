@@ -58,3 +58,16 @@ class TabScreen < PM::Screen
   tab_bar_item title: "Tab Item", icon: "list"
 end
 ```
+
+### Accessors
+
+#### tab_bar
+
+Contains a reference to the current screen's tab bar controller.
+
+#### tab_bar_item
+
+Contains the settings hash used to set up the tab bar item. If you set this manually,
+make sure to call `refresh_tab_bar_item` right afterward.
+
+
