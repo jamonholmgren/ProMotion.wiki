@@ -11,7 +11,11 @@
 * - [table_data options](https://github.com/clearsightstudio/ProMotion/wiki/Reference%3A-All-available-table_data-options)
 * [ProMotion::WebScreen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::WebScreen)
 * [ProMotion::MapScreen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::MapScreen)
+
+### Screen Helpers
 * [ProMotion::Tabs](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Tabs)
+* ProMotion::SplitScreen (coming soon)
+* ProMotion::Styling (coming soon)
 
 ### Push Notifications
 
