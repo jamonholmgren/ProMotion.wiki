@@ -277,15 +277,14 @@ For the logo, I'll use this little white ClearSight icon. Just drop it in your `
 Using a custom view for the left bar button item is a little more involved. Here's the code that you put in your `on_load` -- you can figure out what it does yourself.
 
 ```ruby
-image = UIImage.imageNamed "logo"
-custom_view = UIView.alloc.initWithFrame CGRectMake(0, 0, image.size.width, image.size.height)
-custom_view.backgroundColor = UIColor.colorWithPatternImage(image)
-button = UIBarButtonItem.alloc.initWithCustomView(custom_view)
-    
-set_nav_bar_button :left, button: button
+    button =  UIButton.buttonWithType(UIButtonTypeCustom)
+    button.setImage(UIImage.imageNamed("logo"), forState:UIControlStateNormal)
+    button.addTarget(self, action: :tapped_logo, forControlEvents:UIControlEventTouchUpInside)
+    button.setFrame CGRectMake(0, 0, 32, 32)
+    set_nav_bar_button :left, button: UIBarButtonItem.alloc.initWithCustomView(button)
 ```
 
-Run the app -- you'll get this:
+Also provide a `tapped_logo` method, then run the app -- you'll get this:
 
 ![screen shot 2013-07-12 at 2 30 36 pm](https://f.cloud.github.com/assets/1479215/791144/50cfbb38-eb3a-11e2-9c8e-3e7d2d322904.png)
 
@@ -296,4 +295,3 @@ Don't let ProMotion's easy DSL and quick setup fool you. **Styling is time-consu
 I highly recommend you take a look at [Teacup](https://github.com/rubymotion/teacup). It's an official RubyMotion gem and *very* actively developed. It also works very well with ProMotion. I plan to create a **ProMotion & Teacup** guide soon.
 
 #### Can't wait to see what you create!
-
