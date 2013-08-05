@@ -175,6 +175,18 @@ def some_method
 end
 ```
 
+#### on_open_url(args = {})
+
+Fires when the application is opened via a URL (utilizing [application:openURL:sourceApplication:annotation:](http://developer.apple.com/library/ios/#documentation/uikit/reference/UIApplicationDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UIApplicationDelegate/application:openURL:sourceApplication:annotation:)).
+
+```ruby
+def on_open_url(args = {})
+  args[:url]        # => the URL used to fire the app (NSURL)
+  args[:source_app] # => the bundle ID of the app that is launching your app (string)
+  args[:annotation] # => hash with annotation data from the source app
+end
+```
+
 ---
 
 ### Class Methods
