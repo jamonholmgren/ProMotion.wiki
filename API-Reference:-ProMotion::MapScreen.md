@@ -48,6 +48,12 @@ class MyMapScreen < PM::MapScreen
       title: "Stairway Falls",
       subtitle: "Gorges State Park",
       your_param: "CustomWhatever"
+    }, {
+      longitude: -82.965972900391,
+      latitude: 35.090648651123,
+      title: "Rainbow Falls",
+      subtitle: "Nantahala National Forest",
+      image: UIImage.imageNamed("custom-pin")
     }]
   end
 
@@ -80,6 +86,12 @@ def annotation_data
     title: "Rainbow Falls",
     subtitle: "Nantahala National Forest"
   },{
+    longitude: -82.965972900391,
+    latitude: 35.090648651123,
+    title: "Rainbow Falls",
+    subtitle: "Nantahala National Forest",
+    image: "custom-pin" # Use your own custom image. It will be converted to a UIImage automatically.
+  },{
     longitude: -82.966093558105,
     latitude: 35.092520895652,
     title: "Turtleback Falls",
@@ -103,8 +115,11 @@ def annotation_data
 end
 ```
 
-You may pass whatever properties you want in the annotation hash, but `:longitude`, `:latitude`, and `:title` are required. You can access annotation data you've arbitrarily stored in the hash by calling `annotation_instance.annotation_params[:your_param]`.
+You may pass whatever properties you want in the annotation hash, but `:longitude`, `:latitude`, and `:title` are required.
 
+Use `:image` to specify a custom image. Pass in a string to conserve memory and it will be converted using `UIImage.imageNamed(your_string)`. If you pass in a `UIImage`, we'll use that, but keep in mind that there will be another unnecessary copy of the UIImage in memory.
+
+You can access annotation data you've arbitrarily stored in the hash by calling `annotation_instance.annotation_params[:your_param]`.
 
 #### update_annotation_data
 
@@ -196,5 +211,4 @@ end
 #### mapview
 
 Reference to the created UIMapView.
-
 
