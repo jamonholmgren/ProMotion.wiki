@@ -142,6 +142,8 @@ Callback for before the screen rotates.
 
 Set a nav bar button. `args` can be `image:`, `title:`, `system_item:`, `button:`. (note: `system_icon` has been deprecated in favor of `system_item`)
 
+You can also set arbitrary attributes in the hash and they'll be applied to the button.
+
 ```ruby
 set_nav_bar_button :left, 
   title: "Button Title",
@@ -155,6 +157,16 @@ set_nav_bar_button :left,
 :done,:cancel,:edit,:save,:add,:flexible_space,:fixed_space,:compose,
 :reply,:action,:organize,:bookmarks,:search,:refresh,:stop,:camera,
 :trash,:play,:pause,:rewind,:fast_forward,:undo,:redo,:page_curl
+```
+
+Another example with arbitrary attributes:
+
+```ruby
+set_nav_bar_button :right,
+    system_item: :add,
+    action: :add_item,
+    accessibility_label: "add item",
+    background_color: UIImage.imageNamed("some-image")
 ```
 
 #### title
