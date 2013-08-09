@@ -66,6 +66,22 @@ This app is the perfect companion for you at beer competitions!
 
 This application is open source! [Check out the source code](https://github.com/MohawkApps/BeerJudge)!
 
+### Odorik
+
+[![Odorik](http://a2.mzstatic.com/us/r1000/032/Purple4/v4/6d/0f/81/6d0f81bb-30eb-c37d-2d1e-83a3787abe1d/mzl.kzpndpmw.175x175-75.jpg)](https://itunes.apple.com/us/app/odorik/id682721789?mt=8)
+
+[![App Store Link](https://a248.e.akamai.net/camo.github.com/9cbd2153e42bdb92ce53083d2a614989408ea054/687474703a2f2f722e6d7a7374617469632e636f6d2f696d616765732f7765622f6c696e6b6d616b65722f62616467655f61707073746f72652d6c72672e676966
+)](https://itunes.apple.com/us/app/odorik/id682721789?ls=1&mt=8)
+
+Odorik is an iOS application that allows you comfortably set up callbacks through your account with Czech VOIP provider of the same name, [Odorik.cz](http://Odorik.cz) (run by miniTEL s.r.o.).
+
+It's open source!
+
+[https://github.com/wejn/Odorik](https://github.com/wejn/Odorik)
+
+More information: [http://wejn.com/ios/odorik/](http://wejn.com/ios/odorik/)
+
+
 ### Your app here
 
 Tweet [@jamonholmgren](https://twitter.com/jamonholmgren) if you built an app in ProMotion and want it included here!
