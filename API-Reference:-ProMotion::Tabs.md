@@ -31,7 +31,7 @@ as one of the screens in the tab bar.
 
 ```ruby
 def on_load(app, options)
-  open_tab_bar HomeScreen, AboutScreen, ThirdScreen, HelpScreen
+  open_tab_bar HomeScreen, AboutScreen.new(nav_bar: true), ThirdScreen, HelpScreen
 end
 ```
 
@@ -69,5 +69,4 @@ Contains a reference to the current screen's tab bar controller.
 
 Contains the settings hash used to set up the tab bar item. If you set this manually,
 make sure to call `refresh_tab_bar_item` right afterward.
-
 
