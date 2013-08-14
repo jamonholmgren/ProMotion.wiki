@@ -293,6 +293,12 @@ end
 
 Opens a modal screen. Same as `open HomeScreen, modal: true`
 
+#### push_view_controller(screen, nav_controller=nil)
+
+Pushes a view onto the stack of the current navigation controller, with animation.
+Your current screen needs to have a nav_bar for this to work, (use Screen.new(nav_bar: true) when opening).
+The screen being opened will inherit the current navigation controller unless you explicitly provide a new one.   
+
 #### should_autorotate
 
 (iOS 6) return true/false if screen should rotate.
