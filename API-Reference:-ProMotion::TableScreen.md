@@ -235,6 +235,21 @@ If you need to know if the current table screen is being searched, `searching?` 
 
 To get the text that a user has entered into the search bar, you can call `search_string` for what the data was actually searched against and `original_search_string` to get the actual text the user entered. These methods will return back a `String` or a falsey object (`nil` or `false`).
 
+**edge feature**
+You can also define methods in your `TableScreen` that are called when the search starts or ends:
+
+```ruby
+# edge feature
+def will_begin_search
+  puts "the user tapped the search bar!"
+end
+
+# edge feature
+def will_end_search
+  puts "the user tapped the 'cancel' button!"
+end
+```
+
 #### refreshable(options = {})
 
 Class method to make the current table have pull-to-refresh. All parameters are optional.
