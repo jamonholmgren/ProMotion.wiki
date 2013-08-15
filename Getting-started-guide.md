@@ -1,1 +1,1 @@
-yay
+Welcome to ProMotion!
