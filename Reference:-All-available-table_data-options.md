@@ -14,6 +14,9 @@ def table_data
       title: "Full featured cell",
       subtitle: "This is my subtitle",
 
+      # Search: you can specify additional search terms
+      search_text: "Will match title and these words too!",
+
       # Tap action, passed arguments
       action: :tapped_cell_1,
       arguments: { data: [ "lots", "of", "data" ] },
