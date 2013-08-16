@@ -183,7 +183,7 @@ class MyScreen < PM::Screen
 end
 ```
 
-The code above will add a "cancel" back button to `MyScreenChild` when it is opened as a descendant of MyScreen.
+The code above will add a "cancel" back button to `MyScreenChild` when it is opened as a descendant of `MyScreen`.
 
 #### title
 
