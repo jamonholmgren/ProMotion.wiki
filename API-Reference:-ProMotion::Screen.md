@@ -169,6 +169,22 @@ set_nav_bar_button :right,
     background_color: UIImage.imageNamed("some-image")
 ```
 
+And finally, you can also set the `:back` nav bar image on a Screen and it will render a back arrow icon in the upper left part of the navigation. However, note that doing so will change the back button for all descendants of the screen you set the button on. This behavior is a little unintuitive. For example:
+
+```ruby
+class MyScreen < PM::Screen
+  def on_init
+    set_nav_bar_button :back, title: 'Cancel', style: :plain, action: :back
+  end
+
+  def go_to_next_screen
+    open MyScreenChild
+  end
+end
+```
+
+The code above will add a "cancel" back button to `MyScreenChild` when it is opened as a descendant of MyScreen.
+
 #### title
 
 Returns title of current screen.
