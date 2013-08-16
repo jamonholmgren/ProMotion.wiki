@@ -11,6 +11,12 @@
 Creates the tab that is shown in a tab bar item.
 Arguments: <code>{ icon: "imagename", system_icon: UITabBarSystemItemContacts, title: "tabtitle" }</code>
 
+`icon` can be a string, in which case it should exist in your resources folder. But `icon` can also be a UIImage, if you prefer to create one yourself. Additionally, Apple adds a gradient to every `UITabBarItem`'s icon. In order to prevent this, or to control the state of the selected & unselected icon, you can pass a hash into `icon` like so (where variable `myUIImage` is an instance of `UIImage`):
+
+```ruby
+set_tab_bar_item {icon: {selected: myUIImage, unselected: myUIImage}, title: "tabtitle"}
+```
+
 It's recommended to use this method in your `on_init` method OR set it using the
 class method `tab_bar_item` (below).
 
@@ -69,4 +75,3 @@ Contains a reference to the current screen's tab bar controller.
 
 Contains the settings hash used to set up the tab bar item. If you set this manually,
 make sure to call `refresh_tab_bar_item` right afterward.
-
