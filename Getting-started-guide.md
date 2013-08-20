@@ -1,1 +1,1 @@
-Welcome to ProMotion!
+# [Guide: Getting Started](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Getting-Started)
