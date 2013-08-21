@@ -1,3 +1,7 @@
+## About ProMotion
+
+* [Changelog/History](https://github.com/clearsightstudio/ProMotion/wiki/History)
+
 ## API Reference
 
 ---
