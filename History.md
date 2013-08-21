@@ -1,5 +1,3 @@
-# History
-
 This is a reverse-chronological changelog for ProMotion, starting at 1.0.x. For pre-1.0.x releases, please view the respective READMEs.
 
 ## [Version 1.0.3](https://github.com/clearsightstudio/ProMotion/releases/tag/v1.0.3)
