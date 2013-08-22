@@ -63,6 +63,24 @@ You can also instantiate the form screen with the form hash like Formotion is us
   }
 ```
 
+To handle submittals, `PM::FormotionScreen` will call `on_submit(form)` in your screen (PM >= 1.1). For ProMotion versions before 1.1, do this:
+
+```ruby
+class MyFormScreen < PM::FormotionScreen
+  title "My Form Screen"
+
+  def table_data
+    # ... formotion hash
+  end
+
+  def on_load
+    self.form.on_submit do |form|
+      # form.render
+    end
+  end
+end
+```
+
 ### Custom UIViewController
 
 ```ruby
