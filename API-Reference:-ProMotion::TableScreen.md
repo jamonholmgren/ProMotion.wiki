@@ -30,8 +30,8 @@ def table_data
   [{
     title: "Northwest States",
     cells: [
-      { title: "Oregon", action: :visit_state, arguments: { state: @oregon },
-      { title: "Washington", action: :visit_state, arguments: { state: @washington }
+      { title: "Oregon", action: :visit_state, arguments: { state: @oregon }},
+      { title: "Washington", action: :visit_state, arguments: { state: @washington }}
     ]
   }]
 end
