@@ -177,6 +177,8 @@ end
 
 #### on_open_url(args = {})
 
+***EDGE feature***
+
 Fires when the application is opened via a URL (utilizing [application:openURL:sourceApplication:annotation:](http://developer.apple.com/library/ios/#documentation/uikit/reference/UIApplicationDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UIApplicationDelegate/application:openURL:sourceApplication:annotation:)).
 
 ```ruby
