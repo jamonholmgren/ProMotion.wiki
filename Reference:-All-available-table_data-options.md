@@ -50,8 +50,10 @@ def table_data
       # image: UIImage.imageNamed("something"),
       # image: "something",
       remote_image: {  # remote image, requires SDWebImage CocoaPod
-        url: "http://placekitten.com/200/300", placeholder: "some-local-image",
-        size: 50, radius: 15
+        url: "http://placekitten.com/200/300",
+        placeholder: "some-local-image", # NOTE: this is required!
+        size: 50,
+        radius: 15
       },
  
       # Additional subviews
