@@ -28,10 +28,13 @@ Requirements:
 * Xcode with command line tools installed
 * Bundler
 
-1. `motion create --template=git@github.com:jamonholmgren/promotion-template.git myapp`
-1. `cd myapp`
-1. `bundle`
-1. `rake`
+```bash
+rm -r ~/Library/RubyMotion/template/promotion-template/
+motion create --template=git@github.com:jamonholmgren/promotion-template.git myapp
+cd myapp
+bundle
+rake
+```
 
 You should have a functioning ProMotion app!
 
