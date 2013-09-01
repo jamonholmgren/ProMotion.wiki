@@ -43,24 +43,24 @@ You can also instantiate the form screen with the form hash like Formotion is us
 
 ```ruby
   open MyFormScreen.new nav_bar: true, form: {
-    sections: [{
-      title: "Register",
-      rows: [{
-        title: "Email",
-        key: :email,
-        placeholder: "me@mail.com",
-        type: :email,
-        auto_correction: :no,
-        auto_capitalization: :none
-      }, {
-        title: "Password",
-        key: :password,
-        placeholder: "required",
-        type: :string,
-        secure: true
-      }
-    }]
-  }
+      sections: [{
+        title: "Register",
+        rows: [{
+          title: "Email",
+          key: :email,
+          placeholder: "me@mail.com",
+          type: :email,
+          auto_correction: :no,
+          auto_capitalization: :none
+        }, {
+          title: "Password",
+          key: :password,
+          placeholder: "required",
+          type: :string,
+          secure: true
+        }]
+      }]
+    }
 ```
 
 To handle submittals, `PM::FormotionScreen` will call `on_submit(form)` in your screen (PM >= 1.1). For ProMotion versions before 1.1, do this:
