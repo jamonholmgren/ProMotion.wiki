@@ -67,8 +67,7 @@ Create a Gemfile and add the following lines:
 
 ```ruby
 source 'https://rubygems.org'
-gem "ProMotion", :github => "clearsightstudio/ProMotion", :branch => "version-1.0"
-# gem "ProMotion", "~> 1.0.0" # Enable this once PM 1.0 is released
+ gem "ProMotion", "~> 1.0.3" # Enable this once PM 1.0 is released
 ```
 
 Run `bundle install` in Terminal to install ProMotion.
