@@ -275,12 +275,12 @@ open ModalScreen.new, modal: true, animated: true
 
 # Opening a modal screen with transition or presentation styles
 open_modal ModalScreen.new(nav_bar: true,
-    modal_transition_style: UIModalTransitionStyleFlipHorizontal,
-    modal_presentation_style: UIModalPresentationFormSheet)
+    transition_style: UIModalTransitionStyleFlipHorizontal,
+    presentation_style: UIModalPresentationFormSheet)
 # or
 open ModalScreen.new(nav_bar: true, 
-    modal_transition_style: UIModalTransitionStyleFlipHorizontal,
-    modal_presentation_style: UIModalPresentationFormSheet), modal:true
+    transition_style: UIModalTransitionStyleFlipHorizontal,
+    presentation_style: UIModalPresentationFormSheet), modal:true
 
 # From any screen (same as `open_root_screen`)
 open HomeScreen.new(nav_bar: true), close_all: true 
