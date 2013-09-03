@@ -67,7 +67,7 @@ Create a Gemfile and add the following lines:
 
 ```ruby
 source 'https://rubygems.org'
- gem "ProMotion", "~> 1.0.3" # Enable this once PM 1.0 is released
+ gem "ProMotion", "~> 1.0.3" 
 ```
 
 Run `bundle install` in Terminal to install ProMotion.
