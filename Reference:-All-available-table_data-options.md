@@ -8,7 +8,7 @@ def table_data
   [{
     title: "Group Title",
     title_view: MyCustomSection, # NOTE: edge feature
-    title_height: 50,            # NOTE: edge feature
+    title_view_height: 50,       # NOTE: edge feature
     cells: [{
       # Title
       title: "Full featured cell",
