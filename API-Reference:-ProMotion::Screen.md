@@ -270,8 +270,10 @@ open HomeScreen.new(nav_bar: true)
 # In tab bar
 open HomeScreen.new(nav_bar: true), hide_tab_bar: true
 
-# From any other screen (animated only applies to modals currently)
+# From any other screen
 open ModalScreen.new, modal: true, animated: true
+
+**Note: animation only works in modals in version 1.0.x and earlier**
 
 # Opening a modal screen with transition or presentation styles
 open_modal ModalScreen.new(nav_bar: true,
