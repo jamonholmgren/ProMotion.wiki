@@ -29,7 +29,7 @@ Requirements:
 * Bundler
 
 ```bash
-rm -r ~/Library/RubyMotion/template/promotion-template/
+rm -rf ~/Library/RubyMotion/template/promotion-template/
 motion create --template=git@github.com:jamonholmgren/promotion-template.git myapp
 cd myapp
 bundle
@@ -38,12 +38,12 @@ rake
 
 You should have a functioning ProMotion app!
 
-**Note:** The template creates an RVM-compatible `.ruby-version` and `.ruby-gemset` with ruby 2.0.0 and the name of the app, respectively. If you don't want to use those, just remove those files.
+**Note:** The template adds an RVM-compatible ruby and gemset directive to your Gemfile, with ruby 2.0.0 and the name of the app, respectively. If you don't want to use those, just remove those files.
 
 **Note 2:** If you've already used the template and want the latest changes to it, we recommend running this first (RubyMotion doesn't appear to pull updates from the repo, despite what it claims when you run it):
 
 ```terminal
-rm -r ~/Library/RubyMotion/template/promotion-template/
+rm -rf ~/Library/RubyMotion/template/promotion-template/
 ```
 
 ## Manual Setup
