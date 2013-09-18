@@ -102,3 +102,7 @@ end
 Run `rake`. You should now see the simulator open with your home screen and a navigation bar like the image below. Congrats!
 
 ![ProMotion Home Screen](http://clearsightstudio.github.com/ProMotion/img/ProMotion/home-screen.png)
+
+### Next steps
+
+Next, [learn how to style your screens](https://github.com/clearsightstudio/ProMotion/wiki/Guide%3A-Styling-Your-Views).
