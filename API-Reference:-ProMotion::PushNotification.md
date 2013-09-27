@@ -24,12 +24,12 @@ them in the simulator. We provide a way to do that from the REPL or in code.
 
 ```ruby
 # In REPL
-PM::PushNotification.simulate alert: "This is my test", badge: 4, sound: "default", custom: "custom"
+PM::PushNotification.simulate(alert: "My test", badge: 4, sound: "default", custom: "custom", launched: true)
 ```
 ```ruby
 def on_push_notification(notification, launched)
-  notification.aps # => { alert: "This is my test", badge: sound: "default"}
-  notification.alert # => "This is my test"
+  notification.aps # => { alert: "My test", badge: sound: "default"}
+  notification.alert # => "My test"
   notification.custom # => 'custom'
 end
 ```
