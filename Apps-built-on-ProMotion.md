@@ -1,3 +1,12 @@
+### RainCloud
+
+[![RainCloud](http://a1.mzstatic.com/us/r30/Purple4/v4/a1/83/60/a183608c-1bf4-172c-a17d-b71c1bc213d7/mzl.gdviwmld.175x175-75.jpg)](http://www.raincloudalerts.com/)
+
+[![App Store Link](https://a248.e.akamai.net/camo.github.com/9cbd2153e42bdb92ce53083d2a614989408ea054/687474703a2f2f722e6d7a7374617469632e636f6d2f696d616765732f7765622f6c696e6b6d616b65722f62616467655f61707073746f72652d6c72672e676966
+)](https://itunes.apple.com/us/app/raincloud/id632130365?mt=8)
+
+RainCloud (by [@forrestgrant](https://twitter.com/forrestgrant)) is a free iPhone app that notifies you when critical cloud infrastructure services and APIs have downtime, performance issues, and other similar failures.
+
 ### Coowl
 
 [![Coowl](http://a4.mzstatic.com/us/r1000/044/Purple/v4/eb/6f/5a/eb6f5ad5-e6b9-d76d-9165-4f568bc87bc3/mzl.exefkfxt.175x175-75.jpg)](https://itunes.apple.com/us/app/coowl/id657397623)
