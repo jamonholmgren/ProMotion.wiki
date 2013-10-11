@@ -203,6 +203,20 @@ class AppDelegate < PM::Delegate
 end
 ```
 
+#### tint_color
+
+_EDGE feature_
+
+Class method that allows you to set the application's global tint color for iOS 7 apps.
+
+```ruby
+class AppDelegate < ProMotion::Delegate
+  tint_color "#D3541F".to_color # Using Bubblewrap's color convenience method
+  # or
+  # tint_color UIColor.greenColor
+end
+```
+
 ---
 
 ### Accessors
