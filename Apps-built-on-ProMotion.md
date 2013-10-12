@@ -1,3 +1,12 @@
+### Brewers Association Styles
+
+[![Brewers Association Styles](http://a3.mzstatic.com/us/r30/Purple6/v4/65/83/4e/65834e58-9872-a839-98db-bdbeda61de45/mzl.yaxkfpsv.175x175-75.jpg)](http://www.mohawkapps.com/app/brewers-association-styles/)
+
+[![App Store Link](https://a248.e.akamai.net/camo.github.com/9cbd2153e42bdb92ce53083d2a614989408ea054/687474703a2f2f722e6d7a7374617469632e636f6d2f696d616765732f7765622f6c696e6b6d616b65722f62616467655f61707073746f72652d6c72672e676966
+)](https://itunes.apple.com/us/app/brewers-association-styles/id670470983?mt=8&uo=4&at=10l4yY&ct=promotionwiki)
+
+Brewers Association Styles (by [Mohawk Apps](http://www.mohawkapps.com/)) is the _UNOFFICIAL_ go-to guide for all your beer style guide needs! The complete Brewers Association 2013 style guidelines in your pocket! The app is free (as in beer) and [open source](https://github.com/MohawkApps/BAStyleGuide).
+
 ### RainCloud
 
 [![RainCloud](http://a1.mzstatic.com/us/r30/Purple4/v4/a1/83/60/a183608c-1bf4-172c-a17d-b71c1bc213d7/mzl.gdviwmld.175x175-75.jpg)](http://www.raincloudalerts.com/)
@@ -36,19 +45,19 @@ This was the genesis of ProMotion. [ClearSight Studio](http://www.clearsightstud
 
 ### Winston-Salem Crime Map
 
-[![WSCrime](http://a2.mzstatic.com/us/r1000/086/Purple/v4/f4/8d/82/f48d82c7-68bb-933d-5db3-7f93357ddf7b/mzl.dndttxht.175x175-75.jpg)](http://www.mohawkapps.com/winston-salem-crime-map/download/)
+[![WSCrime](http://a2.mzstatic.com/us/r1000/086/Purple/v4/f4/8d/82/f48d82c7-68bb-933d-5db3-7f93357ddf7b/mzl.dndttxht.175x175-75.jpg)](http://www.mohawkapps.com/app/winston-salem-crime-map/)
 
 [![App Store Link](https://a248.e.akamai.net/camo.github.com/9cbd2153e42bdb92ce53083d2a614989408ea054/687474703a2f2f722e6d7a7374617469632e636f6d2f696d616765732f7765622f6c696e6b6d616b65722f62616467655f61707073746f72652d6c72672e676966
-)](http://www.mohawkapps.com/winston-salem-crime-map/download/)
+)](https://itunes.apple.com/us/app/winston-salem-crime-map/id472546582?mt=8&uo=4&at=10l4yY&ct=promotionwiki)
 
-Have an interest in crime statistics and locations? Live in Winston-Salem, NC? This hyper-local and [open source](https://github.com/MohawkApps/WSCrime) RubyMotion app uses a mixture of custom UIViewControllers and ProMotion for ease of setting attributes and adding views. Check it out [on the App Store](http://www.mohawkapps.com/winston-salem-crime-map/download/) or [fork it and contribute](https://github.com/MohawkApps/WSCrime)!
+Have an interest in crime statistics and locations? Live in Winston-Salem, NC? This hyper-local and [open source](https://github.com/MohawkApps/WSCrime) RubyMotion app uses a mixture of custom UIViewControllers and ProMotion for ease of setting attributes and adding views. Check it out [on the App Store](https://itunes.apple.com/us/app/winston-salem-crime-map/id472546582?mt=8&uo=4&at=10l4yY&ct=promotionwiki) or [fork it and contribute](https://github.com/MohawkApps/WSCrime)!
 
 ### BJCP Styles (OFFICIAL)
 
-[![BJCPStyles](http://a5.mzstatic.com/us/r1000/004/Purple6/v4/d1/a9/66/d1a966cc-0b36-e528-d5cd-7bb3dd4df978/mzl.rfzwzkkg.175x175-75.jpg)](http://www.mohawkapps.com/bjcp-styles/download/)
+[![BJCPStyles](http://a5.mzstatic.com/us/r1000/004/Purple6/v4/d1/a9/66/d1a966cc-0b36-e528-d5cd-7bb3dd4df978/mzl.rfzwzkkg.175x175-75.jpg)](http://www.mohawkapps.com/app/bjcp-styles/)
 
 [![App Store Link](https://a248.e.akamai.net/camo.github.com/9cbd2153e42bdb92ce53083d2a614989408ea054/687474703a2f2f722e6d7a7374617469632e636f6d2f696d616765732f7765622f6c696e6b6d616b65722f62616467655f61707073746f72652d6c72672e676966
-)](http://www.mohawkapps.com/bjcp-styles/download/)
+)](https://itunes.apple.com/us/app/bjcp-styles/id293788663?mt=8&uo=4&at=10l4yY&ct=promotionwiki)
 
 Now you have a full copy of the BJCP Style Guidelines at your finger tips! Whether you're a beer judge, a homebrewer, or an enthusiast, this free app will come in handy whenever you want a quick lookup of a style description.
 
@@ -62,10 +71,10 @@ This application is open source! [Check out the source code](https://github.com/
 
 ### Beer Judge
 
-[![Beer Judge](http://a3.mzstatic.com/us/r1000/013/Purple4/v4/c0/4b/ff/c04bffc5-523f-bbe0-c22e-93283ee989db/mzl.ctvoovnz.175x175-75.jpg)](http://www.mohawkapps.com/beerjudge/download/)
+[![Beer Judge](http://a3.mzstatic.com/us/r1000/013/Purple4/v4/c0/4b/ff/c04bffc5-523f-bbe0-c22e-93283ee989db/mzl.ctvoovnz.175x175-75.jpg)](http://www.mohawkapps.com/app/beerjudge/)
 
 [![App Store Link](https://a248.e.akamai.net/camo.github.com/9cbd2153e42bdb92ce53083d2a614989408ea054/687474703a2f2f722e6d7a7374617469632e636f6d2f696d616765732f7765622f6c696e6b6d616b65722f62616467655f61707073746f72652d6c72672e676966
-)](http://www.mohawkapps.com/beerjudge/download/)
+)](https://itunes.apple.com/us/app/beer-judge/id666120064?mt=8&uo=4&at=10l4yY&ct=promotionwiki)
 
 This app is the perfect companion for you at beer competitions!
 
