@@ -14,6 +14,10 @@
 
 ---
 
+### Command Line Tool
+
+* [pm Executable](https://github.com/clearsightstudio/ProMotion/wiki/Command-Line-Tool)
+
 ### AppDelegate
 * [ProMotion::Delegate](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Delegate)
 
