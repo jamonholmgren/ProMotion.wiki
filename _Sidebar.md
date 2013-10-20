@@ -2,6 +2,14 @@
 
 * [Changelog/History](https://github.com/clearsightstudio/ProMotion/wiki/History)
 
+## Usage Guides
+
+---
+
+* [Guide: Getting Started](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Getting-Started)
+* [Guide: Styling Your Views](https://github.com/clearsightstudio/ProMotion/wiki/Guide%3A-Styling-Your-Views)
+* [Guide: Formotion/custom controller](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Formotion-or-other-custom-UIViewControllers)
+
 ## API Reference
 
 ---
@@ -28,14 +36,6 @@
 ### Testing, Debugging
 
 * [ProMotion::Logger](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Logger)
-
-## Usage Guides
-
----
-
-* [Guide: Getting Started](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Getting-Started)
-* [Guide: Styling Your Views](https://github.com/clearsightstudio/ProMotion/wiki/Guide%3A-Styling-Your-Views)
-* [Guide: Formotion/custom controller](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Formotion-or-other-custom-UIViewControllers)
 
 ## Apps
 
