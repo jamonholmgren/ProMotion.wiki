@@ -2,7 +2,7 @@
 
 ProMotion comes bundled with an executable called `pm`. We'll be extending it to include generators and other helpful utilities.
 
-#### pm new <appname>
+#### pm new `appname`
 
 Creates a new ProMotion app in a new `appname` folder.
 
