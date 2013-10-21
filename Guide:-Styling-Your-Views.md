@@ -1,7 +1,5 @@
 By [Jamon Holmgren](http://twitter.com/jamonholmgren), ProMotion creator and owner of [ClearSight Studio](http://www.clearsightstudio.com/)
 
-**NOTE: This guide is for version 1.0+**
-
 Source: [https://github.com/jamonholmgren/promotion-styling](https://github.com/jamonholmgren/promotion-styling)
 
 ## UIKit Styling
