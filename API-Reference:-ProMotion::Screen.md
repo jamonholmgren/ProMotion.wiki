@@ -140,7 +140,7 @@ Callback for before the screen rotates.
 
 #### set_nav_bar_button(side, args = {})
 
-Set a nav bar button. `args` can be `image:`, `title:`, `system_item:`, `button:`. (note: `system_icon` has been deprecated in favor of `system_item`)
+Set a nav bar button. `args` can be `image:`, `title:`, `system_item:`, `button:`, `custom_view:`. (note: `system_icon` has been deprecated in favor of `system_item`)
 
 You can also set arbitrary attributes in the hash and they'll be applied to the button.
 
@@ -158,6 +158,8 @@ set_nav_bar_button :left,
 :reply,:action,:organize,:bookmarks,:search,:refresh,:stop,:camera,
 :trash,:play,:pause,:rewind,:fast_forward,:undo,:redo,:page_curl
 ```
+
+`custom_view` can be any custom `UIView` subclass you initialize yourself
 
 Another example with arbitrary attributes:
 
@@ -184,6 +186,27 @@ end
 ```
 
 The code above will add a "cancel" back button to `MyScreenChild` when it is opened as a descendant of `MyScreen`.
+
+#### set_toolbar_items(buttons = [], animated = true)
+
+Uses and array to set the `UINavigationController`'s toolbar items and show's the toolbar. Uses the same hash formatted parameters as `set_nav_bar_button`. When calling this method, the toolbar will automatically be shown (even if the screen was created without a toolbar). Use the `animated` parameter to specify if the toolbar showing should be animated or not.
+
+```ruby
+# Will arrange one button on the left and another on the right
+set_toolbar_items([{
+    title: "Button Title",
+    action: :some_action
+  },{
+  	system_item: :flexible_space
+  },{
+    title: "Another ButtonTitle",
+    action: :some_other_action,
+    target: some_other_object
+  }])
+```
+
+You can also pass your own initialized `UIBarButtonItem` as part of the array (not within a hash object).
+
 
 #### title
 
