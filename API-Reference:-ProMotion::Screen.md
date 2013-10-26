@@ -197,7 +197,7 @@ set_toolbar_items([{
     title: "Button Title",
     action: :some_action
   },{
-  	system_item: :flexible_space
+    system_item: :flexible_space
   },{
     title: "Another ButtonTitle",
     action: :some_other_action,
