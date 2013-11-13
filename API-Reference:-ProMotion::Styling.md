@@ -19,9 +19,20 @@ to camel case if necessary.
 (alias: `add_element`, `add_view`)
 
 ```ruby
-  add UIInputView.alloc.initWithFrame(CGRectMake(10, 10, 300, 40)),
+  add UIInputView.alloc.initWithFrame(CGRectMake(10, 10, 300, 40)), {
     background_color: UIColor.grayColor,
     accessibility_label: "My input view"
+  }
+
+  # or use a symbol which calls a method
+  def my_input_style
+    {
+      background_color: UIColor.grayColor,
+      accessibility_label: "My input view"
+    }
+  end 
+
+  add UIInputView.alloc.initWithFrame(CGRectMake(10, 10, 300, 40)), :my_input_style
 ```
 
 #### remove(view)
