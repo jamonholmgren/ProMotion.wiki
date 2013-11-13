@@ -28,11 +28,12 @@ to camel case if necessary.
   def my_input_style
     {
       background_color: UIColor.grayColor,
-      accessibility_label: "My input view"
+      accessibility_label: "My input view",
+      frame: [[10, 10], [300, 40]]
     }
   end 
 
-  add UIInputView.alloc.initWithFrame(CGRectMake(10, 10, 300, 40)), :my_input_style
+  add UIInputView.new, :my_input_style
 ```
 
 #### remove(view)
