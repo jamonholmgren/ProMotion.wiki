@@ -129,7 +129,7 @@ module HomeStyles
 end
 ```
 
-Go back to your screen and include the new module. Then go replace the  styling hashes with your new methods.
+Go back to your screen and include the new module. Then go replace the  styling hashes with your new methods as symbols.
 
 ```ruby
 class HomeScreen < PM::Screen
@@ -138,6 +138,9 @@ class HomeScreen < PM::Screen
   title "Home"
 
   def on_load
+    # with a symbol (usually preferred)
+    set_attributes self.view, :main_view_style
+    # with a method call
     set_attributes self.view, main_view_style
     add UILabel.new, label_style
   end
@@ -147,6 +150,7 @@ end
 Awesome...that's a **lot** cleaner. You can even combine several styles by merging their hashes like this:
 
 ```ruby
+# You have to use a real method call to merge, not a symbol
 add UILabel.new, style1.merge(style2)
 ```
 
@@ -261,7 +265,7 @@ class AddNoteScreen < PM::Screen
   title "Add Note"
   
   def on_load
-    set_attributes self.view, main_view_style
+    set_attributes self.view, :main_view_style
   end
 end
 ```
