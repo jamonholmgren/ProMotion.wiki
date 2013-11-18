@@ -2,6 +2,8 @@ By [Jamon Holmgren](http://twitter.com/jamonholmgren), ProMotion creator and own
 
 Source: [https://github.com/jamonholmgren/promotion-styling](https://github.com/jamonholmgren/promotion-styling)
 
+**NOTE: using a symbol in `add` and `set_attributes` is an `edge` feature. Use the `edge` branch if you want to follow this guide (until we merge it).**
+
 ## UIKit Styling
 
 Styling UIKit elements is a huge topic. It would be virtually impossible for me to teach you everything you need to know. Instead, I'll walk you through styling an app, utilizing best practices, and point you in the right direction from there.
