@@ -1,4 +1,4 @@
-**Welcome to the ProMotion wiki!** Please note that the current docs are targeting ProMotion version 1.0.x EDGE. Edge features are documented as `edge`. If you have a problem with *any* of the documentation, *please* open an issue so we can resolve it quickly.
+**Welcome to the ProMotion wiki!** Please note that the current docs are targeting ProMotion `edge`. Edge features are documented as `edge`. If you have a problem with *any* of the documentation, *please* open an issue so we can resolve it quickly.
 
 ### Getting Started
 
