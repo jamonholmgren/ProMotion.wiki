@@ -21,17 +21,16 @@ class HomeScreen < PM::Screen
   def will_present
   end
 
-  def on_presented
+  def will_appear
+    # We only want to create the views once
     @loaded_views ||= begin
-      add UIView.alloc.initWithFrame(self.frame), {
+      add UIView.new, {
         background_color: UIColor.grayColor,
-        text_color: UIColor.whiteColor
+        text_color: UIColor.whiteColor,
+        frame: self.bounds
       }
       true
     end
-  end
-
-  def will_appear
   end
 
   def on_appear
