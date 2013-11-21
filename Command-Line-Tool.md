@@ -1,8 +1,8 @@
 ### NOTE: This is an `edge` feature and its API may change.
 
-ProMotion comes bundled with an executable called `pm`. We'll be extending it to include generators and other helpful utilities.
+ProMotion comes bundled with an executable called `promotion`. We'll be extending it to include generators and other helpful utilities.
 
-#### pm new `appname`
+#### promotion new `appname`
 
 Creates a new ProMotion app in a new `appname` folder.
 
@@ -11,7 +11,7 @@ $ gem install ProMotion
 Successfully installed ProMotion
 1 gem installed
 
-$ pm new mytestapp
+$ promotion new mytestapp
 Creating new ProMotion iOS app mytestapp
 From github.com:jamonholmgren/promotion-template
  * branch            master     -> FETCH_HEAD
