@@ -1,4 +1,4 @@
-There have been several ProMotion-related RubyMotion gems created, and we'd like to highlight them here. If you've extended ProMotion with your own gem, let us know!
+There have been some ProMotion-related RubyMotion gems created, and we'd like to highlight them here. If you've extended ProMotion with your own gem, let us know!
 
 ## ProMotion-formotion
 
