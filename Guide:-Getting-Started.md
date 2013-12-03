@@ -24,27 +24,19 @@ app/
 
 Requirements:
 
-* Functioning RubyMotion 2.3+
+* Licensed [RubyMotion](http://rubymotion.com) (2.16+ recommended)
 * Xcode with command line tools installed
-* Bundler
+* Bundler (`gem install bundler`)
 
 ```bash
-rm -rf ~/Library/RubyMotion/template/promotion-template/
-motion create --template=git@github.com:jamonholmgren/promotion-template.git myapp
+gem install ProMotion
+promotion new myapp
 cd myapp
 bundle
 rake
 ```
 
 You should have a functioning ProMotion app!
-
-**Note:** The template adds an RVM-compatible ruby and gemset directive to your Gemfile, with ruby 2.0.0 and the name of the app, respectively. If you don't want to use those, just remove those lines.
-
-**Note 2:** If you've already used the template and want the latest changes to it, we recommend running this first (RubyMotion [doesn't appear to pull updates from the repo](https://github.com/HipByte/RubyMotion/pull/128), despite what it claims when you run it):
-
-```terminal
-rm -rf ~/Library/RubyMotion/template/promotion-template/
-```
 
 ## Manual Setup
 
@@ -67,10 +59,10 @@ Create a Gemfile and add the following lines:
 
 ```ruby
 source 'https://rubygems.org'
- gem "ProMotion", "~> 1.0.3" 
+gem "ProMotion", "~> 1.1.0" 
 ```
 
-Run `bundle install` in Terminal to install ProMotion.
+Run `bundle` in Terminal to install ProMotion.
 
 Go into your app/app_delegate.rb file and replace *everything* with the following:
 
@@ -92,16 +84,13 @@ class HomeScreen < PM::Screen
 
   def will_appear
     set_attributes self.view, {
-      backgroundColor: UIColor.whiteColor
+      background_color: hex_color("#FFFFFF")
     }
   end
 end
 ```
 
-
-Run `rake`. You should now see the simulator open with your home screen and a navigation bar like the image below. Congrats!
-
-![ProMotion Home Screen](http://clearsightstudio.github.com/ProMotion/img/ProMotion/home-screen.png)
+Run `rake`. You should now see the simulator open with your home screen and a navigation bar. Congrats!
 
 ### Next steps
 
