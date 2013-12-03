@@ -1,5 +1,3 @@
-### NOTE: This is an `edge` feature and its API may change.
-
 ProMotion comes bundled with an executable called `promotion`. We'll be extending it to include generators and other helpful utilities.
 
 #### promotion new `appname`
