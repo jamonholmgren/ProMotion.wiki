@@ -29,9 +29,9 @@ to camel case if necessary.
     {
       background_color: UIColor.grayColor,
       accessibility_label: "My input view",
-      frame: [[10, 10], [300, 40]]
+      frame: [[10, 10], [300, 40]],
     }
-  end 
+  end
 
   add UIInputView.new, :my_input_style
 ```
