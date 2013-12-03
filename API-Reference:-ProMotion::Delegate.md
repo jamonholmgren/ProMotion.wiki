@@ -177,8 +177,6 @@ end
 
 #### on_open_url(args = {})
 
-***EDGE feature***
-
 Fires when the application is opened via a URL (utilizing [application:openURL:sourceApplication:annotation:](http://developer.apple.com/library/ios/#documentation/uikit/reference/UIApplicationDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UIApplicationDelegate/application:openURL:sourceApplication:annotation:)).
 
 ```ruby
@@ -205,15 +203,11 @@ end
 
 #### tint_color
 
-_EDGE feature_
-
 Class method that allows you to set the application's global tint color for iOS 7 apps.
 
 ```ruby
 class AppDelegate < ProMotion::Delegate
-  tint_color "#D3541F".to_color # Using Bubblewrap's color convenience method
-  # or
-  # tint_color UIColor.greenColor
+  tint_color UIColor.greenColor
 end
 ```
 
