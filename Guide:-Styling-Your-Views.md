@@ -2,9 +2,7 @@ By [Jamon Holmgren](http://twitter.com/jamonholmgren), ProMotion creator and own
 
 Source: [https://github.com/jamonholmgren/promotion-styling](https://github.com/jamonholmgren/promotion-styling)
 
-**NOTE: using a symbol in `add` and `set_attributes` is an `edge` feature. Use the `edge` branch if you want to follow this guide (until we merge it).**
-
-(example: `set_attributes @my_element, :my_style`)
+NOTE: Screenshots and source aren't updated for iOS 7 yet.
 
 ## UIKit Styling
 
@@ -57,7 +55,6 @@ class AppDelegate < PM::Delegate
   def set_appearance_defaults
     UINavigationBar.appearance.tintColor = hex_color("61B637")
   end
-
 end
 ```
 
@@ -94,7 +91,7 @@ Back in your screen, modify your `on_load` to look like this:
 
 The `add` method adds a subview to the current view and applies a hash of attributes to it. It uses `set_attributes` behind the scenes, so the same rules apply to it.
 
-"This looks like CSS!" Yeah, that's kind of what we're shooting for. It's not CSS, though, so keep that in mind. What's happening? ProMotion loops through the hash and tries to assign the value to a method with the same name as the key.
+"This looks like CSS!" Yeah, that's kind of what we're shooting for. It's not CSS, though. What's happening? ProMotion loops through the hash and tries to assign the value to a method with the same name as the key.
 
 For example, `shadow_color` results in this call:
 
@@ -106,7 +103,7 @@ label.shadowColor = UIColor.blackColor
 
 The `add` and `set_attributes` methods are convenient, but it feels a little like inline CSS styling. These styles should probably go into a stylesheet.
 
-While a full-blown stylesheet system like Teacup is what we recommend for more complex apps, you can happily recreate a stylesheet feel by using a module.
+While a full-blown stylesheet system like Teacup or Pixate is what we recommend for more complex apps, you can happily recreate a stylesheet feel by using a module.
 
 Create a file in `app/styles` called `home_styles.rb`.
 
@@ -133,7 +130,7 @@ module HomeStyles
 end
 ```
 
-Go back to your screen and include the new module. Then go replace the  styling hashes with your new methods as symbols.
+Go back to your screen and include the new module. Then go replace the styling hashes with your new methods as symbols.
 
 ```ruby
 class HomeScreen < PM::Screen
@@ -155,7 +152,24 @@ Awesome...that's a **lot** cleaner. You can even combine several styles by mergi
 
 ```ruby
 # You have to use a real method call to merge, not a symbol
-add UILabel.new, style1.merge(style2)
+add UILabel.new, global_label_style.merge(specific_label_style)
+```
+
+Or do it in the module like this:
+
+```ruby
+  def global_label_style
+    {
+      background_color: hex_color("DBDBDB")
+    }
+  end
+  
+  def specific_label_style
+    global_label_style.merge({
+      text: "Specific",
+      text_color: hex_color("8F8F8D")
+    })
+  end
 ```
 
 ### Subclassing views
@@ -188,7 +202,7 @@ class Tile < UIView
 end
 ```
 
-By overridding `self.new` we're able to allocate and initialize the tile instance with our own defaults. We call `super` in the `initWithFrame` and then apply our styles. Lastly, we return `self`.
+By overriding `self.new` we're able to allocate and initialize the tile instance with our own defaults. We call `super` in the `initWithFrame` and then apply our styles. Lastly, we return `self`.
 
 Note that we're nesting a `layer:` hash. This effectively calls `self.layer.shadowRadius = 4.0` and so on. You can nest as many hashes as you need to.
 
@@ -197,12 +211,12 @@ In this case, we need to provide a `CGColor` (rather than a `UIColor`) to the la
 Now go back to your screen and add these lines to your `on_load`:
 
 ```ruby
-add Tile.new, { frame: CGRectMake( 20,  40, 130, 130) }
-add Tile.new, { frame: CGRectMake(170,  40, 130, 130) }
-add Tile.new, { frame: CGRectMake( 20, 190, 130, 130) }
-add Tile.new, { frame: CGRectMake(170, 190, 130, 130) }
-add Tile.new, { frame: CGRectMake( 20, 340, 130, 130) }
-add Tile.new, { frame: CGRectMake(170, 340, 130, 130) }
+add Tile.new, { frame: [[  20,  40 ], [ 130, 130 ]] }
+add Tile.new, { frame: [[ 170,  40 ], [ 130, 130 ]] }
+add Tile.new, { frame: [[  20, 190 ], [ 130, 130 ]] }
+add Tile.new, { frame: [[ 170, 190 ], [ 130, 130 ]] }
+add Tile.new, { frame: [[  20, 340 ], [ 130, 130 ]] }
+add Tile.new, { frame: [[ 170, 340 ], [ 130, 130 ]] }
 ```
 
 Running your app gives you this:
@@ -221,18 +235,18 @@ Let's make that scrollable. We need a UIScrollView for that, so let's adjust our
     
     @scroll = add UIScrollView.alloc.initWithFrame(self.view.bounds)
     
-    add_to @scroll, UILabel.new, label_style
-    add_to @scroll, Tile.new, { frame: CGRectMake( 20,  40, 130, 130) }
-    add_to @scroll, Tile.new, { frame: CGRectMake(170,  40, 130, 130) }
-    add_to @scroll, Tile.new, { frame: CGRectMake( 20, 190, 130, 130) }
-    add_to @scroll, Tile.new, { frame: CGRectMake(170, 190, 130, 130) }
-    add_to @scroll, Tile.new, { frame: CGRectMake( 20, 340, 130, 130) }
-    add_to @scroll, Tile.new, { frame: CGRectMake(170, 340, 130, 130) }
+    add_to @scroll, UILabel.new, :label_style
+    add_to @scroll, Tile.new, { frame: [[  20,  40 ], [ 130, 130 ]] }
+    add_to @scroll, Tile.new, { frame: [[ 170,  40 ], [ 130, 130 ]] }
+    add_to @scroll, Tile.new, { frame: [[  20, 190 ], [ 130, 130 ]] }
+    add_to @scroll, Tile.new, { frame: [[ 170, 190 ], [ 130, 130 ]] }
+    add_to @scroll, Tile.new, { frame: [[  20, 340 ], [ 130, 130 ]] }
+    add_to @scroll, Tile.new, { frame: [[ 170, 340 ], [ 130, 130 ]] }
   end
   
   def will_appear
     @scroll.frame = self.view.bounds
-    @scroll.contentSize = CGSizeMake(@scroll.frame.size.width, content_height(@scroll) + 20)    
+    @scroll.contentSize = [ @scroll.frame.size.width, content_height(@scroll) + 20 ]
   end
 ```
 
@@ -286,7 +300,7 @@ Using a custom view for the left bar button item is a little more involved. Here
     button =  UIButton.buttonWithType(UIButtonTypeCustom)
     button.setImage(UIImage.imageNamed("logo"), forState:UIControlStateNormal)
     button.addTarget(self, action: :tapped_logo, forControlEvents:UIControlEventTouchUpInside)
-    button.setFrame CGRectMake(0, 0, 32, 32)
+    button.setFrame [[ 0, 0 ], [ 32, 32 ]]
     set_nav_bar_button :left, button: UIBarButtonItem.alloc.initWithCustomView(button)
 ```
 
