@@ -37,7 +37,7 @@ def table_data
 end
 ```
 
-You'll often be iterating through a group of objects. You can use `map` to easily build your table:
+You'll often be iterating through a group of objects. You can use `.map` to easily build your table:
 
 ```ruby
 def table_data
@@ -59,8 +59,7 @@ def visit_state(args={})
 end
 ```
 
-View the [Reference: All available table_data options](https://github.com/clearsightstudio/ProMotion/wiki/Reference:-All-available-table_data-options) for a complete reference.
-
+View the [Reference: All available table_data options](https://github.com/clearsightstudio/ProMotion/wiki/Reference:-All-available-table_data-options) for an example with all available options.
 
 #### Accessory Views
 
@@ -99,7 +98,11 @@ Using Switches:
 Using a custom `accessory` view:
 
 ```ruby
-button = UIButton.buttonWithType(UIButtonTypeRoundedRect).tap{|b| b.titleLabel.text = "ACC" }
+button = set_attributes UIButton.buttonWithType(UIButtonTypeRoundedRect), {
+  title_label: {
+    text: "ACC"
+  }
+}
 # …
 [{
   title: "", 
@@ -156,7 +159,7 @@ A good way to do this is to grab the first letter of the title of each section:
 ```ruby
 def table_data_index
   # Returns an array of the first letter of the title of each section.
-  table_data.collect{ |section| section[:title][0] }
+  table_data.collect{ |section| section[:title].to_s[0] }
 end
 ```
 
@@ -235,16 +238,13 @@ If you need to know if the current table screen is being searched, `searching?` 
 
 To get the text that a user has entered into the search bar, you can call `search_string` for what the data was actually searched against and `original_search_string` to get the actual text the user entered. These methods will return back a `String` or a falsey object (`nil` or `false`).
 
-**edge feature**
 You can also define methods in your `TableScreen` that are called when the search starts or ends:
 
 ```ruby
-# edge feature
 def will_begin_search
   puts "the user tapped the search bar!"
 end
 
-# edge feature
 def will_end_search
   puts "the user tapped the 'cancel' button!"
 end
