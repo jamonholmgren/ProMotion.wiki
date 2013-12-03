@@ -21,8 +21,7 @@ def on_load(app, options)
   open_split_screen MasterScreen, DetailScreen, {
     icon: "split-icon",
     title: "Split Screen Title",
-    # EDGE feature - sets the button to something other than the master screen's title
-    button_title: "Some other title" # EDGE
+    button_title: "Some other title"
   }
 end
 ```
