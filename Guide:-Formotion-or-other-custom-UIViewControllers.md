@@ -4,6 +4,8 @@ And we really need to override `viewDidLoad` and others.
 
 ### Formotion
 
+**Deprecation warning: FormotionScreen will be removed in 2.0. It's been extracted back to the original source, https://github.com/rheoli/ProMotion-formotion.**
+
 If you're including [Formotion](https://github.com/clayallsopp/formotion), just use the built-in
 `PM::FormotionScreen` and provide a `table_data` method or a `form:` object on instantiation.
 
@@ -63,7 +65,7 @@ You can also instantiate the form screen with the form hash like Formotion is us
     }
 ```
 
-To handle submittals, `PM::FormotionScreen` will call `on_submit(form)` in your screen (PM >= 1.1). For ProMotion versions before 1.1, do this:
+To handle submittals, `PM::FormotionScreen` will call `on_submit(form)` in your screen.
 
 ```ruby
 class MyFormScreen < PM::FormotionScreen
@@ -83,17 +85,19 @@ end
 
 ### Custom UIViewController
 
+Due to a RubyMotion limitation, we can't override built-in methods with a module. Here are the main methods you'll want to override. You should be able to just copy & paste most of the code below (customize the `self.new` method).
+
 ```ruby
 class EventsScreen < UIViewController
   include PM::ScreenModule
 
   # Required functions for ProMotion to work properly
   def self.new(args = {})
-    s = self.alloc.initWithNibName(nil, bundle:nil) # Use your custom initializer if you want.
-    s.on_create(args)
-    s
+    # Use your own custom initializer, then call `tap` and trigger on_create
+    self.alloc.initWithNibName(nil, bundle:nil).tap |s|
+      s.on_create(args)
+    end
   end
-
   
   def viewDidLoad
     super
