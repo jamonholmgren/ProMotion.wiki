@@ -7,7 +7,7 @@
 
 ### Usage
 
-PM::Screen is the primary object in ProMotion and a subclass of UIViewController. It adds a lot of syntactic sugar and abstraction to make your life easier.
+PM::Screen is the primary object in ProMotion and a subclass of UIViewController. It adds a lot of syntactic sugar and abstraction to make your life easier while still allowing the full power of a UIViewController.
 
 ```ruby
 class HomeScreen < PM::Screen
@@ -19,11 +19,12 @@ class HomeScreen < PM::Screen
   end
 
   def will_present
+    # Only fires if pushing this screen onto a UINavigationController
   end
 
   def will_appear
-    # We only want to create the views once
-    @loaded_views ||= begin
+    # We only want to create the views once. Here's an easy way:
+    @view_is_set_up ||= begin
       add UIView.new, {
         background_color: UIColor.grayColor,
         text_color: UIColor.whiteColor,
@@ -59,12 +60,6 @@ end
 
 ### Methods
 
-**NOTE:**
-
-* *Tab bar related methods have been moved to the [`PM::Tabs` documentation](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Tabs).*
-* *Split-screen related methods have been moved to the [`PM::SplitScreen` documentation](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::SplitScreen).*
-* *Styling related methods have been moved to the [`PM::Styling` documentation](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Styling).*
-
 #### modal?
 
 Returns if the screen was opened in a modal window.
@@ -77,7 +72,7 @@ m.modal? # => true
 
 #### nav_bar?
 
-Returns if the screen is currently contained in a navigation controller. (was `has_nav_bar?`)
+Returns if the screen is currently contained in a navigation controller.
 
 ```ruby
 open s = HomeScreen.new(nav_bar: true)
@@ -98,18 +93,9 @@ end
 
 Callback for before the screen is pushed onto the navigation controller.
 
-This is a good place to set up your screen as it's (usually) only called once.
-*It could be called more than once if you keep the instance after it's
-closed and then open using that instance. To be safe, keep track of whether
-it's been set up already or not.*
-
 ```ruby
 def will_present
-  @view_set_up ||= begin
-    add SomeView.new, background_color: UIColor.whiteColor
-    add SomeView.new, background_color: UIColor.redColor
-    true # sets @view_set_up to true, ensuring it's not run again
-  end
+  # About to present
 end
 ```
 
@@ -117,9 +103,25 @@ end
 
 Callback for when the screen is pushed onto the navigation controller. 
 
+```ruby
+def on_presented
+  # Presented
+end
+```
+
 #### will_appear
 
-Callback for before the screen appears.
+Callback for before the screen appears. This is a good place to set up your views, but make sure to only run it once.
+
+```ruby
+def will_appear
+  @view_is_set_up ||= begin
+    add SomeView.new, background_color: UIColor.whiteColor
+    add SomeView.new, background_color: UIColor.redColor
+    true # sets @view_is_set_up to true, ensuring it's not run again
+  end
+end
+```
 
 #### will_disappear
 
@@ -139,16 +141,17 @@ Callback for before the screen rotates.
 
 #### set_nav_bar_button(side, args = {})
 
-Set a nav bar button. `args` can be `image:`, `title:`, `system_item:`, `button:`, `custom_view:`. (note: `system_icon` has been deprecated in favor of `system_item`)
+Set a nav bar button. `args` can be `image:`, `title:`, `system_item:`, `button:`, `custom_view:`.
 
 You can also set arbitrary attributes in the hash and they'll be applied to the button.
 
 ```ruby
-set_nav_bar_button :left, 
+set_nav_bar_button :left, {
   title: "Button Title",
   image: UIImage.imageNamed("left-nav"),
   system_item: :reply,
   button: UIBarButtonItem.initWithTitle("My button", style: UIBarButtonItemStyleBordered, target: self, action: :tapped_button) # for custom button
+}
 ```
 
 `system_item` can be a `UIBarButtonSystemItem` or one of the following symbols:
@@ -163,14 +166,15 @@ set_nav_bar_button :left,
 Another example with arbitrary attributes:
 
 ```ruby
-set_nav_bar_button :right,
-    system_item: :add,
-    action: :add_item,
-    accessibility_label: "add item",
-    background_color: UIImage.imageNamed("some-image")
+set_nav_bar_button :right, {
+  system_item: :add,
+  action: :add_item,
+  accessibility_label: "add item",
+  background_color: UIImage.imageNamed("some-image")
+}
 ```
 
-And finally, you can also set the `:back` nav bar image on a Screen and it will render a back arrow icon in the upper left part of the navigation. However, note that doing so will change the back button for all descendants of the screen you set the button on. This behavior is a little unintuitive. For example:
+And finally, you can also set the `:back` nav bar image on a screen and it will render a back arrow icon in the upper left part of the navigation. However, note that doing so will change the back button for all descendants of the screen you set the button on. This behavior is a little unintuitive. For example:
 
 ```ruby
 class MyScreen < PM::Screen
@@ -192,20 +196,19 @@ Uses and array to set the `UINavigationController`'s toolbar items and show's th
 
 ```ruby
 # Will arrange one button on the left and another on the right
-set_toolbar_items([{
+set_toolbar_items [{
     title: "Button Title",
     action: :some_action
-  },{
+  }, {
     system_item: :flexible_space
-  },{
+  }, {
     title: "Another ButtonTitle",
     action: :some_other_action,
     target: some_other_object
-  }])
+  }]
 ```
 
-You can also pass your own initialized `UIBarButtonItem` as part of the array (not within a hash object).
-
+You can also pass your own initialized `UIBarButtonItem` as part of the array (instead of a hash object).
 
 #### title
 
@@ -234,11 +237,11 @@ end
 
 #### app_delegate
 
-Returns the AppDelegate. Same as `UIApplication.sharedApplication.delegate`.
+Returns the AppDelegate. Alias of `UIApplication.sharedApplication.delegate`.
 
 #### close(args = {})
 
-Closes the current screen, passes `args` back to the previous screen's `on_return` method.
+Closes the current screen, passes `args` back to the previous screen's `on_return` method (if it exists).
 
 ```ruby
 class ChildScreen < PM::Screen
@@ -263,7 +266,7 @@ If you want to close back to the root screen or any other screen in the navigati
 class ChildScreen < PM::Screen
   def close_to_root
     close to_screen: self.navigation_controller.viewControllers.first
-    # or in version 1.0, this is equivalent...
+    # For the rootViewController, you can just use `:root`
     close to_screen: :root
   end
 end
@@ -292,28 +295,24 @@ open HomeScreen.new(nav_bar: true)
 # In tab bar
 open HomeScreen.new(nav_bar: true), hide_tab_bar: true
 
-# From any other screen
-open ModalScreen.new, modal: true, animated: true
-
-# Note: animation only works in modals in version 1.0.x and earlier
+# `modal: true` is the same as `open_modal`.
+open ModalScreen.new(nav_bar: true), modal: true, animated: true
 
 # Opening a modal screen with transition or presentation styles
 open_modal ModalScreen.new(nav_bar: true,
     transition_style: UIModalTransitionStyleFlipHorizontal,
     presentation_style: UIModalPresentationFormSheet)
-# or
-open ModalScreen.new(nav_bar: true, 
-    transition_style: UIModalTransitionStyleFlipHorizontal,
-    presentation_style: UIModalPresentationFormSheet), modal:true
 
 # From any screen (same as `open_root_screen`)
 open HomeScreen.new(nav_bar: true), close_all: true 
 
-# Opening a screen in a different tab or split view
+# Opening a screen in a different tab or split view screen
 open DetailScreen.new, in_tab: "Tab name" # if you're in a tab bar
-open MasterScreen, in_master: true # if you're in a split view (ignored if not)
-open DetailScreen, in_detail: true # if you're in a split view (ignored if not)
+open MasterScreen, in_master: true # if you're in a split view (opened in same screen if not)
+open DetailScreen, in_detail: true # if you're in a split view (opened in same screen if not)
 ```
+
+##### Setting screen accessors
 
 Any writable attribute (accessor, setter methods etc.) in `screen` can also be set in the `new` hash argument.
 
@@ -324,7 +323,7 @@ end
 
 class HomeScreen < PM::Screen
   def profile_button_tapped
-    open ProfileScreen.new(nav_bar: true, user: @current_user)
+    open ProfileScreen.new(user: @current_user)
   end
 end
 ```
@@ -335,7 +334,7 @@ Opens a modal screen. Same as `open HomeScreen, modal: true`
 
 #### should_autorotate
 
-(iOS 6) return true/false if screen should rotate.
+(iOS 6+) return true/false if screen should rotate.
 Defaults to true.
 
 #### should_rotate(orientation)
@@ -362,6 +361,16 @@ Fires after the device is rotated.
 #### supported_device_families
 
 Returns either `:iphone` or `:ipad`.
+
+#### first_screen?
+
+Boolean representing if this is the first screen in a navigation controller stack.
+
+```ruby
+def on_appear
+  self.first_screen? # => true | false
+end
+```
 
 ---
 
@@ -390,27 +399,6 @@ screen for modals.
 ```ruby
 def on_appear
   self.parent_screen # => PM::Screen instance
-end
-```
-
-#### first_screen
-
-Boolean representing if this is the first screen in a navigation controller stack.
-
-```ruby
-def on_appear
-  self.first_screen # => true | false
-end
-```
-
-#### modal
-
-Boolean representing if the current screen was presented as a modal. Recommend that you
-use `modal?` method instead.
-
-```ruby
-def on_appear
-  self.modal # => true | false
 end
 ```
 
