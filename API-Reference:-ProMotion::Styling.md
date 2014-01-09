@@ -58,6 +58,14 @@ Creates a UIColor from red, green, and blue levels.
 
 Creates a UIColor with alpha setting from red, green, blue, and alpha levels.
 
+#### content_height(view)
+
+Returns the height necessary to contain all of the subviews for `view`.
+
+#### content_width(view) - `edge`
+
+Returns the width necessary to contain all of the subviews for `view`.
+
 ### Class Methods
 
 *None for this module*
