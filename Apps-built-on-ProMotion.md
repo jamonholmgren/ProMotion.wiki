@@ -1,5 +1,7 @@
 ### RubyMotion Yelp
 
+[View Source on GitHub](https://github.com/faizaanshamsi/rubymotion_yelp)
+
 [![rm yelp](http://media.clearsightstudio.com/jamon/iOS_Simulator__iPhone_Retina_4inch__iOS_7.0.3_11B508_20140114_091423.jpg)](https://github.com/faizaanshamsi/rubymotion_yelp)
 
 > Simple Yelp search using Rubymotion. My First Rubymotion app!
