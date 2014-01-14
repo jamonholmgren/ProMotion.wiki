@@ -25,10 +25,10 @@ class AppDelegate < PM::Delegate
   end
 
   def on_push_registration(token, error)
-    PM.logger.info token
+    PM.logger.info token.description
   end
 
-  def on_push_notification(notification)
+  def on_push_notification(notification, launched)
     PM.logger.info notification.to_json
   end
 end
