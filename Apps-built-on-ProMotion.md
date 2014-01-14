@@ -1,3 +1,13 @@
+### RubyMotion Yelp
+
+[![rm yelp](http://media.clearsightstudio.com/jamon/iOS_Simulator__iPhone_Retina_4inch__iOS_7.0.3_11B508_20140114_091423.jpg)](https://github.com/faizaanshamsi/rubymotion_yelp)
+
+> Simple Yelp search using Rubymotion. My First Rubymotion app!
+> 
+> Uses Yelp API v1.0 so search by location. Allows you to filter results in a table view. Clicking on a results will redirect you to the mobile yelp page.
+
+By [@faizaanshamsi](https://twitter.com/faizaanshamsi).
+
 ### Brewers Association Styles
 
 [![Brewers Association Styles](http://a3.mzstatic.com/us/r30/Purple6/v4/65/83/4e/65834e58-9872-a839-98db-bdbeda61de45/mzl.yaxkfpsv.175x175-75.jpg)](http://www.mohawkapps.com/app/brewers-association-styles/)
