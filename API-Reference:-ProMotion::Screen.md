@@ -213,6 +213,7 @@ You can also pass your own initialized `UIBarButtonItem` as part of the array (i
 #### title
 
 Returns title of current screen.
+can be `UIView:`, `UIImage`, or `String`.
 
 ```ruby
 class MyScreen < PM::Screen
