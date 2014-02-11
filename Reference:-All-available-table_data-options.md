@@ -54,7 +54,8 @@ def table_data
         url: "http://placekitten.com/200/300",
         placeholder: "some-local-image", # NOTE: this is required!
         size: 50,
-        radius: 15
+        radius: 15,
+        content_mode: :scale_aspect_fill # NOTE: edge feature
       },
  
       # Additional subviews
