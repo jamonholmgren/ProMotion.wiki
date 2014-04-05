@@ -53,7 +53,7 @@ class AppDelegate < PM::Delegate
   end
   
   def set_appearance_defaults
-    UINavigationBar.appearance.tintColor = hex_color("61B637")
+    UINavigationBar.appearance.barTintColor = hex_color("61B637")
   end
 end
 ```
