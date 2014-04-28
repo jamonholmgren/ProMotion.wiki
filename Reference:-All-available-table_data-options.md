@@ -5,8 +5,8 @@ you really should be subclassing them and specifying that new class in <code>:ce
 def table_data
   [{
     title: "Group Title",
-    title_view: MyCustomSection, # NOTE: edge feature
-    title_view_height: 50,       # NOTE: edge feature
+    title_view: MyCustomSection,
+    title_view_height: 50,
     cells: [{
       # Title
       title: "Full featured cell",
@@ -55,7 +55,7 @@ def table_data
         placeholder: "some-local-image", # NOTE: this is required!
         size: 50,
         radius: 15,
-        content_mode: :scale_aspect_fill # NOTE: edge feature
+        content_mode: :scale_aspect_fill
       },
  
       # Additional subviews
