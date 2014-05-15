@@ -26,6 +26,7 @@ class MyWebScreen < PM::WebScreen
   	# You can return:
   	#  1. A reference to a file placed in your resources directory
   	#  2. An instance of NSURL
+        #  3. An arbitrary HTML string
     "AboutView.html"
   end
 
