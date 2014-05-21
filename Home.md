@@ -22,6 +22,8 @@ The current roadmap is to continue evolving the code's quality, performance, and
 
 I don't want ProMotion to become bloated with little-used features. The features we've implemented so far have been commonly used ones that aren't easily available in other compatible and popular RubyMotion libraries. We will carefully consider pull requests, but the measure of whether something is accepted or not depends not only on its code quality but also its relevance and future maintainability.
 
+ProMotion 2.0 is under active development. You can visit the `pm2` branch to view progress.
+
 *Visit the links in the sidebar to learn more about ProMotion's API.*
 
 ## Primary Contributors
