@@ -98,22 +98,27 @@ Using Switches:
 Using a custom `accessory` view:
 
 ```ruby
-button = set_attributes UIButton.buttonWithType(UIButtonTypeRoundedRect), {
-  title_label: {
-    text: "ACC"
-  }
-}
-# …
-[{
-  title: "", 
-  cells: [
-    { 
-      title: "My Cell with custom button", 
-      accessory: { view: button }
+    button1 = set_attributes UIButton.buttonWithType(UIButtonTypeRoundedRect), {
+      "setTitle:forState:" => [ "A", UIControlStateNormal ]
     }
-  ]
-}]
+    button2 = set_attributes UIButton.buttonWithType(UIButtonTypeRoundedRect), {
+      "setTitle:forState:" => [ "B", UIControlStateNormal ]
+    }
+    button1.frame = [[ 0, 0 ], [ 20, 20 ]]
+    button2.frame = [[ 0, 0 ], [ 20, 20 ]]
+    [{
+      title: "",
+      cells: [{
+        title: "My Cell with custom button",
+        accessory: { view: button1 }
+      }, {
+        title: "My Second Cell with another custom button",
+        accessory: { view: button2 }
+      }]
+    }]
 ```
+
+*However*, adding custom accessory views like this is not recommended unless your use case is very simple. Instead, subclass `PM::TableViewCell` and provide setters that create the subviews or accessoryView that you want. **TODO: tutorial on how to do this**
 
 #### update_table_data
 
