@@ -1,8 +1,8 @@
 By [Jamon Holmgren](http://twitter.com/jamonholmgren), ProMotion creator and owner of [ClearSight Studio](http://www.clearsightstudio.com/)
 
-Source: [https://github.com/jamonholmgren/promotion-styling](https://github.com/jamonholmgren/promotion-styling)
+**NOTE:** This guide has been deprecated. We recommend using a styling/layout library like [MotionKit](https://github.com/rubymotion/motion-kit) or [RMQ](https://github.com/infinitered/rmq) or [Pixate Freestyle](http://www.pixate.com/).
 
-NOTE: Screenshots and source aren't updated for iOS 7 yet.
+Source: [https://github.com/jamonholmgren/promotion-styling](https://github.com/jamonholmgren/promotion-styling)
 
 ## UIKit Styling
 
