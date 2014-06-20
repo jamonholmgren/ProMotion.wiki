@@ -57,7 +57,7 @@ external_links: false
 **Behavior:** true causes all links clicked in the `WebScreen` to open in Safari (or Chrome).
 
 ```ruby
-detector_types: [:phone, :link, :address, :event, :all]
+detector_types: [:none, :phone, :link, :address, :event, :all]
 ```
 **Default:** :none  
 **Behavior:** An array of any of the above values to specify what sort of detectors you'd like the webview to auto-link for you. [You can read more about `UIDataDetector`s here](http://developer.apple.com/library/ios/#documentation/uikit/reference/UIKitDataTypesReference/Reference/reference.html).
