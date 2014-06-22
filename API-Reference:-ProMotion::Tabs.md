@@ -8,22 +8,23 @@
 
 #### set_tab_bar_item(args)
 
-Creates the tab that is shown in a tab bar item.
-Arguments: <code>{ icon: "imagename", system_icon: UITabBarSystemItemContacts, title: "tabtitle" }</code>
+**NOTE: `icon` and `system_icon` have been deprecated and replaced by `item` and `system_item`.**
 
-`icon` can be a string, in which case it should exist in your resources folder. But `icon` can also be a UIImage, if you prefer to create one yourself. Additionally, Apple adds a gradient to every `UITabBarItem`'s icon. In order to prevent this, or to control the state of the selected & unselected icon, you can pass a hash into `icon` like so (where variable `myUIImage` is an instance of `UIImage`):
+Creates the tab that is shown in a tab bar item.
+Arguments: `{ item: "imagename", system_item: UITabBarSystemItemContacts, title: "tabtitle" }`
+
+`item` can be a string, in which case it should exist in your resources folder. But `item` can also be a UIImage, if you prefer to create one yourself. Additionally, Apple adds a gradient to every `UITabBarItem`. In order to prevent this, or to control the state of the selected & unselected item, you can pass a hash into `item` like so (where variable `myUIImage` is an instance of `UIImage`):
 
 ```ruby
-set_tab_bar_item {icon: {selected: myUIImage, unselected: myUIImage}, title: "tabtitle"}
+set_tab_bar_item { item: { selected: my_image, unselected: my_image }, title: "tabtitle" }
 ```
 
-It's recommended to use this method in your `on_init` method OR set it using the
-class method `tab_bar_item` (below).
+It's recommended to use this method in your `on_init` method OR set it using the class method `tab_bar_item` (below). `on_load` won't be called until you actually load the tab, which is too late.
 
 ```ruby
 def will_appear
-  set_tab_bar_item icon: "custom_icon_5", title: "Custom"
-  set_tab_bar_item system_icon: :more 
+  set_tab_bar_item item: "custom_item_5", title: "Custom"
+  set_tab_bar_item system_item: :more 
   # :more, :favorites, :featured, :top_rated, :recents, :contacts,
   # :history, :bookmarks, :search, :downloads, :most_recent, :most_viewed
 end
@@ -61,7 +62,7 @@ Class method that sets the screen's default tab bar item.
 ```ruby
 class TabScreen < PM::Screen
   title "Tab"
-  tab_bar_item title: "Tab Item", icon: "list"
+  tab_bar_item title: "Tab Item", item: "list"
 end
 ```
 
