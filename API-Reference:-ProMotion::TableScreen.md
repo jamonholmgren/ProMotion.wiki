@@ -317,7 +317,7 @@ class MyTableScreen < PM::TableScreen
 end
 ```
 
-![Searchable Image](https://f.cloud.github.com/assets/1479215/707490/ba750216-de1d-11e2-9594-0880b12f8ffe.png)
+![Searchable Image](http://clrsight.co/jh/Screen_Shot_2014-06-21_at_9.01.09_PM.png)
 
 You can prevent any table cell from being included in search results by setting the cell attribute `searchable` to `false` like this:
 
@@ -330,7 +330,7 @@ You can prevent any table cell from being included in search results by setting 
 }]
 ```
 
-You can supply additional textual data that you want to be searchable but not display anywhere on the cell by setting the cell attribute `search_text` to a `String`. Cells with `search_text` will display in search results if the search term matches either the `title` *or* the `search_text` attributes.
+You can supply additional textual data that you want to be searchable but not display anywhere on the cell by setting the cell attribute `search_text` to a string. Cells with `search_text` will display in search results if the search term matches either the `title` *or* the `search_text` attributes.
 
 ```ruby
 [{
@@ -341,11 +341,11 @@ You can supply additional textual data that you want to be searchable but not di
 }]
 ```
 
-If you need to know if the current table screen is being searched, `searching?` will return `true` if the user has entered into the search bar (even if there is no search results yet)
+If you need to know if the current table screen is being searched, `searching?` will return `true` if the user has entered into the search bar (even if there is no search results yet).
 
 To get the text that a user has entered into the search bar, you can call `search_string` for what the data was actually searched against and `original_search_string` to get the actual text the user entered. These methods will return back a `String` or a falsey object (`nil` or `false`).
 
-You can also define methods in your `TableScreen` that are called when the search starts or ends:
+You can also implement methods in your `TableScreen` that are called when the search starts or ends:
 
 ```ruby
 def will_begin_search
@@ -363,7 +363,7 @@ Class method to make the current table have pull-to-refresh. All parameters are 
 If you do not specify a callback, it will assume you've implemented an <code>on_refresh</code>
 method in your tableview. 
 
-<img src="https://f.cloud.github.com/assets/139261/472574/af268e52-b735-11e2-8b9b-a9245b421715.gif" />
+![](https://camo.githubusercontent.com/fa0ac0a77e6170cca72f03f9ad2273c5b165e83d/68747470733a2f2f662e636c6f75642e6769746875622e636f6d2f6173736574732f313437393231352f313533343331372f35613134656632382d346339332d313165332d386539652d6638633038643834363466382e706e67)
 
 ```ruby
 class MyTableScreen < PM::TableScreen
@@ -389,8 +389,6 @@ end
 
 This simply takes the first letter of each of your section titles and uses those for the "jumplist" on the right side of your table screen.
 
-![screen shot 2013-06-25 at 10 14 58 pm](https://f.cloud.github.com/assets/1479215/707518/5ea9291a-de1f-11e2-8186-4c4a02dc04a0.png)
-
 ```ruby
 class MyTable < PM::TableScreen
   indexable
@@ -399,8 +397,30 @@ class MyTable < PM::TableScreen
 end
 ```
 
+#### longpressable
+
+This will allow you to specify an additional "long_press_action" on your table cells.
+
+```ruby
+class MyTable < PM::TableScreen
+  longpressable
+
+  def table_data
+    [{
+      cells: [{
+        title: "Long press cell",
+        action: :normal_action,
+        long_press_action: :long_press_action,
+        arguments: { foo: "Will be sent along with either action as arguments" }
+      }]
+    }]
+  end
+end
+```
+
 ---
 
 ### Accessors
 
-TODO
+You get all the normal accessors of `PM::Screen`, but no documented TableScreen accessors are available.
+
