@@ -15,7 +15,6 @@ class AppDelegate < PM::Delegate
   status_bar false, animation: :none
 
   def on_load(app, options)
-    return true if RUBYMOTION_ENV == "test" # Recommended
     open HomeScreen.new(nav_bar: true)
   end
 end
