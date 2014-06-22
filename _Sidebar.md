@@ -1,15 +1,16 @@
 ## About ProMotion
 
 * [Welcome](https://github.com/clearsightstudio/ProMotion/wiki)
-* [Changelog/History](https://github.com/clearsightstudio/ProMotion/releases)
+* [Changelog/History](/ProMotion/releases)
+* [Add-on Gems](./Add-On-Gems)
 
 ## Usage Guides
 
 ---
 
 * [Guide: Getting Started](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Getting-Started)
-* [Tutorials, Screencasts, Articles, Presentations](./Tutorials,-Screencasts,-Articles,-Presentations)
 * [Guide: Making Your Own Screens](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Making-Your-Own-Screens)
+* [Tutorials, Screencasts, Articles, Presentations](./Tutorials,-Screencasts,-Articles,-Presentations)
 
 ## API Reference
 
