@@ -43,10 +43,6 @@
 
 * [ProMotion::Logger](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Logger)
 
-## Extensions
-
-* [Extensions](https://github.com/clearsightstudio/ProMotion/wiki/Extensions)
-
 ## Apps
 
 ---
