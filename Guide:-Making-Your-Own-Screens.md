@@ -6,9 +6,11 @@ Due to a RubyMotion limitation, we can't override built-in methods with a module
 
 ```ruby
   class EventsScreen < JHAwesomeViewController
+    include ProMotion::ScreenModule
+
     def self.new(args = {})
       s = self.alloc.initWithAwesomeName(args[:name])
-      s.on_create(args) if s.respond_to?(:on_create)
+      s.screen_init(args)
       s
     end
 
@@ -60,85 +62,4 @@ Due to a RubyMotion limitation, we can't override built-in methods with a module
       self.on_rotate
     end
   end
-```
-
-### Formotion
-
-**Deprecation warning: FormotionScreen will be removed in 2.0. It's been extracted back to the original source, https://github.com/rheoli/ProMotion-formotion.**
-
-If you're including [Formotion](https://github.com/clayallsopp/formotion), just use the built-in
-`PM::FormotionScreen` and provide a `table_data` method or a `form:` object on instantiation.
-
-```ruby
-class MyFormScreen < PM::FormotionScreen
-  title "My Form"
-  
-  def table_data
-    {
-      sections: [{
-        title: "Register",
-        rows: [{
-          title: "Email",
-          key: :email,
-          placeholder: "me@mail.com",
-          type: :email,
-          auto_correction: :no,
-          auto_capitalization: :none
-        }, {
-          title: "Password",
-          key: :password,
-          placeholder: "required",
-          type: :string,
-          secure: true
-        }]
-      }]
-    }
-  end
-end
-
-# elsewhere...
-
-  open MyFormScreen.new(nav_bar: true)
-```
-
-You can also instantiate the form screen with the form hash like Formotion is usually used:
-
-```ruby
-  open MyFormScreen.new nav_bar: true, form: {
-      sections: [{
-        title: "Register",
-        rows: [{
-          title: "Email",
-          key: :email,
-          placeholder: "me@mail.com",
-          type: :email,
-          auto_correction: :no,
-          auto_capitalization: :none
-        }, {
-          title: "Password",
-          key: :password,
-          placeholder: "required",
-          type: :string,
-          secure: true
-        }]
-      }]
-    }
-```
-
-To handle submittals, `PM::FormotionScreen` will call `on_submit(form)` in your screen.
-
-```ruby
-class MyFormScreen < PM::FormotionScreen
-  title "My Form Screen"
-
-  def table_data
-    # ... formotion hash
-  end
-
-  def on_load
-    self.form.on_submit do |form|
-      # form.render
-    end
-  end
-end
 ```
