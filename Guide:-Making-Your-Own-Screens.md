@@ -8,15 +8,18 @@ Due to a RubyMotion limitation, we can't override built-in methods with a module
   class EventsScreen < JHAwesomeViewController
     include ProMotion::ScreenModule
 
+    # Customize this method for your preferred initializer
+
     def self.new(args = {})
       s = self.alloc.initWithAwesomeName(args[:name])
-      s.screen_init(args)
+      s.screen_init(args) # Important for ProMotion stuff!
       s
     end
 
+    # Highly recommended that you include these methods below
+  
     def loadView
-      super
-      self.send(:on_load) if self.respond_to?(:on_load)
+      self.respond_to?(:load_view) ? self.load_view : super
     end
 
     def viewDidLoad
