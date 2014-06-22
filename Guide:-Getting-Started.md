@@ -1,38 +1,20 @@
-ProMotion is designed to be as intuitive and Ruby-like as possible. For example, here is a
-typical app folder structure:
-
-```shell
-app/
-  models/
-    event.rb
-  screens/
-    events/
-      events_screen.rb
-      show_event_screen.rb
-      edit_event_screen.rb
-    home_screen.rb
-    settings_screen.rb
-  styles/
-    some_stylesheet.rb
-  views/
-    buttons/
-      save_event_button.rb
-  app_delegate.rb
-```
+ProMotion is designed to be as intuitive and Ruby-like as possible.
 
 ## Quick Setup (recommended)
 
 Requirements:
 
-* Licensed [RubyMotion](http://rubymotion.com) (2.16+ recommended)
+* Licensed [RubyMotion](http://rubymotion.com) (2.29+ recommended)
 * Xcode with command line tools installed
 * Bundler (`gem install bundler`)
+* CRuby 2.0.0+ (for executable)
 
 ```bash
 gem install ProMotion
 promotion new myapp
 cd myapp
 bundle
+rake spec
 rake
 ```
 
@@ -44,25 +26,29 @@ Create a new RubyMotion project.
 
 `motion create myapp`
 
-Open it in your favorite editor, then go into your Rakefile and modify the top to look like the following:
-
-```ruby
-# -*- coding: utf-8 -*-
-$:.unshift("/Library/RubyMotion/lib")
-require 'motion/project/template/ios'
-require 'bundler'
-Bundler.require
-```
-
+Open the new folder in your favorite editor. Mine is Sublime, so I use `cd myapp; subl .` to open it.
 
 Create a Gemfile and add the following lines:
 
 ```ruby
-source 'https://rubygems.org'
-gem "ProMotion", "~> 1.1.0" 
+source "https://rubygems.org"
+
+gem "rake"
+gem "ProMotion", "~> 2.0.0"
 ```
 
 Run `bundle` in Terminal to install ProMotion.
+
+```
+Fetching gem metadata from https://rubygems.org/....
+Resolving dependencies...
+Using bundler 1.6.2
+Using rake 10.3.2
+Using methadone 1.4.0
+Using ProMotion 2.0.0
+Your bundle is complete!
+Use `bundle show [gemname]` to see where a bundled gem is installed.
+```
 
 Go into your app/app_delegate.rb file and replace *everything* with the following:
 
@@ -82,7 +68,7 @@ Now drop in this code in that file:
 class HomeScreen < PM::Screen
   title "Home"
 
-  def will_appear
+  def on_load
     set_attributes self.view, {
       background_color: hex_color("#FFFFFF")
     }
@@ -94,4 +80,11 @@ Run `rake`. You should now see the simulator open with your home screen and a na
 
 ### Next steps
 
-Next, [learn how to style your screens](https://github.com/clearsightstudio/ProMotion/wiki/Guide%3A-Styling-Your-Views).
+* Read through the rest of the API documentation on the right sidebar.
+
+Here are a few tutorials to follow.
+
+* [Getting Started with MotionKit and ProMotion](http://jamonholmgren.com/getting-started-with-motionkit-and-promotion)
+* [Building an ESPN App Using RubyMotion, ProMotion, and TDD](http://jamonholmgren.com/building-an-espn-app-using-rubymotion-promotion-and-tdd)
+
+
