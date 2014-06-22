@@ -33,9 +33,13 @@ I don't want ProMotion to become bloated with little-used features. The features
 |Contributor|Twitter|
 |---|---|
 |Jamon Holmgren|[@jamonholmgren](https://twitter.com/jamonholmgren)|
-|Silas J. Matson|[@silasjmatson](https://twitter.com/silasjmatson)|
 |Mark Rickert|[@markrickert](https://twitter.com/markrickert)|
-|Matt Brewer|[@macfanatic](https://twitter.com/macfanatic)|
+|Silas J. Matson|[@silasjmatson](https://twitter.com/silasjmatson)|
+|Ryan Linton|[@ryanlntn](https://twitter.com/ryanlntn)|
+
+## Alumni
+
+Matt Brewer [@macfanatic](https://twitter.com/macfanatic)
 
 Many others contribute every day!
 
