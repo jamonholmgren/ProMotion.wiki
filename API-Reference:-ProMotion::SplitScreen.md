@@ -20,15 +20,26 @@ end
 #### open_split_screen(master, detail, args = {})
 
 *iPad apps only*
-Opens a UISplitScreenViewController with the specified screens as the root view controller of the current app
+Opens a UISplitScreenViewController with the specified screens. Usually opened in the AppDelegate as the root view controller.
 
 ```ruby
 def on_load(app, options)
   open_split_screen MasterScreen, DetailScreen, {
-    icon: "split-icon",
+    item: "split-icon", # tab bar item
     title: "Split Screen Title",
     button_title: "Some other title"
   }
+end
+```
+
+#### create_split_screen(master, detail, args={})
+
+Creates a `PM::SplitViewController` (a `UIViewController` subclass) and returns it. Good for tabbed interfaces.
+
+```ruby
+def on_load(app, options)
+  @split = create_split_screen(MenuScreen.new(nav_bar: true), DetailScreen)
+  open_tab_screen @split, AboutScreen, ContactScreen
 end
 ```
 
@@ -43,6 +54,7 @@ end
 References the containing split screen, if any.
 
 ```ruby
+# in AppDelegate#on_load...
 open_split_screen LeftScreen, RightScreen
 
 # ...
