@@ -14,7 +14,7 @@
 Easily create a web-based view from an external URL, internal HTML file, or HTML string.
 
 ```ruby
-open MyWebScreen.new nav_bar: true, external_links: false
+open MyWebScreen.new(nav_bar: true, external_links: false)
 ```
 
 ```ruby
@@ -53,12 +53,14 @@ end
 ```ruby
 external_links: false
 ```
-**Default:** false  
+
+**Default:** false
 **Behavior:** true causes all links clicked in the `WebScreen` to open in Safari (or Chrome).
 
 ```ruby
 detector_types: [:none, :phone, :link, :address, :event, :all]
 ```
+
 **Default:** :none  
 **Behavior:** An array of any of the above values to specify what sort of detectors you'd like the webview to auto-link for you. [You can read more about `UIDataDetector`s here](http://developer.apple.com/library/ios/#documentation/uikit/reference/UIKitDataTypesReference/Reference/reference.html).
 
@@ -71,21 +73,22 @@ app.pods do
   pod 'OpenInChrome'
 end
 ```
+
 This will change the default behavior of your app to check and see if Chroms is installed and if so, open the link in Chrome. Otherwise, the links will open in Safari.
 
 ### Methods
 
 #### set_content(content)
 
-Forces the `WebScreen` to load new content (where `content` is a string reference to a local file in the `resources` directory or an `NSURL`)
+Causes the `WebScreen` to load new content (where `content` is a string reference to a local file in the `resources` directory or an `NSURL` or an arbitrary bit of HTML).
 
 #### html
 
-Returns a string of the current HTML continated in the `WebScreen`
+Returns the current HTML contained in the `WebScreen` as a string.
 
 #### can_go_back
 
-Returns a `boolean` if the user can navigate backwards.
+Returns a `boolean` if the user can navigate backwards (e.g., if there's anything in the history).
 
 #### can_go_forward
 
