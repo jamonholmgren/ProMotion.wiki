@@ -2,7 +2,7 @@
 
 * [Welcome](https://github.com/clearsightstudio/ProMotion/wiki)
 * [Changelog/History](/clearsightstudio/ProMotion/releases)
-* [Migration Guide](/Migration-Guide:-ProMotion-1.2-to-2.0)
+* [Migration Guide](./Migration-Guide:-ProMotion-1.2-to-2.0)
 * [Add-on Gems](./Add-On-Gems)
 
 ---
