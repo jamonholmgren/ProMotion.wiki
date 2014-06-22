@@ -7,7 +7,7 @@
 
 ### Usage
 
-PM::Screen is the primary object in ProMotion and a subclass of UIViewController. It adds a lot of syntactic sugar and abstraction to make your life easier while still allowing the full power of a UIViewController.
+PM::Screen is the primary object in ProMotion and a subclass of UIViewController. It adds some abstraction to make your life easier while still allowing the full power of a UIViewController.
 
 ```ruby
 class HomeScreen < PM::Screen
@@ -15,44 +15,32 @@ class HomeScreen < PM::Screen
   tab_bar_item icon: "home-screen-tab", title: "Home"
 
   def on_load
+    # set up subviews here
+    add MyCustomView, frame: [[ 50, 50 ], [ 100, 100 ]]
     set_nav_bar_button :right, title: "Next", action: :go_to_next
   end
 
-  def will_present
-    # Only fires if pushing this screen onto a UINavigationController
+  # custom method, triggered by tapping right nav bar button set above
+  def go_to_next
+    open NextScreen # opens in same navigation controller, assuming we're in one
   end
 
   def will_appear
-    # We only want to create the views once. Here's an easy way:
-    @view_is_set_up ||= begin
-      add UIView.new, {
-        background_color: UIColor.grayColor,
-        text_color: UIColor.whiteColor,
-        frame: self.bounds
-      }
-      true
-    end
+    # just before the view appears
   end
 
   def on_appear
+    # just after the view appears
   end
 
   def will_disappear
+    # just before the view disappears
   end
 
   def on_disappear
+    # just after the view disappears
   end
 
-  def will_dismiss
-  end
-
-  def on_dismiss
-  end
-
-  # custom method, triggered by tapping right nav bar button
-  def go_to_next
-    open NextScreen
-  end
 end
 ```
 
