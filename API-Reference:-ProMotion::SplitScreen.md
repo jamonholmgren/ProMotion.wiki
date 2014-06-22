@@ -7,7 +7,13 @@
 
 ### Usage
 
-*Coming soon...*
+```ruby
+class AppDelegate < PM::Delegate
+  def on_load(app, options)
+    open_split_screen MenuScreen.new(nav_bar: true), DetailScreen.new
+  end
+end
+```
 
 ### Methods
 
