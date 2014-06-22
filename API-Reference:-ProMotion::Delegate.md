@@ -7,11 +7,24 @@
 
 ### Usage
 
-The PM::Delegate gives you ProMotion syntactic sugar for your AppDelegate class.
+The PM::Delegate gives you ProMotion's nice API for your AppDelegate class.
 
 ```ruby
 # app/app_delegate.rb
 class AppDelegate < PM::Delegate
+  status_bar false, animation: :none
+
+  def on_load(app, options)
+    open HomeScreen.new(nav_bar: true)
+  end
+end
+```
+
+If you need to inherit from a different AppDelegate superclass, do this:
+
+```ruby
+class AppDelegate < JHMyParentDelegate
+  include PM::DelegateModule
   status_bar false, animation: :none
 
   def on_load(app, options)
