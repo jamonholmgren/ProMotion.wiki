@@ -7,14 +7,117 @@
 
 ### Usage
 
-ProMotion::TableScreen allows you to easily create lists or "tables" as iOS calls them. It's a subclass of [UITableViewController](http://developer.apple.com/library/ios/#documentation/uikit/reference/UITableViewController_Class/Reference/Reference.html) and has all the goodness of [PM::Screen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Screen) with some additional magic to make the tables work.
+ProMotion::TableScreen allows you to easily create lists or "tables" as iOS calls them. It's a subclass of [UITableViewController](http://developer.apple.com/library/ios/#documentation/uikit/reference/UITableViewController_Class/Reference/Reference.html) and has all the goodness of [PM::Screen](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Screen) with some additional magic to make the tables work beautifully.
 
 |PM::TableScreen|PM::GroupedTableScreen|
 |---|---|
 |![screen shot 2013-06-25 at 10 14 58 pm](https://f.cloud.github.com/assets/1479215/707518/5ea9291a-de1f-11e2-8186-4c4a02dc04a0.png)|![grouped table screen](https://f.cloud.github.com/assets/1479215/707499/63916eb6-de1e-11e2-90e4-e632202c5da7.png)|
 
 ```ruby
-# TODO: Add usage example
+class TasksScreen < PM::TableScreen
+  title "Tasks"
+  refreshable
+  searchable placeholder: "Search tasks"
+
+  def on_load
+    @tasks = []
+    load_async
+  end
+
+  def table_data
+    [{
+      cells: @tasks.map do |task|
+        {
+          title: task.title,
+          subtitle: task.description,
+          action: :edit_task,
+          arguments: { task: task }
+        }
+      end
+    }]
+  end
+
+  def on_refresh
+    load_async
+  end
+
+  def load_async
+    # Assuming we're loading tasks from some cloud service
+    Task.async_load do |tasks|
+      @tasks = tasks
+      stop_refreshing
+      update_table_data
+    end
+  end
+end
+```
+
+```ruby
+class TeamsScreen < PM::GroupedTableScreen
+  title "NBA Teams"
+
+  def table_data
+    [{
+      title: "Atlantic",
+      cells: [
+        { title: "Boston Celtics", action: :select_team, arguments: { team: "Boston Celtics" } },
+        { title: "Brooklyn Nets", action: :select_team, arguments: { team: "Brooklyn Nets" } },
+        { title: "New York Knicks", action: :select_team, arguments: { team: "New York" } },
+        { title: "Philadelphia 76ers", action: :select_team, arguments: { team: "Philadelphia 76ers" } },
+        { title: "Toronto Raptors", action: :select_team, arguments: { team: "Toronto Raptors" } },
+      ]
+    }, {
+      title: "Central",
+      cells: [
+        { title: "Chicago Bulls", action: :select_team, arguments: { team: "Chicago Bulls" } },
+        { title: "Cleveland Cavaliers", action: :select_team, arguments: { team: "Cleveland Cavaliers" } },
+        { title: "Detroit Pistons", action: :select_team, arguments: { team: "Detroit Pistons" } },
+        { title: "Indiana Pacers", action: :select_team, arguments: { team: "Indiana Pacers" } },
+        { title: "Milwaukee Bucks", action: :select_team, arguments: { team: "Milwaukee Bucks" } },
+      ]
+    }, {
+      title: "Southeast",
+      cells: [
+        { title: "Atlanta Hawks", action: :select_team, arguments: { team: "Atlanta Hawks" } },
+        { title: "Charlotte Hornets", action: :select_team, arguments: { team: "Charlotte Hornets" } },
+        { title: "Miami Heat", action: :select_team, arguments: { team: "Miami Heat" } },
+        { title: "Orlando Magic", action: :select_team, arguments: { team: "Orlando Magic" } },
+        { title: "Washington Wizards", action: :select_team, arguments: { team: "Washington Wizards" } },
+      ]
+    }, {
+      title: "Northwest",
+      cells: [
+        { title: "Denver Nuggets", action: :select_team, arguments: { team: "Denver Nuggets" } },
+        { title: "Minnesota Timberwolves", action: :select_team, arguments: { team: "Minnesota Timberwolves" } },
+        { title: "Oklahoma City Thunder", action: :select_team, arguments: { team: "Oklahoma City Thunder" } },
+        { title: "Portland Trail Blazers", action: :select_team, arguments: { team: "Portland Trail Blazers" } },
+        { title: "Utah Jazz", action: :select_team, arguments: { team: "Utah Jazz" } },
+      ]
+    }, {
+      title: "Pacific",
+      cells: [
+        { title: "Golden State Warriors", action: :select_team, arguments: { team: "Golden State Warriors" } },
+        { title: "Los Angeles Clippers", action: :select_team, arguments: { team: "Los Angeles Clippers" } },
+        { title: "Los Angeles Lakers", action: :select_team, arguments: { team: "Los Angeles Lakers" } },
+        { title: "Phoenix Suns", action: :select_team, arguments: { team: "Phoenix Suns" } },
+        { title: "Sacramento Kings", action: :select_team, arguments: { team: "Sacramento Kings" } },
+      ]
+    }, {
+      title: "Southwest",
+      cells: [
+        { title: "Dallas Mavericks", action: :select_team, arguments: { team: "Dallas Mavericks" } },
+        { title: "Houston Rockets", action: :select_team, arguments: { team: "Houston Rockets" } },
+        { title: "Memphis Grizzlies", action: :select_team, arguments: { team: "Memphis Grizzlies" } },
+        { title: "New Orleans Pelicans", action: :select_team, arguments: { team: "New Orleans Pelicans" } },
+        { title: "San Antonio Spurs", action: :select_team, arguments: { team: "San Antonio Spurs" } },
+      ]
+    }]
+  end
+
+  def select_team(args={})
+    puts args[:team] # => "Portland Trail Blazers" (when you tap that cell)
+  end
+end
 ```
 
 ### Methods
@@ -23,7 +126,7 @@ ProMotion::TableScreen allows you to easily create lists or "tables" as iOS call
       
 Method that is called to get the table's cell data and build the table.
 
-It consists of an array of cell groups, each of which contain an array of cells.
+It consists of an array of cell sections, each of which contain an array of cells.
 
 ```ruby
 def table_data
@@ -65,7 +168,7 @@ View the [Reference: All available table_data options](https://github.com/clears
 
 `TableScreen` supports the `:switch` accessory and custom accessory views.
 
-![Switch](https://f.cloud.github.com/assets/1479215/707499/63916eb6-de1e-11e2-90e4-e632202c5da7.png)
+![accessory](http://clrsight.co/jh/accessory.png)
 
 Using Switches:
 
@@ -170,17 +273,16 @@ end
 
 #### on_cell_deleted(cell)
 
-If you specify `:editing_style => :delete` in your cell, you can swipe to reveal a delete button on that cell. When you tap the button, the cell will be removed in an animated fashion and the cell will be removed from its respective `table_data` section.
+If you specify `editing_style: :delete` in your cell, you can swipe to reveal a delete button on that cell. When you tap the button, the cell will be removed in an animated fashion and the cell will be removed from its respective `table_data` section.
 
-If you need a callback for every cell that's deleted, you can implement the `on_cell_deleted(cell)` method, where `cell` is the attributes form the original cell data object. Returning `false` will cancel the delete
-action. Anything else will allow it to proceed.
+If you need a callback for every cell that's deleted, you can implement the `on_cell_deleted(cell)` method, where `cell` is the attributes form the original cell data object. Returning `false` will cancel the delete action. Anything else will allow it to proceed.
 
 Example:
 
 ```ruby
 def on_cell_deleted(cell)
   if cell[:arguments][:some_value] == "something"
-    App.alert "Sorry, can't delete that row." # assuming BubbleWrap here
+    App.alert "Sorry, can't delete that row." # BubbleWrap alert
     false
   else
     RemoteObject.find(cell[:arguments][:id]).delete_remotely
