@@ -1,7 +1,7 @@
 ## About ProMotion
 
 * [Welcome](https://github.com/clearsightstudio/ProMotion/wiki)
-* [Changelog/History](/ProMotion/releases)
+* [Changelog/History](/clearsightstudio/ProMotion/releases)
 * [Add-on Gems](./Add-On-Gems)
 
 ## Usage Guides
