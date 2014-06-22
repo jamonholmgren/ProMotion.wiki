@@ -67,19 +67,29 @@ open s = HomeScreen.new(nav_bar: true)
 s.nav_bar? # => true
 ```
 
+#### will_appear
+
+Runs before the screen appears.
+
+```ruby
+def will_appear
+  # just before the screen appears
+end
+```
+
 #### on_appear
 
-Callback for when the screen has appeared.
+Runs when the screen has appeared.
 
 ```ruby
 def on_appear
-  # Load something?
+  # screen has just appeared
 end
 ```
 
 #### will_present
 
-Callback for before the screen is pushed onto the navigation controller.
+Runs just before the screen is pushed onto the navigation controller.
 
 ```ruby
 def will_present
@@ -89,7 +99,7 @@ end
 
 #### on_presented
 
-Callback for when the screen is pushed onto the navigation controller. 
+Runs just after the screen is pushed onto the navigation controller. 
 
 ```ruby
 def on_presented
@@ -97,35 +107,21 @@ def on_presented
 end
 ```
 
-#### will_appear
-
-Callback for before the screen appears. This is a good place to set up your views, but make sure to only run it once.
-
-```ruby
-def will_appear
-  @view_is_set_up ||= begin
-    add SomeView.new, background_color: UIColor.whiteColor
-    add SomeView.new, background_color: UIColor.redColor
-    true # sets @view_is_set_up to true, ensuring it's not run again
-  end
-end
-```
-
 #### will_disappear
 
-Callback for before the screen disappears.
+Runs just before the screen disappears.
 
 #### will_dismiss
 
-Callback for before the screen is popped off the Navigation Controller. Remove Notification Center Observers and other such things here.
+Runs just before the screen is removed from its parent. Usually happens when getting popped off a navigation controller stack.
 
 #### on_dismiss
 
-Callback for after the screen is popped off the Navigation Controller.
+Runs just after the screen is removed from its parent.
 
 #### will_rotate(orientation, duration)
 
-Callback for before the screen rotates.
+Runs just before the screen rotates.
 
 #### set_nav_bar_button(side, args = {})
 
@@ -162,7 +158,7 @@ set_nav_bar_button :right, {
 }
 ```
 
-And finally, you can also set the `:back` nav bar image on a screen and it will render a back arrow icon in the upper left part of the navigation. However, note that doing so will change the back button for all descendants of the screen you set the button on. This behavior is a little unintuitive. For example:
+And finally, you can also set the `:back` nav bar image on a screen and it will render a back arrow icon in the upper left part of the navigation. However, note that doing so will change the back button for all descendants of the screen you set the button on. This behavior is a little unintuitive, but is a result of the underlying Cocoa Touch APIs. For example:
 
 ```ruby
 class MyScreen < PM::Screen
@@ -180,7 +176,7 @@ The code above will add a "cancel" back button to `MyScreenChild` when it is ope
 
 #### set_toolbar_items(buttons = [], animated = true)
 
-Uses and array to set the `UINavigationController`'s toolbar items and show's the toolbar. Uses the same hash formatted parameters as `set_nav_bar_button`. When calling this method, the toolbar will automatically be shown (even if the screen was created without a toolbar). Use the `animated` parameter to specify if the toolbar showing should be animated or not.
+Uses an array to set the navigation controllers toolbar items and shows the toolbar. Uses the same hash formatted parameters as `set_nav_bar_button`. When calling this method, the toolbar will automatically be shown (even if the screen was created without a toolbar). Use the `animated` parameter to specify if the toolbar showing should be animated or not.
 
 ```ruby
 # Will arrange one button on the left and another on the right
@@ -200,7 +196,7 @@ You can also pass your own initialized `UIBarButtonItem` as part of the array (i
 
 #### title
 
-Returns title of current screen. Can be `UIView`, `UIImage`, or `String`.
+Returns title of current screen.
 
 ```ruby
 class MyScreen < PM::Screen
@@ -209,10 +205,10 @@ class MyScreen < PM::Screen
     self.title # => "Mine"
   end
 ```
-    
+
 #### title=(title)
 
-Sets title of current screen instance.
+Sets the text title of current screen instance.
 
 ```ruby
 class SomeScreen
@@ -235,7 +231,7 @@ Closes the current screen, passes `args` back to the previous screen's `on_retur
 class ChildScreen < PM::Screen
   def save_and_close
     save
-    close saved: true
+    close({ saved: true })
   end
 end
 
@@ -272,7 +268,7 @@ end
 
 #### open(screen, args = {})
 
-Opens a screen in a variety of ways.
+Opens a screen, intelligently determining the context.
 
 **Examples:**
 
@@ -296,8 +292,8 @@ open HomeScreen.new(nav_bar: true), close_all: true
 
 # Opening a screen in a different tab or split view screen
 open DetailScreen.new, in_tab: "Tab name" # if you're in a tab bar
-open MasterScreen, in_master: true # if you're in a split view (opened in same screen if not)
-open DetailScreen, in_detail: true # if you're in a split view (opened in same screen if not)
+open MasterScreen, in_master: true # if you're in a split view (opened in current navigation controller if not)
+open DetailScreen, in_detail: true # if you're in a split view (opened in current navigation controller if not)
 ```
 
 ##### Setting screen accessors
@@ -305,13 +301,17 @@ open DetailScreen, in_detail: true # if you're in a split view (opened in same s
 Any writable attribute (accessor, setter methods etc.) in `screen` can also be set in the `new` hash argument.
 
 ```ruby
-class ProfileScreen < PM::Screen
-  attr_accessor :user
-end
-
 class HomeScreen < PM::Screen
   def profile_button_tapped
     open ProfileScreen.new(user: @current_user)
+  end
+end
+
+class ProfileScreen < PM::Screen
+  attr_accessor :user
+
+  def on_load
+    puts user # => @current_user object
   end
 end
 ```
@@ -328,11 +328,18 @@ Defaults to true.
 #### should_rotate(orientation)
 
 (iOS 5) Return true/false for rotation to orientation. Tries to resolve this automatically
-from your `UISupportedInterfaceOrientations` setting.
+from your `UISupportedInterfaceOrientations` setting. You normally don't override this method.
 
 #### supported_orientation?(orientation)
 
 Returns whether `UISupportedInterfaceOrientations` includes the given orientation.
+
+```ruby
+supported_orientation?(UIInterfaceOrientationMaskPortrait)
+supported_orientation?(UIInterfaceOrientationMaskLandscapeLeft)
+supported_orientation?(UIInterfaceOrientationMaskLandscapeRight)
+supported_orientation?(UIInterfaceOrientationMaskPortraitUpsideDown)
+```
 
 #### supported_orientations
 
@@ -340,15 +347,15 @@ Returns the value for `UISupportedInterfaceOrientations`.
 
 #### will_rotate(orientation, duration)
 
-Fires before the device is rotated.
+Runs just before the device is rotated.
 
 #### on_rotate
 
-Fires after the device is rotated.
+Runs just after the device is rotated.
 
 #### supported_device_families
 
-Returns either `:iphone` or `:ipad`.
+Returns either `:iphone` or `:ipad`. Should probably be named `current_device_family` or something.
 
 #### first_screen?
 
@@ -366,11 +373,33 @@ end
 
 #### title(new_title)
 
-Sets the default title for all of this screen's instances
+Sets the default text title for all of this screen's instances
 
 ```ruby
 class MyScreen < PM::Screen
   title "Some screen"
+  # ...
+end
+```
+
+#### title_view(new_title_view)
+
+Sets an arbitrary view as the nav bar title.
+
+```ruby
+class MyScreen < PM::Screen
+  title_view UILabel.new
+  # ...
+end
+```
+
+#### title_image(new_image)
+
+Sets an arbitrary image as the nav bar title.
+
+```ruby
+class MyScreen < PM::Screen
+  title_image UIImage.imageNamed("jamon")
   # ...
 end
 ```
@@ -382,7 +411,7 @@ end
 #### parent_screen
 
 References the screen immediately before this one in a navigation controller *or* the presenting
-screen for modals.
+screen for modals. You should set this yourself if you're doing something funky like `addChildViewController`.
 
 ```ruby
 def on_appear
