@@ -8,8 +8,8 @@
 
 ---
 
-* [Guide: Getting Started](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Getting-Started)
-* [Guide: Making Your Own Screens](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Making-Your-Own-Screens)
+* [Guide: Getting Started](./Guide:-Getting-Started)
+* [Guide: Making Your Own Screens](./Guide:-Making-Your-Own-Screens)
 * [Tutorials, Screencasts, Articles, Presentations](./Tutorials,-Screencasts,-Articles,-Presentations)
 
 ## API Reference
