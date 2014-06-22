@@ -43,9 +43,7 @@ Due to a RubyMotion limitation, we can't override built-in methods with a module
     end
 
     def viewDidDisappear(animated)
-      if self.respond_to?("view_did_disappear:")
-        self.view_did_disappear(animated)
-      end
+      self.view_did_disappear(animated) if self.respond_to?("view_did_disappear:")
       super
     end
 
