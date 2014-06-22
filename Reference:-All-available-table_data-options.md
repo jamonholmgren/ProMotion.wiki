@@ -17,19 +17,24 @@ def table_data
 
       # Tap action, passed arguments
       action: :tapped_cell_1,
+      long_press_action: :long_pressed_cell_1, # requires `longpressable`
       arguments: { data: [ "lots", "of", "data" ] },
 
       # The UITableViewCell
       cell_style: UITableViewCellStyleSubtitle,
-      cell_identifier: "Cell",
+      cell_identifier: "my-custom-cell-id", # ProMotion sets this for you intelligently
       cell_class: PM::TableViewCell,
 
-      # View attributes. You can pass any attributes you want in here and they'll
-      # be applied with `set_attributes`.
+      # View attributes.
       height: 50, # manually changes the cell's height
-      masks_to_bounds: true,
-      background_color: UIColor.whiteColor, # Creates a UIView for the backgroundView
-      selection_style: UITableViewCellSelectionStyleGray,
+
+      # Style attributes. You can pass any attributes you want in here and they'll
+      # be applied to the cell instance with `set_attributes`.
+      style: {
+        masks_to_bounds: true,
+        background_color: UIColor.whiteColor, # Creates a UIView for the backgroundView
+        selection_style: UITableViewCellSelectionStyleGray,
+      },
 
       # Accessory views (new in 1.0)
       accessory: {
@@ -50,16 +55,13 @@ def table_data
       # You can also specify an image with just a UIImage or a String
       # image: UIImage.imageNamed("something"),
       # image: "something",
-      remote_image: {  # remote image, requires SDWebImage CocoaPod
+      remote_image: {  # remote image, requires JMImageCache CocoaPod
         url: "http://placekitten.com/200/300",
         placeholder: "some-local-image", # NOTE: this is required!
         size: 50,
         radius: 15,
         content_mode: :scale_aspect_fill
-      },
- 
-      # Additional subviews
-      subviews: [ @some_view, @some_other_view ] # arbitrary views added to the cell
+      }
     }]
   }]
 end
