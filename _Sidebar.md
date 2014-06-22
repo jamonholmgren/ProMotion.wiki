@@ -1,6 +1,6 @@
 ## About ProMotion
 
-* [Changelog/History](https://github.com/clearsightstudio/ProMotion/wiki/History)
+* [Changelog/History](https://github.com/clearsightstudio/ProMotion/releases)
 
 ## Usage Guides
 
