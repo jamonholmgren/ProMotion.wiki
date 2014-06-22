@@ -51,7 +51,10 @@ def table_data
       keep_selection: true, # specifies whether the cell automatically deselects after touch or not
 
       # Images
-      image: { image: UIImage.imageNamed("something"), radius: 15 }, # radius is optional
+      image: {
+        image: "something", # PM will do `UIImage.imageNamed("something")` for you
+        radius: 15 # radius is optional
+      }, 
       # You can also specify an image with just a UIImage or a String
       # image: UIImage.imageNamed("something"),
       # image: "something",
