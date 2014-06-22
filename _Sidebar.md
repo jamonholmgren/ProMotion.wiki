@@ -4,17 +4,17 @@
 * [Changelog/History](/clearsightstudio/ProMotion/releases)
 * [Add-on Gems](./Add-On-Gems)
 
-## Usage Guides
-
 ---
+
+## Usage Guides
 
 * [Guide: Getting Started](./Guide:-Getting-Started)
 * [Guide: Making Your Own Screens](./Guide:-Making-Your-Own-Screens)
 * [Tutorials, Screencasts, Articles, Presentations](./Tutorials,-Screencasts,-Articles,-Presentations)
 
-## API Reference
-
 ---
+
+## API Reference
 
 ### Command Line Tool
 
@@ -44,8 +44,6 @@
 * [ProMotion::Logger](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::Logger)
 
 ## Apps
-
----
 
 * [Apps built on ProMotion](https://github.com/clearsightstudio/ProMotion/wiki/Apps-built-on-ProMotion)
 
