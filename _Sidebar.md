@@ -8,6 +8,7 @@
 ---
 
 * [Guide: Getting Started](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Getting-Started)
+* [Tutorials, Screencasts, Articles, Presentations](./Tutorials,-Screencasts,-Articles,-Presentations)
 * [Guide: Making Your Own Screens](https://github.com/clearsightstudio/ProMotion/wiki/Guide:-Making-Your-Own-Screens)
 
 ## API Reference
