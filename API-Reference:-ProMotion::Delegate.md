@@ -15,21 +15,8 @@ class AppDelegate < PM::Delegate
   status_bar false, animation: :none
 
   def on_load(app, options)
-    register_for_push_notifications :badge, :sound, :alert, :newsstand
-    PM.logger.info registered_push_notifications
-    open HomeScreen
-  end
-
-  def on_unload
-    unregister_for_push_notifications
-  end
-
-  def on_push_registration(token, error)
-    PM.logger.info token.description
-  end
-
-  def on_push_notification(notification, launched)
-    PM.logger.info notification.to_json
+    return true if RUBYMOTION_ENV == "test" # Recommended
+    open HomeScreen.new(nav_bar: true)
   end
 end
 ```
@@ -38,7 +25,7 @@ end
 
 #### on_load(app, options)
 
-First method called when starting your app. Open your first screen, tab bar, or split view here.
+Main method called when starting your app. Open your first screen, tab bar, or split view here.
 
 ```ruby
 def on_load(app, options)
@@ -101,80 +88,6 @@ def on_load(app, options)
 end
 ```
 
-#### register_for_push_notifications(*types)
-
-Method you can call to register your app for push notifications. You'll also want to implement
-`on_push_notification` and `on_push_registration`.
-
-```ruby
-def on_load(app, options)
-    register_for_push_notifications :badge, :sound, :alert, :newsstand # or :all
-    # ...
-end
-```
-
-#### unregister_for_push_notifications
-
-Unregisters from all push notifications.
-
-```ruby
-def logging_out
-  unregister_for_push_notifications
-end
-```
-
-**NOTE:** From a screen you'll have to reference the app_delegate:
-
-```ruby
-def log_out
-  app_delegate.unregister_for_push_notifications
-end
-```
-
-#### on_push_registration(token, error)
-
-Method that is called after you attempt to register for notifications. Either `token` or `error`
-will be provided.
-
-```ruby
-def on_push_registration(token, error)
-  if token
-    # Push token to your server
-  else
-    # Display the error
-  end
-end
-```
-
-#### on_push_notification(notification, launched)
-
-Method called when the app is launched via a notification or a notification is received
-in-app. `notification` is a
-[PM::PushNotification](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::PushNotification)
-object which is a thin wrapper around the notification hash provided by iOS. `launched`
-is a boolean letting you know whether the notification initiated your app's launch (true) or
-if your app was already running (false).
-
-```ruby
-def on_push_notification(notification, launched)
-  notification.to_json  # => '{"aps":{"alert":"My test notification","badge":3,"sound":"default"}, "custom": "Jamon Holmgren"}'
-  notification.alert    # => "My test notification"
-  notification.badge    # => 3
-  notification.sound    # => "default"
-  notification.custom   # => "Jamon Holmgren"
-end
-```
-
-#### registered_push_notifications
-
-Returns the currently registered notifications as an array of symbols.
-
-```ruby
-def some_method
-  registered_push_notifications # => [ :badge, :sound, :alert, :newsstand ]
-end
-```
-
 #### on_open_url(args = {})
 
 Fires when the application is opened via a URL (utilizing [application:openURL:sourceApplication:annotation:](http://developer.apple.com/library/ios/#documentation/uikit/reference/UIApplicationDelegate_Protocol/Reference/Reference.html#//apple_ref/occ/intfm/UIApplicationDelegate/application:openURL:sourceApplication:annotation:)).
@@ -197,7 +110,7 @@ Class method that allows hiding or showing the status bar.
 
 ```ruby
 class AppDelegate < PM::Delegate
-  status_bar false, animation: :none # :slide, :fade
+  status_bar true, animation: :none # :slide, :fade
 end
 ```
 
@@ -225,19 +138,9 @@ def some_method
 end
 ```
 
-#### aps_notification
-
-References the latest Apple Push Services notification. A [PM::PushNotification](https://github.com/clearsightstudio/ProMotion/wiki/API-Reference:-ProMotion::PushNotification) object.
-
-```ruby
-def some_method
-  self.aps_notification #=> PM::PushNotification instance
-end
-```
-
 #### home_screen
 
-References the root screen for the app. **Only set if you open using `open`, not `open_tab_bar` or `open_split_screen`.**
+References the root screen for the app.
 
 ```ruby
 def some_method
