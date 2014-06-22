@@ -1,0 +1,34 @@
+## ProMotion Add-On Gems
+
+ProMotion's simple philosophy and community make it attractive to those wanting to extend its capabilities. Rather than add to the core gem itself, consider making an add-on gem! We'll list it here if you do.
+
+### ProMotion-map
+
+ProMotion-map provides a PM::MapScreen, extracted from ProMotion core in 2.0+.
+
+GitHub: [https://github.com/clearsightstudio/ProMotion-map](https://github.com/clearsightstudio/ProMotion-map)
+
+```ruby
+gem "ProMotion", "~> 2.0"
+gem "ProMotion-map", "~> 0.2" # Update gem version as necessary
+```
+
+![ProMotion-map](https://camo.githubusercontent.com/c7c076b8a919b4bb44c82443f307a3143b82c939/68747470733a2f2f662e636c6f75642e6769746875622e636f6d2f6173736574732f313437393231352f313533343632382f66376462663765382d346339372d313165332d383831372d3463326135383832343737312e706e67)
+
+### ProMotion-push
+
+ProMotion-push is push notification support, extracted from ProMotion core in 2.0+.
+
+GitHub: [https://github.com/clearsightstudio/ProMotion-push](https://github.com/clearsightstudio/ProMotion-push)
+
+```ruby
+gem "ProMotion", "~> 2.0"
+gem "ProMotion-push", "~> 0.1" # Update as necessary
+```
+
+###
+
+
+
+
+
