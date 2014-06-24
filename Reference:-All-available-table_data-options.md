@@ -44,6 +44,12 @@ def table_data
         arguments: { some_arg: true } # :value is passed in if a hash
       },
 
+      # Accessory Type
+      # Sets the UITableViewCell's accessoryType property
+      # Accepts UITableViewCellAccessory or any of the following symbols:
+      # :none, :disclosure_indicator, :disclosure_button, :checkmark, :default
+      accessory_type: :none,
+
       # Swipe-to-delete
       editing_style: :delete, # (can be :delete, :insert, or :none)
 
