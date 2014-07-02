@@ -294,7 +294,6 @@ open HomeScreen.new(nav_bar: true), close_all: true
 open DetailScreen.new, in_tab: "Tab name" # if you're in a tab bar
 open MasterScreen, in_master: true # if you're in a split view (opened in current navigation controller if not)
 open DetailScreen, in_detail: true # if you're in a split view (opened in current navigation controller if not)
-```
 
 # Opening a screen with a custom navigation_controller class. (Defaults to Promotion::NavigationController)
 
