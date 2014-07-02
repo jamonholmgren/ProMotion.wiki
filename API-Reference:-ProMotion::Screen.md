@@ -297,7 +297,6 @@ open DetailScreen, in_detail: true # if you're in a split view (opened in curren
 
 # Opening a screen with a custom navigation_controller class. (Defaults to Promotion::NavigationController)
 class MyNavigationController < PM::NavigationController; end
-
 Homescreen.new nav_controller: MyNavigationController
 ```
 
