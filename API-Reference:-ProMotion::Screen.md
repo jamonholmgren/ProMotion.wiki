@@ -97,12 +97,12 @@ def will_present
 end
 ```
 
-#### on_presented
+#### on_present
 
 Runs just after the screen is pushed onto the navigation controller. 
 
 ```ruby
-def on_presented
+def on_present
   # Presented
 end
 ```
