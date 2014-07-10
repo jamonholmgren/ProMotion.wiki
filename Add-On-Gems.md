@@ -34,7 +34,7 @@ GitHub: [https://github.com/macfanatic/promotion_slide_menu](https://github.com/
 
 ```ruby
 gem "ProMotion", "~> 2.0"
-gem "promotion_slide_menu"
+gem "pro_motion_slide_menu"
 ```
 
 ### ProMotion-formotion
