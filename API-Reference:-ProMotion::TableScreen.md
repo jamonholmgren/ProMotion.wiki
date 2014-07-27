@@ -201,7 +201,7 @@ A good way to do this is to grab the first letter of the title of each section:
 ```ruby
 def table_data_index
   # Returns an array of the first letter of the title of each section.
-  table_data.collect{ |section| section[:title].to_s[0] }
+  table_data.collect{ |section| (section[:title] || " ")[0] }
 end
 ```
 
