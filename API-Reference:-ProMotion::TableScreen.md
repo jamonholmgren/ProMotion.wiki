@@ -111,6 +111,7 @@ Using Switches:
   title: "Switch With Action",
   accessory: {
     view: :switch,
+    value: true, # switched on
     action: :foo
   }
 }, {
