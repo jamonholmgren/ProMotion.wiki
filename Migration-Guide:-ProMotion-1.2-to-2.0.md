@@ -161,7 +161,7 @@ end
 Get in touch by filing an issue. We'll be there to help you out!
 
 Jamon Holmgren
-June 21, 2014
+August 2, 2014
 
 
 
