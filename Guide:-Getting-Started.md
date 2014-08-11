@@ -10,7 +10,7 @@ Requirements:
 * CRuby 2.0.0+ (for executable)
 
 ```bash
-gem install ProMotion
+gem install ProMotion #=> be sure to capitalize P and M here!
 promotion new myapp
 cd myapp
 bundle
