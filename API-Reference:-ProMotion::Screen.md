@@ -195,6 +195,8 @@ set_toolbar_items [{
 
 You can also pass your own initialized `UIBarButtonItem` as part of the array (instead of a hash object).
 
+_EDGE FEATURE:_ You can pass `tint_color` with a `UIColor` to change the tint color of the button item.
+
 #### title
 
 Returns title of current screen.
