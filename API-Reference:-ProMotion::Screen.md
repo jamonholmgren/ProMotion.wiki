@@ -404,7 +404,7 @@ Sets an arbitrary image as the nav bar title.
 
 ```ruby
 class MyScreen < PM::Screen
-  title_image UIImage.imageNamed("jamon")
+  title_image "image.png"
   # ...
 end
 ```
