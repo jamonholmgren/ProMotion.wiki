@@ -6,8 +6,6 @@ First, update your Gemfile:
 gem "ProMotion", "~> 2.0"
 ```
 
-You may have to specify `"~> 2.0.0.rc1"` if you're an early adopter and if ProMotion 2.0.0 isn't out yet.
-
 ### PM::MapScreen and PM::PushNotification
 
 If you're using a MapScreen or push notifications in your app, add either or both of these gems to your Gemfile right after ProMotion:
