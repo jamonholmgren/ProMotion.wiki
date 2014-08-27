@@ -55,6 +55,17 @@ This was the genesis of ProMotion. [ClearSight Studio](http://www.clearsightstud
 
 [TipCounter](http://www.tipcounterapp.com) was built by [Matt Brewer](https://github.com/macfanatic/) for bartenders and servers to easily track their tips and analyze income.  Used ProMotion and the development was a lot of fun!
 
+### BraillED
+
+[![BraillED](http://a1.mzstatic.com/us/r30/Purple/v4/c7/79/6a/c7796a36-ef17-c056-073d-6ebea335ebff/mzl.frehfqca.175x175-75.jpg)](https://itunes.apple.com/us/app/brailled/id839690467?mt=8)
+
+[![App Store Link](https://a248.e.akamai.net/camo.github.com/9cbd2153e42bdb92ce53083d2a614989408ea054/687474703a2f2f722e6d7a7374617469632e636f6d2f696d616765732f7765622f6c696e6b6d616b65722f62616467655f61707073746f72652d6c72672e676966
+)](https://itunes.apple.com/us/app/brailled/id839690467?mt=8)
+
+Explore the braille alphabet in a high contrast app designed specifically for the visually impaired. Audio cues and device vibrations aid in learning.
+
+[BraillED](http://www.brailledapp.com) was created by [Matt Brewer](https://github.com/macfanatic/) and uses ProMotion, [motion-speech](https://github.com/macfanatic/motion-speech), [motion-launchpad](https://github.com/macfanatic/motion-launchpad), and more.
+
 ### Winston-Salem Crime Map
 
 [![WSCrime](http://a2.mzstatic.com/us/r1000/086/Purple/v4/f4/8d/82/f48d82c7-68bb-933d-5db3-7f93357ddf7b/mzl.dndttxht.175x175-75.jpg)](http://www.mohawkapps.com/app/winston-salem-crime-map/)
