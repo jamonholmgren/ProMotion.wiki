@@ -298,9 +298,9 @@ open DetailScreen.new, in_tab: "Tab name" # if you're in a tab bar
 open MasterScreen, in_master: true # if you're in a split view (opened in current navigation controller if not)
 open DetailScreen, in_detail: true # if you're in a split view (opened in current navigation controller if not)
 
-# Opening a screen with a custom navigation_controller class. (Defaults to Promotion::NavigationController)
+# Opening a screen with a custom navigation_controller class. (Defaults to PM::NavigationController)
 class MyNavigationController < PM::NavigationController; end
-Homescreen.new nav_controller: MyNavigationController
+open Homescreen.new(nav_bar: true, nav_controller: MyNavigationController)
 ```
 
 ##### Setting screen accessors
