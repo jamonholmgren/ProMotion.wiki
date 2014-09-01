@@ -74,7 +74,7 @@ app.pods do
 end
 ```
 
-This will change the default behavior of your app to check and see if Chroms is installed and if so, open the link in Chrome. Otherwise, the links will open in Safari.
+This will change the default behavior of your app to check and see if Chrome is installed and if so, open the link in Chrome. Otherwise, the links will open in Safari.
 
 ### Methods
 
