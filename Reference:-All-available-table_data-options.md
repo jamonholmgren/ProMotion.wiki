@@ -28,9 +28,10 @@ def table_data
       # View attributes.
       height: 50, # manually changes the cell's height
 
-      # Style attributes. You can pass any attributes you want in here and they'll
+      # Cell properties. You can add any writeable properties you want in here and they'll
       # be applied to the cell instance with `set_attributes`.
-      style: {
+      # Alias is `style:` (but this is discouraged and could be deprecated at some point)
+      properties: { # (Edge change, use `style:` in ProMotion 2.0.x)
         masks_to_bounds: true,
         background_color: UIColor.whiteColor, # Creates a UIView for the backgroundView
         selection_style: UITableViewCellSelectionStyleGray,
