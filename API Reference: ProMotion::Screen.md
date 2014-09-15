@@ -300,7 +300,10 @@ open DetailScreen, in_detail: true # if you're in a split view (opened in curren
 
 # Opening a screen with a custom navigation_controller class. (Defaults to PM::NavigationController)
 class MyNavigationController < PM::NavigationController; end
-open Homescreen.new(nav_bar: true, nav_controller: MyNavigationController), close_all: true
+open HomeScreen.new(nav_bar: true, nav_controller: MyNavigationController), close_all: true
+
+# Opens a screen with a navigation controller but with the navigation bar hidden
+open HomeScreen.new(nav_bar: true, hide_nav_bar: true) # Edge feature
 ```
 
 ##### Setting screen accessors
