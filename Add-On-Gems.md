@@ -2,6 +2,19 @@
 
 ProMotion's simple philosophy and community make it attractive to those wanting to extend its capabilities. Rather than add to the core gem itself, consider making an add-on gem! We'll list it here if you do.
 
+### ProMotion-form
+
+ProMotion-form provides a PM::FormScreen, similar to Formotion, but much lighter and more compatible with ProMotion.
+
+GitHub: [https://github.com/clearsightstudio/ProMotion-form](https://github.com/clearsightstudio/ProMotion-form)
+
+```ruby
+gem "ProMotion", "~> 2.0"
+gem "ProMotion-form"
+```
+
+![form](http://clrsight.co/jh/Screen_Shot_2014-08-29_at_4.03.13_PM.png?+)
+
 ### ProMotion-map
 
 ProMotion-map provides a PM::MapScreen, extracted from ProMotion core in 2.0+.
