@@ -15,7 +15,7 @@ gem "ProMotion-map"
 gem "ProMotion-push"
 ```
 
-If you were using PM::FormotionScreen, you can try using the ProMotion-formotion gem. Some people have had trouble with this third party gem, so if you have difficulty, feel free to open an issue there (I watch that repo).
+If you were using PM::FormotionScreen, you can try using the ProMotion-formotion gem. Some people have had trouble with this third party gem, so if you have difficulty, feel free to open an issue there (I watch that repo). Another option is to convert over to the new [ProMotion-form](https://github.com/clearsightstudio/ProMotion-form) gem which is much more compatible with ProMotion.
 
 ## PM::Screen changes
 
