@@ -39,15 +39,15 @@ gem "ProMotion", "~> 2.0"
 gem "ProMotion-push"
 ```
 
-### ProMotion Slide Menu
+### ProMotion-menu
 
-RubyMotion gem allowing you to easily setup a Facebook or Path style hidden slide menu easily with the ProMotion gem.
+RubyMotion gem allowing you to easily setup a Facebook or Path style drawer menu easily with the ProMotion gem.
 
-GitHub: [https://github.com/macfanatic/promotion_slide_menu](https://github.com/macfanatic/promotion_slide_menu)
+GitHub: [https://github.com/clearsightstudio/ProMotion-menu](https://github.com/clearsightstudio/ProMotion-menu)
 
 ```ruby
 gem "ProMotion", "~> 2.0"
-gem "pro_motion_slide_menu"
+gem 'ProMotion-menu'
 ```
 
 ### ProMotion-formotion
