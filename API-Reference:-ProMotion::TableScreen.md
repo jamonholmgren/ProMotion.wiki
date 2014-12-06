@@ -320,6 +320,8 @@ class MyTableScreen < PM::TableScreen
 end
 ```
 
+If you initiate a refresh event manually by calling `start_refreshing`, the table view will automatically scroll down to reveal the spinner at the top of the table.
+
 #### indexable
 
 This simply takes the first letter of each of your section titles and uses those for the "jumplist" on the right side of your table screen.
