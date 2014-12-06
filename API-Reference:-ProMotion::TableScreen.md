@@ -358,3 +358,35 @@ end
 ### Accessors
 
 You get all the normal accessors of `PM::Screen`, but no documented TableScreen accessors are available.
+
+---
+
+### Moveable cells
+
+You can specify cells to be moveable in each individual cell hash. If you want the cells to only be moveable within their own section, define `moveable: :section` in each cell hash.
+
+When you want the user to see the moveable drag handles, call `toggle_edit_mode` or `edit_mode(enabled:true)`.
+
+Finally, define a method:
+
+```ruby
+def on_cell_moved(args)
+  # Do something here
+end
+```
+
+The argument passed to `on_cell_moved` is a hash in the form of:
+
+```ruby
+{
+  :paths   => {
+    :from     => #<NSIndexPath:0xb777380>,
+    :to       => #<NSIndexPath:0xb777390>
+  },
+  :cell    => {
+    :title        => "Whatever",
+    :moveable     => true
+    # Your other cell attributes
+  }
+}
+```
