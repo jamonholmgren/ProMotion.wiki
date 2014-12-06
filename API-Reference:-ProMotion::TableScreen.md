@@ -238,6 +238,18 @@ def my_delete_method(section, row)
 end
 ```
 
+#### table_header_view
+
+You can give the table a custom header view (this is different from a section header view) by defining:
+
+```ruby
+def table_header_view
+  # Return a UIView subclass here and it will be set at the top of the table.
+end
+```
+
+This is useful for information that needs to only be at the very top of a table.
+
 ---
 
 ### Class Methods
