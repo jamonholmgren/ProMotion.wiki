@@ -54,6 +54,9 @@ def table_data
       # Swipe-to-delete
       editing_style: :delete, # (can be :delete, :insert, or :none)
 
+      # Moveable Cell
+      moveable: true # can also be false or :section
+
       # Selection
       keep_selection: true, # specifies whether the cell automatically deselects after touch or not
 
