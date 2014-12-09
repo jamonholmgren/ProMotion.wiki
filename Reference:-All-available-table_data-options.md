@@ -34,7 +34,7 @@ def table_data
       properties: { # (Edge change, use `style:` in ProMotion 2.0.x)
         masks_to_bounds: true,
         background_color: UIColor.whiteColor, # Creates a UIView for the backgroundView
-        selection_style: UITableViewCellSelectionStyleGray,
+        selection_style: UITableViewCellSelectionStyleGray, # or: :none, :blue, :gray, :default
       },
 
       # Accessory views (new in 1.0)
