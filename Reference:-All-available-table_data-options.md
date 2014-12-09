@@ -24,6 +24,7 @@ def table_data
       cell_style: UITableViewCellStyleSubtitle,
       cell_identifier: "my-custom-cell-id", # ProMotion sets this for you intelligently
       cell_class: PM::TableViewCell,
+      selection_style: UITableViewCellSelectionStyleGray, # or: :none, :blue, :gray, :default
 
       # View attributes.
       height: 50, # manually changes the cell's height
@@ -34,7 +35,6 @@ def table_data
       properties: { # (Edge change, use `style:` in ProMotion 2.0.x)
         masks_to_bounds: true,
         background_color: UIColor.whiteColor, # Creates a UIView for the backgroundView
-        selection_style: UITableViewCellSelectionStyleGray, # or: :none, :blue, :gray, :default
       },
 
       # Accessory views (new in 1.0)
