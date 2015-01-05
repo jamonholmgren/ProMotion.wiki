@@ -13,6 +13,7 @@ PM::Screen is the primary object in ProMotion and a subclass of UIViewController
 class HomeScreen < PM::Screen
   title "Home"
   tab_bar_item item: "home-screen-tab", title: "Home"
+  status_bar :light
 
   def on_load
     # set up subviews here
@@ -414,6 +415,21 @@ class MyScreen < PM::Screen
 end
 ```
 
+#### status_bar(style=nil, args={animation: UIStatusBarAnimationSlide})
+
+Set the properties of the applications' status bar. Options for style are: `:none`, `:light` and `:default`. The animation argument should be a `UIStatusBarAnimation` and is used to hide or show the status bar when appropriate and defaults to `UIStatusBarAnimationSlide`. 
+
+```ruby
+class MyScreen < PM::Screen
+  status_bar :none, {animation: UIStatusBarAnimationFade}
+  # ...
+end
+
+class MyScreenWithADarkColoredNavBar < PM::Screen
+  status_bar :light
+  # ...
+end
+```
 ---
 
 ### Accessors
