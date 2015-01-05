@@ -417,11 +417,11 @@ end
 
 #### status_bar(style=nil, args={animation: UIStatusBarAnimationSlide})
 
-Set the properties of the applications' status bar. Options for style are: `:none`, `:light` and `:default`. The animation argument should be a `UIStatusBarAnimation` and is used to hide or show the status bar when appropriate and defaults to `UIStatusBarAnimationSlide`. 
+Set the properties of the applications' status bar. Options for style are: `:none`, `:light` and `:default`. The animation argument should be a `UIStatusBarAnimation` (or `:none` / `:fade` / `:slide`) and is used to hide or show the status bar when appropriate and defaults to `:slide`. 
 
 ```ruby
 class MyScreen < PM::Screen
-  status_bar :none, {animation: UIStatusBarAnimationFade}
+  status_bar :none, {animation: :fade}
   # ...
 end
 
