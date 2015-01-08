@@ -1,6 +1,6 @@
 ## Welcome to the ProMotion wiki!
 
-Documentation is targeting ProMotion 2.1.0. Any exceptions will be noted.
+Documentation is targeting ProMotion 2.2.0. Any exceptions will be noted.
 
 If you have a problem with *any* of the documentation, *please* [open an issue](https://github.com/clearsightstudio/ProMotion/issues) so we can resolve it quickly.
 
