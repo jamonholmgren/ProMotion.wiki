@@ -18,6 +18,7 @@ class TasksScreen < PM::TableScreen
   title "Tasks"
   refreshable
   searchable placeholder: "Search tasks"
+  row_height :auto, estimated: 44
 
   def on_load
     @tasks = []
@@ -301,6 +302,16 @@ end
 
 def will_end_search
   puts "the user tapped the 'cancel' button!"
+end
+```
+
+#### row_height(height, options = {})
+
+Class method to set the row height for each UITableViewCell. You can use iOS 8's 'automatic' row height feature by passing `:auto` as the first argument.
+
+```ruby
+class MyTableScreen < PM::TableScreen
+  row_height :auto, estimated: 44
 end
 ```
 
