@@ -41,9 +41,6 @@ Coowl (by [@puelocesar](https://twitter.com/puelocesar)) is a photo editing/effe
 
 [![BigDay! Reminder app](http://a1.mzstatic.com/us/r1000/066/Purple2/v4/59/26/c7/5926c7fb-0a28-c770-ce10-5d3509edb06a/mzl.xauslwqp.175x175-75.jpg)](https://itunes.apple.com/us/app/bigday!/id571756685?ls=1&mt=8)
 
-[![App Store Link](https://a248.e.akamai.net/camo.github.com/9cbd2153e42bdb92ce53083d2a614989408ea054/687474703a2f2f722e6d7a7374617469632e636f6d2f696d616765732f7765622f6c696e6b6d616b65722f62616467655f61707073746f72652d6c72672e676966
-)](https://itunes.apple.com/us/app/bigday!/id571756685?ls=1&mt=8)
-
 This was the genesis of ProMotion. [ClearSight Studio](http://www.clearsightstudio.com/) ([Jamon Holmgren](http://twitter.com/jamonholmgren)'s company) built the app for Kijome Software, a small app investment company. We extracted ProMotion from that code.
 
 ### TipCounter App
