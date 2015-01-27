@@ -22,7 +22,7 @@ set_tab_bar_item { item: { selected: my_image, unselected: my_image }, title: "t
 It's recommended to use this method in your `on_init` method OR set it using the class method `tab_bar_item` (below). `on_load` won't be called until you actually load the tab, which is too late.
 
 ```ruby
-def will_appear
+def on_init
   set_tab_bar_item item: "custom_item_5", title: "Custom"
   set_tab_bar_item system_item: :more 
   # :more, :favorites, :featured, :top_rated, :recents, :contacts,
