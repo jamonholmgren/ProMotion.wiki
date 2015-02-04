@@ -240,12 +240,17 @@ end
 ```
 
 #### table_header_view
+#### table_footer_view
 
-You can give the table a custom header view (this is different from a section header view) by defining:
+You can give the table a custom header or footer view (this is different from a section header/footer view) by defining:
 
 ```ruby
 def table_header_view
   # Return a UIView subclass here and it will be set at the top of the table.
+end
+
+def table_footer_view
+  # Return a UIView subclass here and it will be set at the bottom of the table.
 end
 ```
 
