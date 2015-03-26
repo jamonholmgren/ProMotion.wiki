@@ -46,7 +46,7 @@ class TasksScreen < PM::TableScreen
     # Assuming we're loading tasks from some cloud service
     Task.async_load do |tasks|
       @tasks = tasks
-      stop_refreshing
+      end_refreshing
       update_table_data
     end
   end
