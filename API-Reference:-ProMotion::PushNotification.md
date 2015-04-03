@@ -1,3 +1,5 @@
-ProMotion::PushNotification has been extracted into the new [ProMotion-push](https://github.com/clearsightstudio/ProMotion-push) add-on gem.
+## The ProMotion wiki has moved!
 
-Documentation: https://github.com/clearsightstudio/ProMotion-push/blob/master/README.md
+Now access documentation right in the repository.
+
+https://github.com/clearsightstudio/ProMotion/tree/master/docs
