@@ -1,3 +1,6 @@
-**Note: PM::MapScreen has been extracted into its own gem, [ProMotion-map](https://github.com/clearsightstudio/ProMotion-map)**.
+## The ProMotion wiki has moved!
 
-View documentation: https://github.com/clearsightstudio/ProMotion-map/blob/master/README.md
+Now access documentation right in the repository.
+
+https://github.com/clearsightstudio/ProMotion/tree/master/docs
+
