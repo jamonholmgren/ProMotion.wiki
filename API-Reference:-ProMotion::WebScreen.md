@@ -1,6 +1,9 @@
 ## The ProMotion wiki has moved!
 
-Now access documentation right in the repository.
+Read the docs here:   http://promotion.readthedocs.org/en/master/
+
+
+Access or modify them in repo!
 
 https://github.com/clearsightstudio/ProMotion/tree/master/docs
 
